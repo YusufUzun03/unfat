@@ -4,7 +4,7 @@ Spec: `docs/SPEC.md`. Status legend: `[ ]` todo, `[~]` in progress, `[x]` accept
 Every UI task is verified with the CI screenshots job (loop D) plus a device check by Yusuf; a worker's "done" does not close a design task.
 
 ## M0 — Accounts (Yusuf, web, no Mac needed)
-- [ ] **U1 Portal setup.** Create App IDs (`io.github.yusufuzun03.unfat` with App Groups, HealthKit, iCloud/CloudKit, Push; `.widgets` with App Groups), App Group, iCloud container, App Store Connect record (same bundle ID), public GitHub repo `unfat` with the four ASC secrets reused from couch-remote. Checklist: `docs/research/ios-stack.md` §7.1.
+- [x] **U1 Portal setup.** Done 2026-11-04: first TestFlight upload succeeded (run 41895336036, `macos-26-intel`); the widgets App ID needed the App Group assigned, not just the capability. Create App IDs (`io.github.yusufuzun03.unfat` with App Groups, HealthKit, iCloud/CloudKit, Push; `.widgets` with App Groups), App Group, iCloud container, App Store Connect record (same bundle ID), public GitHub repo `unfat` with the four ASC secrets reused from couch-remote. Checklist: `docs/research/ios-stack.md` §7.1.
 - [ ] **U2 Firebase.** Free Spark project, iOS app with the bundle ID, enable Firebase AI Logic (Gemini Developer API) and App Check (App Attest); store `GoogleService-Info.plist` base64 as secret `FIREBASE_PLIST`. Needed only before task 9.
 
 ## M1 — Foundation
