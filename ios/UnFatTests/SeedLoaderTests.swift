@@ -152,6 +152,15 @@ struct SeedLoaderTests {
         #expect(!catalog.searchBranded("ülker").isEmpty)
     }
 
+    @Test func bundledStrengthExercisesCarryInstructions() throws {
+        let url = try #require(SeedLoader.resourceURL(SeedLoader.exercisesResource, in: .main))
+        let strength = SeedLoader.loadExercises(from: url).filter { $0.kind == .strength }
+        let withSteps = strength.filter { !$0.instructions.isEmpty }
+        // free-exercise-db has no text for a handful of moves.
+        #expect(strength.count - withSteps.count <= 5)
+        #expect(withSteps.allSatisfy { $0.instructions.allSatisfy { !$0.contains("{FFFD}") } })
+    }
+
     @Test func missingBundleResourceResolvesToNil() {
         #expect(SeedLoader.resourceURL("no-such-seed-\(UUID().uuidString)", in: .main) == nil)
     }

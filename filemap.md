@@ -32,6 +32,7 @@
 - `ios/UnFat/Services/HealthSyncService.swift` — `@MainActor` `HealthSyncService` (connect, refresh 7 days into local `HealthDaySummary`, workout write after finish) and `HealthSummaryStore.upsert`
 - `ios/UnFat/Services/RestTimerController.swift` — date-based rest timer math + `@Observable` controller; `onEvent` feeds the Live Activity controller; `restore(start:end:now:)` brings back a rest saved in the App Group (no event)
 - `ios/UnFat/Services/ProgramTemplates.swift` — Full body 3 / Üst-Alt 4 / İtme-Çekme-Bacak 6 day templates from seed exercise ids
+- `ios/UnFat/Features/Workout/ExerciseDetailView.swift` — exercise detail: muscles, equipment, how-to steps, link to progress; opened from picker (info button) and session menu
 - `ios/UnFat/Services/ExerciseCatalog.swift` — `ExerciseItem` + seed/custom catalog with Turkish-folded search
 - `ios/UnFat/Debug/ProgressDebug.swift` — DEBUG views for `progress-90`, `progress-empty`, `weight-entry`, `exercise-progress`
 - `ios/UnFat/Debug/WorkoutDebug.swift` — DEBUG fixtures and views for `workout-empty`, `program-editor`, `exercise-picker`, `session`, `session-summary`
