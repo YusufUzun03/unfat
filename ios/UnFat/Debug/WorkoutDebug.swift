@@ -14,6 +14,8 @@ enum WorkoutDebugScreen: Hashable, Sendable {
     case session
     /// Summary after finishing a session that set at least one record.
     case sessionSummary
+    /// Weekly sets per muscle over the fixture history plus one fresh finished session.
+    case muscleVolume
 }
 
 /// Fixture data and rest timer for the session routes. Each route gets its own in-memory
@@ -49,6 +51,10 @@ final class WorkoutFixture {
                 Fixtures.populate(context, now: now)
                 let (session, summary) = try makeFinishedSession(in: context, now: now)
                 return WorkoutFixture(container: container, session: session, summary: summary)
+            case .muscleVolume:
+                Fixtures.populate(context, now: now)
+                _ = try makeFinishedSession(in: context, now: now)
+                return WorkoutFixture(container: container, session: nil, summary: nil)
             case .programEditor, .exercisePicker, .exerciseDetail:
                 return nil
             }
@@ -132,7 +138,7 @@ struct WorkoutDebugView: View {
                     ExerciseDetailView(item: item)
                 }
             }
-        case .empty, .session, .sessionSummary:
+        case .empty, .session, .sessionSummary, .muscleVolume:
             Group {
                 if let fixture {
                     content(fixture)
@@ -163,6 +169,9 @@ struct WorkoutDebugView: View {
                 }
                 .modelContainer(fixture.container)
             }
+        case .muscleVolume:
+            NavigationStack { MuscleVolumeView(now: .now) }
+                .modelContainer(fixture.container)
         default:
             WorkoutScreen()
                 .modelContainer(fixture.container)

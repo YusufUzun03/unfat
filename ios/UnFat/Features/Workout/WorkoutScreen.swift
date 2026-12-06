@@ -69,6 +69,14 @@ struct WorkoutScreen: View {
                 }
 
                 if !history.isEmpty {
+                    Section {
+                        NavigationLink {
+                            MuscleVolumeView()
+                        } label: {
+                            Label("Kas hacmi", systemImage: "figure.strengthtraining.traditional")
+                        }
+                    }
+
                     Section("Geçmiş") {
                         ForEach(history) { session in
                             NavigationLink {

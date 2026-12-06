@@ -545,5 +545,6 @@ struct ExerciseCatalogTests {
     }
     #expect(LaunchRoute.workoutEmpty.destination == .screen(.workout(.empty)))
     #expect(LaunchRoute.sessionSummary.destination == .screen(.workout(.sessionSummary)))
+    #expect(LaunchRoute.muscleVolume.destination == .screen(.workout(.muscleVolume)))
 }
 #endif
