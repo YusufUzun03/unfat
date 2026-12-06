@@ -54,7 +54,7 @@ final class WorkoutFixture {
             case .muscleVolume:
                 Fixtures.populate(context, now: now)
                 _ = try makeFinishedSession(in: context, now: now)
-                try useCatalogExercises(in: context)
+                try? useCatalogExercises(in: context)
                 return WorkoutFixture(container: container, session: nil, summary: nil)
             case .programEditor, .exercisePicker, .exerciseDetail:
                 return nil
