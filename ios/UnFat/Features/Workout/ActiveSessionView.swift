@@ -95,19 +95,27 @@ struct ActiveSessionView: View {
     // MARK: - Session list
 
     private var sessionList: some View {
-        List {
-            ForEach(session.sortedExercises) { exercise in
-                exerciseSection(exercise)
-            }
-            Section {
+        ScrollView {
+            VStack(spacing: Spacing.md) {
+                progressCard
+                ForEach(session.sortedExercises) { exercise in
+                    exerciseCard(exercise)
+                }
                 Button {
                     showsPicker = true
                 } label: {
-                    Label("Egzersiz ekle", systemImage: "plus.circle")
+                    Label("Egzersiz ekle", systemImage: "plus")
+                        .font(.headline)
                         .foregroundStyle(Palette.accent)
+                        .frame(maxWidth: .infinity, minHeight: 50)
+                        .background(Palette.accent.opacity(0.12), in: .capsule)
                 }
+                .buttonStyle(.plain)
             }
+            .padding(.horizontal, Spacing.sideMargin)
+            .padding(.vertical, Spacing.xs)
         }
+        .background(Palette.groupedBackground)
         .navigationTitle(session.name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -134,8 +142,10 @@ struct ActiveSessionView: View {
                     onAdd15: { rest.adjust(by: RestTimerMath.adjustStep) },
                     onSkip: { rest.skip() }
                 )
-                .padding(Spacing.md)
-                .background(.bar)
+                .heroSurface()
+                .tint(.white)
+                .padding(.horizontal, Spacing.sideMargin)
+                .padding(.bottom, Spacing.xs)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
@@ -198,11 +208,53 @@ struct ActiveSessionView: View {
         }
     }
 
-    private func exerciseSection(_ exercise: SessionExercise) -> some View {
+    private var allLogs: [SetLog] {
+        session.sortedExercises.flatMap { $0.sortedSetLogs }
+    }
+
+    /// Done sets over all sets, with a capsule bar and the elapsed time.
+    private var progressCard: some View {
+        let total = allLogs.count
+        let done = allLogs.filter(\.isDone).count
+        let fraction = total > 0 ? Double(done) / Double(total) : 0
+        return VStack(alignment: .leading, spacing: Spacing.sm) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(verbatim: "\(done)")
+                    .font(.system(size: 44, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                Text(verbatim: "/ \(total) set")
+                    .font(.title3.weight(.medium))
+                    .opacity(0.7)
+                Spacer(minLength: Spacing.sm)
+                Text(session.startedAt, style: .timer)
+                    .font(.system(.title3, design: .rounded, weight: .semibold))
+                    .monospacedDigit()
+                    .multilineTextAlignment(.trailing)
+                    .frame(maxWidth: 90, alignment: .trailing)
+            }
+            Capsule()
+                .fill(.white.opacity(0.18))
+                .frame(height: 8)
+                .overlay(alignment: .leading) {
+                    GeometryReader { proxy in
+                        Capsule()
+                            .fill(Palette.accent)
+                            .frame(width: proxy.size.width * fraction)
+                    }
+                }
+        }
+        .heroSurface()
+        .motion(.standard, value: done)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func exerciseCard(_ exercise: SessionExercise) -> some View {
         let logs = exercise.sortedSetLogs
         let previous = previousByRef[exercise.exerciseRef] ?? []
-        return Section {
+        return VStack(alignment: .leading, spacing: Spacing.sm) {
+            exerciseHeader(exercise)
             SetRowHeader()
+                .padding(.horizontal, Spacing.sm)
             ForEach(Array(logs.enumerated()), id: \.element.uuid) { index, log in
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     SetRow(
@@ -227,96 +279,99 @@ struct ActiveSessionView: View {
                             .foregroundStyle(Palette.secondaryLabel)
                     }
                 }
-                .contextMenu { setMenu(log) }
-                .swipeActions(edge: .trailing) {
-                    Button(role: .destructive) {
-                        WorkoutSessionService.deleteSet(log, from: exercise, in: context)
-                        save()
-                    } label: {
-                        Label("Sil", systemImage: "trash")
-                    }
-                }
+                .padding(.horizontal, Spacing.sm)
+                .padding(.vertical, Spacing.xs)
+                .background(
+                    log.isDone ? Palette.accent.opacity(0.14) : Palette.groupedBackground,
+                    in: .rect(cornerRadius: Radius.container, style: .continuous)
+                )
+                .contextMenu { setMenu(log, in: exercise) }
             }
             Button {
                 WorkoutSessionService.addSet(to: exercise, in: context)
                 save()
             } label: {
                 Label("Set ekle", systemImage: "plus")
+                    .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Palette.accent)
+                    .frame(maxWidth: .infinity, minHeight: 40)
             }
-        } header: {
-            HStack(alignment: .firstTextBaseline) {
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    if let group = exercise.supersetGroup {
-                        Text("Süperset \(String(UnicodeScalar(UInt8(64 + min(group, 26)))))")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(Palette.accent)
-                    }
-                    Text(verbatim: exercise.exerciseName)
-                        .font(.headline)
-                        .foregroundStyle(Palette.label)
-                    if let hint = progressionHint(for: exercise) {
-                        Text(verbatim: hint)
-                            .font(.footnote)
-                            .foregroundStyle(Palette.secondaryLabel)
-                            .monospacedDigit()
-                    }
-                    if let muscle = muscle(of: exercise) {
-                        Text(verbatim: muscle.title)
-                            .font(.footnote)
-                            .foregroundStyle(Palette.secondaryLabel)
-                    }
-                }
-                Spacer(minLength: Spacing.sm)
-                Menu {
-                    if let item = catalog.item(ref: exercise.exerciseRef) {
-                        Button {
-                            detailItem = item
-                        } label: {
-                            Label("Egzersiz detayı", systemImage: "info.circle")
-                        }
-                    }
-                    Button {
-                        WorkoutSessionService.addWarmUp(
-                            to: exercise,
-                            barKg: UserDefaults.standard.object(forKey: GymSettings.barKey) as? Double ?? TrainingTools.defaultBarKg,
-                            in: context
-                        )
-                        save()
-                    } label: {
-                        Label("Isınma setleri ekle", systemImage: "flame")
-                    }
-                    Button {
-                        plateTarget = PlateTarget(kg: workingWeight(of: exercise))
-                    } label: {
-                        Label("Plaka hesabı", systemImage: "circle.grid.2x1")
-                    }
-                    if exercise.order > 0 || exercise.supersetGroup != nil {
-                        Button {
-                            WorkoutSessionService.toggleSuperset(exercise, in: session)
-                            save()
-                        } label: {
-                            Label(
-                                exercise.supersetGroup == nil ? "Öncekiyle süperset yap" : "Süpersetten çıkar",
-                                systemImage: "link"
-                            )
-                        }
-                    }
-                    Button(role: .destructive) {
-                        WorkoutSessionService.deleteExercise(exercise, in: context)
-                        save()
-                    } label: {
-                        Label("Egzersizi sil", systemImage: "trash")
-                    }
-                } label: {
-                    Image(systemName: "ellipsis")
+            .buttonStyle(.plain)
+        }
+        .cardSurface()
+    }
+
+    private func exerciseHeader(_ exercise: SessionExercise) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                if let group = exercise.supersetGroup {
+                    Text("Süperset \(String(UnicodeScalar(UInt8(64 + min(group, 26)))))")
+                        .font(.caption.weight(.semibold))
                         .foregroundStyle(Palette.accent)
-                        .frame(minWidth: 44, minHeight: 44)
-                        .contentShape(.rect)
                 }
-                .accessibilityLabel(Text("Egzersiz seçenekleri"))
+                Text(verbatim: exercise.exerciseName)
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(Palette.label)
+                if let muscle = muscle(of: exercise) {
+                    Text(verbatim: muscle.title)
+                        .font(.footnote)
+                        .foregroundStyle(Palette.secondaryLabel)
+                }
+                if let hint = progressionHint(for: exercise) {
+                    Text(verbatim: hint)
+                        .font(.footnote.weight(.medium))
+                        .foregroundStyle(Palette.accent)
+                        .monospacedDigit()
+                }
             }
-            .textCase(nil)
+            Spacer(minLength: Spacing.sm)
+            Menu {
+                if let item = catalog.item(ref: exercise.exerciseRef) {
+                    Button {
+                        detailItem = item
+                    } label: {
+                        Label("Egzersiz detayı", systemImage: "info.circle")
+                    }
+                }
+                Button {
+                    WorkoutSessionService.addWarmUp(
+                        to: exercise,
+                        barKg: UserDefaults.standard.object(forKey: GymSettings.barKey) as? Double ?? TrainingTools.defaultBarKg,
+                        in: context
+                    )
+                    save()
+                } label: {
+                    Label("Isınma setleri ekle", systemImage: "flame")
+                }
+                Button {
+                    plateTarget = PlateTarget(kg: workingWeight(of: exercise))
+                } label: {
+                    Label("Plaka hesabı", systemImage: "circle.grid.2x1")
+                }
+                if exercise.order > 0 || exercise.supersetGroup != nil {
+                    Button {
+                        WorkoutSessionService.toggleSuperset(exercise, in: session)
+                        save()
+                    } label: {
+                        Label(
+                            exercise.supersetGroup == nil ? "Öncekiyle süperset yap" : "Süpersetten çıkar",
+                            systemImage: "link"
+                        )
+                    }
+                }
+                Button(role: .destructive) {
+                    WorkoutSessionService.deleteExercise(exercise, in: context)
+                    save()
+                } label: {
+                    Label("Egzersizi sil", systemImage: "trash")
+                }
+            } label: {
+                Image(systemName: "ellipsis")
+                    .foregroundStyle(Palette.accent)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(.rect)
+            }
+            .accessibilityLabel(Text("Egzersiz seçenekleri"))
         }
     }
 
@@ -345,7 +400,7 @@ struct ActiveSessionView: View {
     }
 
     @ViewBuilder
-    private func setMenu(_ log: SetLog) -> some View {
+    private func setMenu(_ log: SetLog, in exercise: SessionExercise) -> some View {
         Picker("Set türü", selection: Binding(get: { log.type }, set: { log.type = $0; save() })) {
             ForEach(SetType.allCases, id: \.self) { Text(verbatim: $0.title).tag($0) }
         }
@@ -368,6 +423,12 @@ struct ActiveSessionView: View {
             noteLog = log
         } label: {
             Label("Not", systemImage: "note.text")
+        }
+        Button(role: .destructive) {
+            WorkoutSessionService.deleteSet(log, from: exercise, in: context)
+            save()
+        } label: {
+            Label("Sil", systemImage: "trash")
         }
     }
 
