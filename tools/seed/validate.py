@@ -40,7 +40,7 @@ KCAL_EXCEPTIONS = {
 
 FOOD_KEYS = {"id", "name", "aliases", "category", "per100g", "servings", "source"}
 PER100_KEYS = {"kcal", "protein", "carbs", "fat", "fiber"}
-EX_KEYS = {"id", "nameTr", "nameEn", "primaryMuscle", "secondaryMuscles", "equipment", "kind", "met"}
+EX_KEYS = {"id", "nameTr", "nameEn", "primaryMuscle", "secondaryMuscles", "equipment", "kind", "met", "instructions"}
 
 
 def one_decimal(x) -> bool:
@@ -119,7 +119,7 @@ def check_exercises(errors: list[str]) -> int:
     ids, names = set(), set()
     for e in data["exercises"]:
         tag = f"exercise {e.get('id')}"
-        if set(e) != EX_KEYS:
+        if not (EX_KEYS - {"instructions"} <= set(e) <= EX_KEYS):
             errors.append(f"{tag}: keys {sorted(e)}")
             continue
         if not re.fullmatch(r"ex-\d{4}", e["id"]):
