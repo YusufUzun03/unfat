@@ -48,7 +48,8 @@ public enum TrainingTools {
         for (fraction, reps) in ramp {
             let raw = fraction == 0 ? barKg : workingKg * fraction
             let weight = (raw / stepKg).rounded() * stepKg
-            guard weight >= barKg, weight < workingKg, weight > (result.last?.weightKg ?? 0) else { continue }
+            let previous = result.last?.weightKg ?? 0
+            guard weight >= barKg, workingKg > weight, weight > previous else { continue }
             result.append(WarmUpSet(weightKg: weight, reps: reps))
         }
         return result
