@@ -182,7 +182,7 @@ struct FoodLogServiceTests {
         try context.save()
 
         let results = FoodLogService.search("mercimek", customFoods: [custom], catalog: catalog)
-        #expect(results.map(\.name) == ["Mercimek köftesi", "Mercimek çorbası"])
+        #expect(results.map(\.name) == ["Mercimek köftesi", "Mercimek çorbası", "Mercimek Çorbası Hazır Torba"])
         #expect(FoodLogService.search("xyz", customFoods: [custom], catalog: catalog).isEmpty)
     }
 
