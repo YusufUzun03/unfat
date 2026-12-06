@@ -96,6 +96,20 @@ struct DayEditorView: View {
                             Text(verbatim: summary(planned))
                                 .font(.footnote)
                                 .foregroundStyle(Palette.secondaryLabel)
+                            if planned.supersetGroup != nil {
+                                Text("Süperset")
+                                    .font(.caption)
+                                    .foregroundStyle(Palette.accent)
+                            }
+                        }
+                    }
+                    .contextMenu {
+                        if planned.order > 0 || planned.supersetGroup != nil {
+                            Button {
+                                WorkoutSessionService.toggleSuperset(planned, in: day)
+                            } label: {
+                                Text(planned.supersetGroup == nil ? "Öncekiyle süperset yap" : "Süpersetten çıkar")
+                            }
                         }
                     }
                 }

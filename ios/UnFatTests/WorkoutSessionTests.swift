@@ -400,6 +400,21 @@ struct WorkoutSessionServiceTests {
         #expect(session.sortedExercises.map(\.supersetGroup) == [2, 2])
     }
 
+    @Test func plannedSupersetTogglesWithinTheDay() throws {
+        let day = ProgramDay(name: "D", order: 0)
+        let a = PlannedExercise(exerciseRef: "seed:a", exerciseName: "A", order: 0)
+        let b = PlannedExercise(exerciseRef: "seed:b", exerciseName: "B", order: 1)
+        context.insert(day)
+        day.exercises = [a, b]
+
+        WorkoutSessionService.toggleSuperset(a, in: day)
+        #expect(a.supersetGroup == nil)
+        WorkoutSessionService.toggleSuperset(b, in: day)
+        #expect(a.supersetGroup == 1 && b.supersetGroup == 1)
+        WorkoutSessionService.toggleSuperset(b, in: day)
+        #expect(a.supersetGroup == nil && b.supersetGroup == nil)
+    }
+
     @Test func finishRemovesExercisesWithoutDoneSets() throws {
         let session = try WorkoutSessionService.startSession(day: nil, in: context, now: t0)
         try WorkoutSessionService.addExercise(item(), to: session, in: context)

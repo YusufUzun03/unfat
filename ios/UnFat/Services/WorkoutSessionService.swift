@@ -150,6 +150,23 @@ enum WorkoutSessionService {
         exercise.supersetGroup = group
     }
 
+    /// Planned-day version of `toggleSuperset`: links `exercise` with the one before it, or unlinks it.
+    static func toggleSuperset(_ exercise: PlannedExercise, in day: ProgramDay) {
+        let exercises = day.sortedExercises
+        if exercise.supersetGroup != nil {
+            let group = exercise.supersetGroup
+            exercise.supersetGroup = nil
+            let rest = exercises.filter { $0.supersetGroup == group }
+            if rest.count == 1 { rest[0].supersetGroup = nil }
+            return
+        }
+        guard let index = exercises.firstIndex(where: { $0 === exercise }), index > 0 else { return }
+        let previous = exercises[index - 1]
+        let group = previous.supersetGroup ?? ((exercises.compactMap(\.supersetGroup).max() ?? 0) + 1)
+        previous.supersetGroup = group
+        exercise.supersetGroup = group
+    }
+
     // MARK: - Start and edit
 
     /// Creates an active session. From a program day it copies the planned exercises with sets
