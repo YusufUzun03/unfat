@@ -179,7 +179,7 @@ def load_fedb() -> dict[str, dict]:
             raise SystemExit(f"free-exercise-db ids not found: {missing}")
         subset = {
             k: {f: full[k].get(f) for f in ("id", "name", "primaryMuscles", "secondaryMuscles",
-                                           "equipment", "category")}
+                                           "equipment", "category", "instructions")}
             for k in sorted(wanted)
         }
         dump(FEDB_SUBSET, {"source": "yuhonas/free-exercise-db dist/exercises.json (Unlicense)",
@@ -213,6 +213,7 @@ def build_exercises(lock: dict) -> list[dict]:
             "nameTr": name_tr, "nameEn": e["name"], "primaryMuscle": prim,
             "secondaryMuscles": sec, "equipment": EQUIPMENT_MAP.get(e["equipment"], "other"),
             "kind": "strength", "met": met,
+            "instructions": [t.replace("�", "1/2") for t in (e.get("instructions") or [])],
         }))
     for fid, name_tr, name_en, equipment, met in exercises_table.CARDIO:
         rows.append((fid or f"cardio:{name_en}", {

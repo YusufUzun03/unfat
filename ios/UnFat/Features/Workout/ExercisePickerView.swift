@@ -12,6 +12,7 @@ struct ExercisePickerView: View {
     @State private var query = ""
     @State private var muscleSelection: String? = Self.allID
     @State private var showsCreateSheet = false
+    @State private var detailItem: ExerciseItem?
 
     private static let allID = "all"
 
@@ -46,13 +47,25 @@ struct ExercisePickerView: View {
                 }
                 Section {
                     ForEach(results) { item in
-                        Button {
-                            onPick(item)
-                            dismiss()
-                        } label: {
-                            row(item)
+                        HStack(spacing: Spacing.sm) {
+                            Button {
+                                onPick(item)
+                                dismiss()
+                            } label: {
+                                row(item)
+                            }
+                            .buttonStyle(.plain)
+                            Button {
+                                detailItem = item
+                            } label: {
+                                Image(systemName: "info.circle")
+                                    .foregroundStyle(Palette.accent)
+                                    .frame(minWidth: 44, minHeight: 44)
+                                    .contentShape(.rect)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(Text("Egzersiz detayı"))
                         }
-                        .buttonStyle(.plain)
                     }
                 }
             }
@@ -71,6 +84,9 @@ struct ExercisePickerView: View {
             }
             .sheet(isPresented: $showsCreateSheet) {
                 CustomExerciseSheet()
+            }
+            .sheet(item: $detailItem) { item in
+                NavigationStack { ExerciseDetailView(item: item) }
             }
             .onChange(of: customExercises.map(\.uuid), initial: true) {
                 catalog = ExerciseCatalog(seed: .shared, custom: customExercises.map(ExerciseItem.init(custom:)))

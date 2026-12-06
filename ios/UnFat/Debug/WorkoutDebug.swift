@@ -9,6 +9,7 @@ enum WorkoutDebugScreen: Hashable, Sendable {
     case empty
     case programEditor
     case exercisePicker
+    case exerciseDetail
     /// Active session: 2 exercises, some sets done, rest timer running.
     case session
     /// Summary after finishing a session that set at least one record.
@@ -48,7 +49,7 @@ final class WorkoutFixture {
                 Fixtures.populate(context, now: now)
                 let (session, summary) = try makeFinishedSession(in: context, now: now)
                 return WorkoutFixture(container: container, session: session, summary: summary)
-            case .programEditor, .exercisePicker:
+            case .programEditor, .exercisePicker, .exerciseDetail:
                 return nil
             }
         } catch {
@@ -120,6 +121,12 @@ struct WorkoutDebugView: View {
             ProgramEditorDebugView()
         case .exercisePicker:
             ExercisePickerView { _ in }
+        case .exerciseDetail:
+            NavigationStack {
+                if let item = ExerciseCatalog(seed: .shared).search("bench press").first {
+                    ExerciseDetailView(item: item)
+                }
+            }
         case .empty, .session, .sessionSummary:
             Group {
                 if let fixture {

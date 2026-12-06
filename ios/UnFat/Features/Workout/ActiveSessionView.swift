@@ -47,6 +47,7 @@ struct ActiveSessionView: View {
     @State private var previousByRef: [String: [SetValue]] = [:]
     @State private var editing: SetEdit?
     @State private var showsPicker = false
+    @State private var detailItem: ExerciseItem?
     @State private var showsFinishDialog = false
     @State private var finishedSummary: SessionSummary?
     @State private var isClosing = false
@@ -134,6 +135,9 @@ struct ActiveSessionView: View {
             SetValueSheet(edit: edit) { value in
                 apply(value, to: edit)
             }
+        }
+        .sheet(item: $detailItem) { item in
+            NavigationStack { ExerciseDetailView(item: item) }
         }
         .sheet(isPresented: $showsPicker) {
             ExercisePickerView { item in
@@ -225,6 +229,13 @@ struct ActiveSessionView: View {
                 }
                 Spacer(minLength: Spacing.sm)
                 Menu {
+                    if let item = catalog.item(ref: exercise.exerciseRef) {
+                        Button {
+                            detailItem = item
+                        } label: {
+                            Label("Egzersiz detayı", systemImage: "info.circle")
+                        }
+                    }
                     Button(role: .destructive) {
                         WorkoutSessionService.deleteExercise(exercise, in: context)
                         save()

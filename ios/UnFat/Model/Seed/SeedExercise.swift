@@ -29,6 +29,8 @@ struct SeedExercise: Codable, Sendable, Hashable, Identifiable {
     var equipment: Equipment
     var kind: ExerciseKind
     var met: Double
+    /// English how-to steps from free-exercise-db; empty for cardio and a few strength moves.
+    var instructions: [String]
 
     init(
         id: String,
@@ -38,7 +40,8 @@ struct SeedExercise: Codable, Sendable, Hashable, Identifiable {
         secondaryMuscles: [Muscle] = [],
         equipment: Equipment,
         kind: ExerciseKind,
-        met: Double
+        met: Double,
+        instructions: [String] = []
     ) {
         self.id = id
         self.nameTr = nameTr
@@ -48,10 +51,11 @@ struct SeedExercise: Codable, Sendable, Hashable, Identifiable {
         self.equipment = equipment
         self.kind = kind
         self.met = met
+        self.instructions = instructions
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, nameTr, nameEn, primaryMuscle, secondaryMuscles, equipment, kind, met
+        case id, nameTr, nameEn, primaryMuscle, secondaryMuscles, equipment, kind, met, instructions
     }
 
     init(from decoder: any Decoder) throws {
@@ -66,6 +70,7 @@ struct SeedExercise: Codable, Sendable, Hashable, Identifiable {
         equipment = Equipment(rawValue: equipmentRaw) ?? .other
         kind = try container.decode(ExerciseKind.self, forKey: .kind)
         met = try container.decode(Double.self, forKey: .met)
+        instructions = try container.decodeIfPresent([String].self, forKey: .instructions) ?? []
     }
 
     var exerciseRef: String { ItemRef.seed(id) }

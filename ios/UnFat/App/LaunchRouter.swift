@@ -48,6 +48,7 @@ enum LaunchRoute: String, CaseIterable, Sendable {
     case workoutEmpty = "workout-empty"
     case programEditor = "program-editor"
     case exercisePicker = "exercise-picker"
+    case exerciseDetail = "exercise-detail"
     case session
     case sessionSummary = "session-summary"
     case progress90 = "progress-90"
@@ -92,6 +93,7 @@ enum LaunchRoute: String, CaseIterable, Sendable {
         case .workoutEmpty: .screen(.workout(.empty))
         case .programEditor: .screen(.workout(.programEditor))
         case .exercisePicker: .screen(.workout(.exercisePicker))
+        case .exerciseDetail: .screen(.workout(.exerciseDetail))
         case .session: .screen(.workout(.session))
         case .sessionSummary: .screen(.workout(.sessionSummary))
         case .progress90: .screen(.progress(.range90))

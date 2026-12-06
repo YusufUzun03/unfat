@@ -10,6 +10,9 @@ struct ExerciseItem: Identifiable, Hashable, Sendable {
     let kind: ExerciseKind
     let met: Double
     let isCustom: Bool
+    let secondaryMuscles: [Muscle]
+    /// English how-to steps (seed only).
+    let instructions: [String]
 
     init(seed: SeedExercise) {
         id = ItemRef.seed(seed.id)
@@ -19,6 +22,8 @@ struct ExerciseItem: Identifiable, Hashable, Sendable {
         kind = seed.kind
         met = seed.met
         isCustom = false
+        secondaryMuscles = seed.secondaryMuscles
+        instructions = seed.instructions
     }
 
     init(custom: CustomExercise) {
@@ -29,6 +34,8 @@ struct ExerciseItem: Identifiable, Hashable, Sendable {
         kind = custom.kind
         met = custom.met
         isCustom = true
+        secondaryMuscles = []
+        instructions = []
     }
 
     init(
@@ -38,7 +45,9 @@ struct ExerciseItem: Identifiable, Hashable, Sendable {
         equipment: Equipment,
         kind: ExerciseKind = .strength,
         met: Double = 5.0,
-        isCustom: Bool = false
+        isCustom: Bool = false,
+        secondaryMuscles: [Muscle] = [],
+        instructions: [String] = []
     ) {
         self.id = id
         self.name = name
@@ -47,6 +56,8 @@ struct ExerciseItem: Identifiable, Hashable, Sendable {
         self.kind = kind
         self.met = met
         self.isCustom = isCustom
+        self.secondaryMuscles = secondaryMuscles
+        self.instructions = instructions
     }
 }
 
