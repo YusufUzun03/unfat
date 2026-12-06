@@ -96,26 +96,30 @@ struct PercentTableSection: View {
     let oneRepMaxKg: Double
 
     var body: some View {
-        Section {
-            ForEach(TrainingTools.percentTable(oneRepMaxKg: oneRepMaxKg), id: \.percent) { row in
-                HStack {
-                    Text(verbatim: "%\(row.percent)").foregroundStyle(Palette.secondaryLabel)
-                    Spacer()
-                    Text("\(row.weightKg, format: .number.precision(.fractionLength(0...1))) kg")
-                    if let reps = row.reps {
-                        Text(verbatim: "× \(reps)")
-                            .foregroundStyle(Palette.secondaryLabel)
-                            .frame(minWidth: 44, alignment: .trailing)
-                    } else {
-                        Text(verbatim: "").frame(minWidth: 44)
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            CardSectionTitle("1RM yüzdeleri")
+            VStack(spacing: Spacing.sm) {
+                ForEach(TrainingTools.percentTable(oneRepMaxKg: oneRepMaxKg), id: \.percent) { row in
+                    HStack {
+                        Text(verbatim: "%\(row.percent)").foregroundStyle(Palette.secondaryLabel)
+                        Spacer()
+                        Text("\(row.weightKg, format: .number.precision(.fractionLength(0...1))) kg")
+                        if let reps = row.reps {
+                            Text(verbatim: "× \(reps)")
+                                .foregroundStyle(Palette.secondaryLabel)
+                                .frame(minWidth: 44, alignment: .trailing)
+                        } else {
+                            Text(verbatim: "").frame(minWidth: 44)
+                        }
                     }
+                    .monospacedDigit()
                 }
-                .monospacedDigit()
+                Text("En iyi tahmini 1RM: \(oneRepMaxKg, format: .number.precision(.fractionLength(0...1))) kg. Tekrar sayıları Epley formülünden.")
+                    .font(.footnote)
+                    .foregroundStyle(Palette.secondaryLabel)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
-        } header: {
-            Text("1RM yüzdeleri")
-        } footer: {
-            Text("En iyi tahmini 1RM: \(oneRepMaxKg, format: .number.precision(.fractionLength(0...1))) kg. Tekrar sayıları Epley formülünden.")
+            .cardSurface()
         }
     }
 }
