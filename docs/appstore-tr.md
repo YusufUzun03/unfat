@@ -6,7 +6,7 @@ Turkey storefront only. Paste into App Store Connect; limits in brackets.
 - **Name** [30]: UnFat
 - **Subtitle** [30]: Kalori ve antrenman takibi
 - **Primary category**: Health & Fitness · **Secondary**: Food & Drink
-- **Age rating**: answer "None" to every question (4+). Re-check the Gemini terms when task 9 ships; switch to 18+ only if they require it.
+- **Age rating**: answer "None" to every question (4+).
 - **Privacy policy URL**: https://yusufuzun03.github.io/unfat/privacy.html
 - **Support URL**: https://github.com/YusufUzun03/unfat/issues
 - **Price**: free, no in-app purchases
@@ -49,7 +49,6 @@ kalori,diyet,makro,protein,kilo,antrenman,spor,fitness,beslenme,barkod,öğün,s
 
 ## App Privacy (nutrition label)
 - Data collection: **Data Not Collected** (everything stays on device or in the user's private iCloud; barcode lookups send only the barcode number).
-- Revisit with task 9: photos sent to Gemini make "Photos or Videos" / "Other User Content" collected, not linked to identity, not used for tracking.
 
 ## App Review notes
 UnFat needs no account. HealthKit: reads body mass, steps and active energy to show daily totals and estimate energy expenditure; writes finished strength workouts. Health data is stored only in a local, non-synced store and never sent to iCloud or any server. iCloud sync (CloudKit private database) is opt-in from Settings. The methodology and disclaimer page is in Settings > Yöntem ve uyarı.

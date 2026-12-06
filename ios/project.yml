@@ -73,8 +73,8 @@ targets:
           - remote-notification
         NSHealthShareUsageDescription: UnFat, hedeflerini ve günlük özetini hesaplamak için Sağlık'taki kilo, adım ve aktif enerji verilerini okur.
         NSHealthUpdateUsageDescription: UnFat, tamamladığın antrenmanları, yaktığın enerjiyi, günlük aldığın kaloriyi ve içtiğin suyu Sağlık'a kaydeder.
-        NSCameraUsageDescription: UnFat, barkod okumak ve yemeğinin fotoğrafını çekmek için kamerayı kullanır.
-        NSPhotoLibraryUsageDescription: UnFat, kalori tahmini için seçtiğin yemek fotoğrafını kullanır.
+        NSCameraUsageDescription: UnFat, barkod okumak için kamerayı kullanır.
+        NSPhotoLibraryUsageDescription: UnFat, ilerleme fotoğrafı eklemen için fotoğraf kitaplığına erişir.
     scheme:
       testTargets:
         - UnFatTests
