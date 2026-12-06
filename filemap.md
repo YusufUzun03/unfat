@@ -33,6 +33,8 @@
 - `ios/UnFat/Services/RestTimerController.swift` — date-based rest timer math + `@Observable` controller; `onEvent` feeds the Live Activity controller; `restore(start:end:now:)` brings back a rest saved in the App Group (no event)
 - `ios/UnFat/Services/ProgramTemplates.swift` — Full body 3 / Üst-Alt 4 / İtme-Çekme-Bacak 6 day templates from seed exercise ids
 - `ios/UnFat/Features/Workout/ExerciseDetailView.swift` — exercise detail: muscles, equipment, how-to steps, link to progress; opened from picker (info button) and session menu
+- `ios/UnFat/Model/Meal.swift` — `Meal` buckets (default from log time, override in `FoodEntry.mealRaw`)
+- `ios/UnFat/Services/DaySummaries.swift` — meal grouping, 7-day summary, `WaterService`
 - `ios/UnFat/Services/ExerciseCatalog.swift` — `ExerciseItem` + seed/custom catalog with Turkish-folded search
 - `ios/UnFat/Debug/ProgressDebug.swift` — DEBUG views for `progress-90`, `progress-empty`, `weight-entry`, `exercise-progress`
 - `ios/UnFat/Debug/WorkoutDebug.swift` — DEBUG fixtures and views for `workout-empty`, `program-editor`, `exercise-picker`, `session`, `session-summary`

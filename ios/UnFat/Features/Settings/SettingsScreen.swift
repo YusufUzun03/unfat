@@ -17,6 +17,8 @@ struct SettingsScreen: View {
     /// Value at launch; the container only reads the preference then, so a change needs a relaunch.
     @State private var syncAtLaunch = SyncPreference.isEnabled()
     @State private var notificationStatus: UNAuthorizationStatus?
+    @AppStorage(WaterService.goalKey) private var waterGoalMl = WaterService.defaultGoalMl
+    @AppStorage(WaterService.glassKey) private var waterGlassMl = WaterService.defaultGlassMl
 
     init() {
         var descriptor = FetchDescriptor<WeightEntry>(sortBy: [SortDescriptor(\WeightEntry.date, order: .reverse)])
@@ -38,6 +40,17 @@ struct SettingsScreen: View {
                                 Label("Hedefler", systemImage: "target")
                             }
                         }
+                    }
+                }
+
+                Section("Su") {
+                    Stepper(value: $waterGoalMl, in: 500...6000, step: 250) {
+                        LabeledContent("Günlük hedef") {
+                            Text("\(Double(waterGoalMl) / 1000, format: .number.precision(.fractionLength(0...2))) L")
+                        }
+                    }
+                    Stepper(value: $waterGlassMl, in: 100...500, step: 50) {
+                        LabeledContent("Bardak", value: "\(waterGlassMl) ml")
                     }
                 }
 

@@ -25,6 +25,7 @@ enum UnFatSchemaV1: VersionedSchema {
             SessionExercise.self,
             SetLog.self,
             CustomExercise.self,
+            WaterDay.self,
         ]
     }
 

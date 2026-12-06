@@ -49,6 +49,18 @@ final class CustomFood {
     var foodRef: String { ItemRef.custom(uuid) }
 }
 
+/// Water drunk on one calendar day (`day` is its start of day).
+@Model
+final class WaterDay {
+    var day: Date = Date.now
+    var ml: Int = 0
+
+    init(day: Date, ml: Int = 0) {
+        self.day = day
+        self.ml = ml
+    }
+}
+
 /// One logged food on the timeline. Stores a nutrition snapshot plus a `foodRef` string,
 /// never a relationship to a food.
 /// Quick-kcal entries use `grams = 100` and `kcalPer100g = kcal` (see `quickAdd`).
@@ -71,8 +83,10 @@ final class FoodEntry {
     var sourceRaw: String = FoodSource.custom.rawValue
     /// `seed:<id>`, `off:<barcode>`, `custom:<uuid>`, `quick` or `photo` (see `ItemRef`).
     var foodRef: String = ""
-    /// Optional free-text tag; there are no meal buckets.
+    /// Optional free-text tag.
     var tag: String?
+    /// `Meal` raw value when the user moved the entry to another meal; nil = derived from `loggedAt`.
+    var mealRaw: String?
 
     init(
         name: String,

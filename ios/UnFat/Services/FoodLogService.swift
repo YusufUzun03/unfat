@@ -532,6 +532,7 @@ enum FoodLogService {
                 loggedAt: calendar.date(byAdding: .day, value: 1, to: entry.loggedAt) ?? now,
                 tag: entry.tag
             )
+            copy.mealRaw = entry.mealRaw
             context.insert(copy)
         }
         if !source.isEmpty { try save(context) }

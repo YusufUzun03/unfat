@@ -9,6 +9,10 @@ struct TodayScreen: View {
     @Query private var entries: [FoodEntry]
     @Query private var profiles: [UserProfile]
     @Query private var healthDays: [HealthDaySummary]
+    @Query private var waterDays: [WaterDay]
+    @Query private var sessions: [WorkoutSession]
+    @AppStorage(WaterService.goalKey) private var waterGoalMl = WaterService.defaultGoalMl
+    @AppStorage(WaterService.glassKey) private var waterGlassMl = WaterService.defaultGlassMl
     @State private var editingEntry: FoodEntry?
     @State private var savedTick = 0
     @State private var isCopyConfirmationPresented = false
@@ -23,6 +27,14 @@ struct TodayScreen: View {
         var healthDescriptor = FetchDescriptor<HealthDaySummary>(sortBy: [SortDescriptor(\HealthDaySummary.day, order: .reverse)])
         healthDescriptor.fetchLimit = 7
         _healthDays = Query(healthDescriptor)
+
+        var waterDescriptor = FetchDescriptor<WaterDay>(sortBy: [SortDescriptor(\WaterDay.day, order: .reverse)])
+        waterDescriptor.fetchLimit = 1
+        _waterDays = Query(waterDescriptor)
+
+        var sessionDescriptor = FetchDescriptor<WorkoutSession>(sortBy: [SortDescriptor(\WorkoutSession.startedAt, order: .reverse)])
+        sessionDescriptor.fetchLimit = 20
+        _sessions = Query(sessionDescriptor)
     }
 
     private var todayEntries: [FoodEntry] {
@@ -59,14 +71,31 @@ struct TodayScreen: View {
                         }
                     }
                 }
-                Section("Bugün yediklerin") {
-                    if today.isEmpty {
+                if today.isEmpty {
+                    Section("Bugün yediklerin") {
                         emptyState
-                    } else {
-                        ForEach(today) { entry in
-                            row(entry)
+                    }
+                } else {
+                    ForEach(DaySummaries.groupByMeal(today)) { group in
+                        Section {
+                            ForEach(group.entries) { entry in
+                                row(entry)
+                            }
+                        } header: {
+                            HStack {
+                                Text(verbatim: group.meal.title)
+                                Spacer()
+                                Text("\(group.totals.kcal.formatted(.number.precision(.fractionLength(0)))) kcal")
+                                    .monospacedDigit()
+                            }
                         }
                     }
+                }
+                Section("Su") {
+                    waterRow
+                }
+                Section("Son 7 gün") {
+                    weeklyRows
                 }
             }
             .navigationTitle("Bugün")
@@ -151,6 +180,21 @@ struct TodayScreen: View {
             }
         }
         .contextMenu {
+            Menu {
+                ForEach(Meal.allCases, id: \.self) { meal in
+                    Button {
+                        move(entry, to: meal)
+                    } label: {
+                        if entry.meal == meal {
+                            Label(meal.title, systemImage: "checkmark")
+                        } else {
+                            Text(verbatim: meal.title)
+                        }
+                    }
+                }
+            } label: {
+                Label("Öğünü değiştir", systemImage: "fork.knife")
+            }
             if FoodLogService.isLoggableRef(entry.foodRef) {
                 Button {
                     addFavorite(entry)
@@ -161,7 +205,78 @@ struct TodayScreen: View {
         }
     }
 
+    private var waterMl: Int {
+        waterDays.first { Calendar.current.isDateInToday($0.day) }?.ml ?? 0
+    }
+
+    private var waterRow: some View {
+        HStack(spacing: Spacing.sm) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                Text("\(Double(waterMl) / 1000, format: .number.precision(.fractionLength(0...2))) / \(Double(waterGoalMl) / 1000, format: .number.precision(.fractionLength(0...2))) L")
+                    .roundedNumbers()
+                ProgressView(value: min(Double(waterMl), Double(max(waterGoalMl, 1))), total: Double(max(waterGoalMl, 1)))
+                    .tint(Palette.accent)
+            }
+            Spacer(minLength: Spacing.xs)
+            Button {
+                addWater(-waterGlassMl)
+            } label: {
+                Image(systemName: "minus.circle").frame(minWidth: 44, minHeight: 44).contentShape(.rect)
+            }
+            .buttonStyle(.borderless)
+            .disabled(waterMl == 0)
+            .accessibilityLabel(Text("Bir bardak azalt"))
+            Button {
+                addWater(waterGlassMl)
+            } label: {
+                Image(systemName: "plus.circle.fill").frame(minWidth: 44, minHeight: 44).contentShape(.rect)
+            }
+            .buttonStyle(.borderless)
+            .foregroundStyle(Palette.accent)
+            .accessibilityLabel(Text("Bir bardak ekle"))
+        }
+    }
+
+    @ViewBuilder private var weeklyRows: some View {
+        let week = DaySummaries.weekly(
+            entries: entries,
+            sessionDates: sessions.filter { !$0.isActive }.map(\.startedAt),
+            targetKcal: profile?.targetKcal ?? 0
+        )
+        LabeledContent("Ortalama alım") {
+            if let average = week.averageKcal {
+                Text("\(average.formatted(.number.precision(.fractionLength(0)))) kcal").roundedNumbers()
+            } else {
+                Text(verbatim: "–").foregroundStyle(Palette.secondaryLabel)
+            }
+        }
+        LabeledContent("Hedefe uyum") {
+            Text("\(week.onTargetDays) / \(week.loggedDays) gün").roundedNumbers()
+        }
+        LabeledContent("Antrenman") {
+            Text("\(week.sessions) seans").roundedNumbers()
+        }
+    }
+
     // MARK: - Actions
+
+    private func addWater(_ ml: Int) {
+        do {
+            try WaterService.add(ml: ml, in: context)
+            savedTick += 1
+        } catch {
+            actionFailed = true
+        }
+    }
+
+    private func move(_ entry: FoodEntry, to meal: Meal) {
+        entry.mealRaw = meal == Meal.defaultMeal(for: entry.loggedAt) ? nil : meal.rawValue
+        do {
+            try context.save()
+        } catch {
+            actionFailed = true
+        }
+    }
 
     private func delete(_ entry: FoodEntry) {
         do {
