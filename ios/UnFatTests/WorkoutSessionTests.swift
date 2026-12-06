@@ -335,6 +335,37 @@ struct WorkoutSessionServiceTests {
         #expect(try WorkoutSessionService.previousSets(forRef: exercise.exerciseRef, in: context).map(\.weightKg) == [60])
     }
 
+    @Test func warmUpRampIsInsertedBeforeTheWorkingSets() throws {
+        let session = try WorkoutSessionService.startSession(day: nil, in: context, now: t0)
+        let exercise = try WorkoutSessionService.addExercise(item(), to: session, in: context)
+        #expect(WorkoutSessionService.addWarmUp(to: exercise, in: context) == 0) // no weight yet
+
+        for log in exercise.sortedSetLogs { log.weightKg = 100 }
+        #expect(WorkoutSessionService.addWarmUp(to: exercise, in: context) == 4)
+        let logs = exercise.sortedSetLogs
+        #expect(logs.count == 7)
+        #expect(logs.map(\.order) == Array(0..<7))
+        #expect(logs.prefix(4).map(\.weightKg) == [20, 50, 70, 85])
+        #expect(logs.prefix(4).allSatisfy { $0.type == .warmup && !$0.isDone })
+        #expect(logs.suffix(3).allSatisfy { $0.type == .normal && $0.weightKg == 100 })
+    }
+
+    @Test func bestOneRepMaxIgnoresWarmUps() throws {
+        let session = try WorkoutSessionService.startSession(day: nil, in: context, now: t0)
+        let exercise = try WorkoutSessionService.addExercise(item(), to: session, in: context)
+        let logs = exercise.sortedSetLogs
+        logs[0].type = .warmup
+        for (log, kg) in zip(logs.prefix(2), [200.0, 60.0]) {
+            log.weightKg = kg
+            log.reps = 5
+            WorkoutSessionService.toggleSet(log, now: t0.addingTimeInterval(300))
+        }
+        _ = try WorkoutSessionService.finish(session, catalog: catalog, in: context, now: t0.addingTimeInterval(900))
+        // 60 x 5: 60 * (1 + 5/30) = 70.
+        #expect(try #require(WorkoutSessionService.bestOneRepMax(forRef: exercise.exerciseRef, in: context)) == 70)
+        #expect(WorkoutSessionService.bestOneRepMax(forRef: "seed:none", in: context) == nil)
+    }
+
     @Test func supersetLinksWithThePreviousExerciseAndUnlinks() throws {
         let session = try WorkoutSessionService.startSession(day: nil, in: context, now: t0)
         let a = try WorkoutSessionService.addExercise(item(), to: session, in: context)

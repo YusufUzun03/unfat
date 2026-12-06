@@ -32,6 +32,7 @@
 - `ios/UnFat/Services/HealthSyncService.swift` — `@MainActor` `HealthSyncService` (connect, refresh 7 days into local `HealthDaySummary`, workout write after finish) and `HealthSummaryStore.upsert`
 - `ios/UnFat/Services/RestTimerController.swift` — date-based rest timer math + `@Observable` controller; `onEvent` feeds the Live Activity controller; `restore(start:end:now:)` brings back a rest saved in the App Group (no event)
 - `ios/UnFat/Services/ProgramTemplates.swift` — Full body 3 / Üst-Alt 4 / İtme-Çekme-Bacak 6 day templates from seed exercise ids
+- `ios/UnFat/Features/Workout/TrainingToolsViews.swift` — plate calculator sheet, 1RM percentage section, bar/plate settings section, `GymSettings` keys
 - `ios/UnFat/Features/Workout/ExerciseDetailView.swift` — exercise detail: muscles, equipment, how-to steps, link to progress; opened from picker (info button) and session menu
 - `ios/UnFat/Model/Meal.swift` — `Meal` buckets (default from log time, override in `FoodEntry.mealRaw`)
 - `ios/UnFat/Services/DaySummaries.swift` — meal grouping, 7-day summary, `WaterService`
@@ -90,6 +91,7 @@
 - `ios/UnFatCore/Sources/UnFatCore/Trend.swift` — EMA trend weight
 - `ios/UnFatCore/Sources/UnFatCore/AdaptiveTDEE.swift` — adaptive TDEE update and eligibility
 - `ios/UnFatCore/Sources/UnFatCore/Workout.swift` — MET kcal, Epley e1RM, PR detection
+- `ios/UnFatCore/Sources/UnFatCore/TrainingTools.swift` — plate loading, warm-up ramp, 1RM percentage table, double-progression suggestion
 - `ios/UnFatCore/Sources/UnFatCore/ProgressStats.swift` — weekly intake means, TDEE coverage, target suggestion, exercise sessions/summaries/records
 - `ios/UnFatCore/Sources/UnFatCore/Units.swift` — unit conversions and display rounding
 - `ios/UnFatCore/Tests/UnFatCoreTests/*.swift` — formula tests with hand-computed values

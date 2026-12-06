@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import UnFatCore
 
 /// Ends the rest timer when its end date passes (also after the app returns to the foreground).
 /// Applied to the active session and to the Workout tab so a minimized session still completes.
@@ -50,12 +51,18 @@ struct ActiveSessionView: View {
     @State private var noteText = ""
     @State private var showsPicker = false
     @State private var detailItem: ExerciseItem?
+    @State private var plateTarget: PlateTarget?
     @State private var showsFinishDialog = false
     @State private var finishedSummary: SessionSummary?
     @State private var isClosing = false
     @State private var saveFailed = false
 
     /// One kg or reps field of one set, edited in the keypad sheet.
+    private struct PlateTarget: Identifiable {
+        let kg: Double
+        var id: Double { kg }
+    }
+
     fileprivate struct SetEdit: Identifiable {
         enum Field: String { case weight, reps }
         let log: SetLog
@@ -140,6 +147,10 @@ struct ActiveSessionView: View {
         }
         .sheet(item: $detailItem) { item in
             NavigationStack { ExerciseDetailView(item: item) }
+        }
+        .sheet(item: $plateTarget) { target in
+            PlateCalculatorView(targetKg: target.kg)
+                .presentationDetents([.medium, .large])
         }
         .alert("Set notu", isPresented: Binding(get: { noteLog != nil }, set: { if !$0 { noteLog = nil } })) {
             TextField("Not", text: $noteText)
@@ -244,6 +255,12 @@ struct ActiveSessionView: View {
                     Text(verbatim: exercise.exerciseName)
                         .font(.headline)
                         .foregroundStyle(Palette.label)
+                    if let hint = progressionHint(for: exercise) {
+                        Text(verbatim: hint)
+                            .font(.footnote)
+                            .foregroundStyle(Palette.secondaryLabel)
+                            .monospacedDigit()
+                    }
                     if let muscle = muscle(of: exercise) {
                         Text(verbatim: muscle.title)
                             .font(.footnote)
@@ -258,6 +275,21 @@ struct ActiveSessionView: View {
                         } label: {
                             Label("Egzersiz detayı", systemImage: "info.circle")
                         }
+                    }
+                    Button {
+                        WorkoutSessionService.addWarmUp(
+                            to: exercise,
+                            barKg: UserDefaults.standard.object(forKey: GymSettings.barKey) as? Double ?? TrainingTools.defaultBarKg,
+                            in: context
+                        )
+                        save()
+                    } label: {
+                        Label("Isınma setleri ekle", systemImage: "flame")
+                    }
+                    Button {
+                        plateTarget = PlateTarget(kg: workingWeight(of: exercise))
+                    } label: {
+                        Label("Plaka hesabı", systemImage: "circle.grid.2x1")
                     }
                     if exercise.order > 0 || exercise.supersetGroup != nil {
                         Button {
@@ -289,6 +321,20 @@ struct ActiveSessionView: View {
     }
 
     // MARK: - Set details
+
+    private func workingWeight(of exercise: SessionExercise) -> Double {
+        exercise.sortedSetLogs.first { $0.type != .warmup && $0.weightKg > 0 }?.weightKg ?? 0
+    }
+
+    /// "Sonraki seans" hint from the last finished session, 8-12 reps unless the plan says otherwise.
+    private func progressionHint(for exercise: SessionExercise) -> String? {
+        guard let previous = previousByRef[exercise.exerciseRef], !previous.isEmpty,
+              let suggestion = TrainingTools.progression(
+                  lastSets: previous.map { ($0.weightKg, $0.reps) }, repMin: 8, repMax: 12
+              ) else { return nil }
+        let kg = suggestion.weightKg.formatted(.number.precision(.fractionLength(0...1)))
+        return "Önerilen: \(kg) kg × \(suggestion.reps)"
+    }
 
     private func setDetail(_ log: SetLog) -> String? {
         var parts: [String] = []

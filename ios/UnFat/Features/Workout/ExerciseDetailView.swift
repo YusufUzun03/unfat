@@ -4,6 +4,7 @@ import SwiftUI
 /// Callers provide the `NavigationStack` (sheet) or push it.
 struct ExerciseDetailView: View {
     let item: ExerciseItem
+    @Environment(\.modelContext) private var context
 
     var body: some View {
         List {
@@ -34,6 +35,9 @@ struct ExerciseDetailView: View {
                 } footer: {
                     Text("Adımlar free-exercise-db kaynağından, İngilizce.")
                 }
+            }
+            if let oneRM = WorkoutSessionService.bestOneRepMax(forRef: item.id, in: context) {
+                PercentTableSection(oneRepMaxKg: oneRM)
             }
             Section {
                 NavigationLink {

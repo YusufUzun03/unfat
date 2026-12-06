@@ -253,6 +253,38 @@ enum WorkoutSessionService {
         return log
     }
 
+    /// Inserts a warm-up ramp before the existing sets, based on the first working set's weight.
+    /// Returns how many sets were added (0 without a working weight above the bar).
+    @discardableResult
+    static func addWarmUp(
+        to exercise: SessionExercise,
+        barKg: Double = TrainingTools.defaultBarKg,
+        in context: ModelContext
+    ) -> Int {
+        let logs = exercise.sortedSetLogs
+        guard let working = logs.first(where: { $0.type != .warmup && $0.weightKg > 0 }) else { return 0 }
+        let ramp = TrainingTools.warmUp(workingKg: working.weightKg, barKg: barKg)
+        guard !ramp.isEmpty else { return 0 }
+        for log in logs { log.order += ramp.count }
+        for (index, step) in ramp.enumerated() {
+            let log = SetLog(order: index, reps: step.reps, weightKg: step.weightKg)
+            log.type = .warmup
+            context.insert(log)
+            log.sessionExercise = exercise
+        }
+        return ramp.count
+    }
+
+    /// Best Epley e1RM over the counted sets of every finished session for `ref`.
+    static func bestOneRepMax(forRef ref: String, in context: ModelContext) -> Double? {
+        let sessions = (try? finishedSessions(in: context)) ?? []
+        return sessions
+            .flatMap { setRecords(of: $0) }
+            .filter { $0.exerciseID == ref }
+            .compactMap { Workout.epleyOneRepMax(weightKg: $0.weightKg, reps: $0.reps) }
+            .max()
+    }
+
     /// Removes a set and renumbers the rest.
     static func deleteSet(_ log: SetLog, from exercise: SessionExercise, in context: ModelContext) {
         // Unlink first: a deleted model stays in the relationship array until the next save.

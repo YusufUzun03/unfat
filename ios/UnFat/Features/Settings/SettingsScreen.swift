@@ -54,6 +54,8 @@ struct SettingsScreen: View {
                     }
                 }
 
+                PlateSettingsSection()
+
                 Section {
                     Toggle(isOn: $syncEnabled) {
                         Label("iCloud eşitleme", systemImage: "icloud")
