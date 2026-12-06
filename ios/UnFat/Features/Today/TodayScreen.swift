@@ -18,6 +18,8 @@ struct TodayScreen: View {
     @State private var isCopyConfirmationPresented = false
     @State private var actionFailed = false
     @State private var isSettingsPresented = false
+    @State private var addingMeal: Meal?
+    @State private var addOpenedAt = Date.now
 
     init() {
         var descriptor = FetchDescriptor<FoodEntry>(sortBy: [SortDescriptor(\FoodEntry.loggedAt, order: .reverse)])
@@ -87,6 +89,7 @@ struct TodayScreen: View {
                                 Spacer()
                                 Text("\(group.totals.kcal.formatted(.number.precision(.fractionLength(0)))) kcal")
                                     .monospacedDigit()
+                                addButton(for: group.meal)
                             }
                         }
                     }
@@ -113,6 +116,9 @@ struct TodayScreen: View {
         }
         .sheet(isPresented: $isSettingsPresented) {
             SettingsScreen()
+        }
+        .sheet(item: $addingMeal) { meal in
+            AddSheet(onLogged: { assignNewEntries(to: meal) })
         }
         .sheet(item: $editingEntry) { entry in
             EntryEditSheet(entry: entry) {
@@ -203,6 +209,31 @@ struct TodayScreen: View {
                 }
             }
         }
+    }
+
+    private func addButton(for meal: Meal) -> some View {
+        Button {
+            addOpenedAt = .now
+            addingMeal = meal
+        } label: {
+            Image(systemName: "plus.circle")
+                .frame(minWidth: 44, minHeight: 28)
+                .contentShape(.rect)
+        }
+        .buttonStyle(.borderless)
+        .foregroundStyle(Palette.accent)
+        .accessibilityLabel(Text("\(meal.title) için ekle"))
+    }
+
+    /// Entries created while the meal's add sheet was open belong to that meal.
+    private func assignNewEntries(to meal: Meal) {
+        let opened = addOpenedAt
+        let created = (try? context.fetch(FetchDescriptor<FoodEntry>(predicate: #Predicate { $0.createdAt >= opened }))) ?? []
+        for entry in created where entry.meal != meal {
+            entry.mealRaw = meal.rawValue
+        }
+        try? context.save()
+        savedTick += 1
     }
 
     private var waterMl: Int {

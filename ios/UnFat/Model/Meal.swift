@@ -24,6 +24,10 @@ enum Meal: String, CaseIterable, Sendable {
     }
 }
 
+extension Meal: Identifiable {
+    var id: String { rawValue }
+}
+
 extension FoodEntry {
     var meal: Meal {
         mealRaw.flatMap(Meal.init(rawValue:)) ?? Meal.defaultMeal(for: loggedAt)

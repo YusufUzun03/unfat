@@ -17,6 +17,7 @@ enum Fixtures {
         insertWeights(context, today: today, calendar: calendar)
         insertPastFood(context, today: today, calendar: calendar)
         insertHealth(context, today: today)
+        context.insert(WaterDay(day: today, ml: 1250))
         let days = insertProgram(context)
         insertSessions(context, days: days, today: today, calendar: calendar)
         do {
