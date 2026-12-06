@@ -158,7 +158,7 @@ struct SeedLoaderTests {
         let withSteps = strength.filter { !$0.instructions.isEmpty }
         // free-exercise-db has no text for a handful of moves.
         #expect(strength.count - withSteps.count <= 5)
-        #expect(withSteps.allSatisfy { $0.instructions.allSatisfy { !$0.contains("{FFFD}") } })
+        #expect(withSteps.allSatisfy { $0.instructions.allSatisfy { !$0.contains("\u{FFFD}") } })
     }
 
     @Test func missingBundleResourceResolvesToNil() {
