@@ -13,6 +13,7 @@ struct TodayScreen: View {
     @State private var savedTick = 0
     @State private var isCopyConfirmationPresented = false
     @State private var actionFailed = false
+    @State private var isSettingsPresented = false
 
     init() {
         var descriptor = FetchDescriptor<FoodEntry>(sortBy: [SortDescriptor(\FoodEntry.loggedAt, order: .reverse)])
@@ -70,6 +71,19 @@ struct TodayScreen: View {
             }
             .navigationTitle("Bugün")
             .navigationBarTitleDisplayMode(.large)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        isSettingsPresented = true
+                    } label: {
+                        Image(systemName: "gearshape")
+                    }
+                    .accessibilityLabel("Ayarlar")
+                }
+            }
+        }
+        .sheet(isPresented: $isSettingsPresented) {
+            SettingsScreen()
         }
         .sheet(item: $editingEntry) { entry in
             EntryEditSheet(entry: entry) {

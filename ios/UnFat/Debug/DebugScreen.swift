@@ -10,6 +10,7 @@ enum DebugScreen: Hashable, Sendable, Identifiable {
     case progress(ProgressDebugScreen)
     case foodLog(FoodLogDebugScreen)
     case barcode(BarcodeDebugScreen)
+    case settings(SettingsDebugScreen)
     case widgetGallery
     case liveActivityGallery
 
@@ -35,6 +36,8 @@ struct DebugScreenView: View {
             FoodLogDebugView(kind: kind)
         case let .barcode(kind):
             BarcodeDebugView(kind: kind)
+        case let .settings(kind):
+            SettingsDebugView(kind: kind)
         case .widgetGallery:
             WidgetGalleryView()
         case .liveActivityGallery:

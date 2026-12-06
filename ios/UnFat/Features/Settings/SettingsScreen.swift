@@ -1,0 +1,141 @@
+import SwiftData
+import SwiftUI
+import UserNotifications
+
+/// Settings sheet opened from Today: goals, iCloud sync, Health and notification status, about pages.
+struct SettingsScreen: View {
+    static let privacyPolicyURL = URL(string: "https://yusufuzun03.github.io/unfat/privacy.html")!
+
+    @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(HealthSyncService.self) private var health
+    @Query(sort: \UserProfile.updatedAt, order: .reverse) private var profiles: [UserProfile]
+    @Query private var weights: [WeightEntry]
+    @State private var syncEnabled = SyncPreference.isEnabled()
+    /// Value at launch; the container only reads the preference then, so a change needs a relaunch.
+    @State private var syncAtLaunch = SyncPreference.isEnabled()
+    @State private var notificationStatus: UNAuthorizationStatus?
+
+    init() {
+        var descriptor = FetchDescriptor<WeightEntry>(sortBy: [SortDescriptor(\WeightEntry.date, order: .reverse)])
+        descriptor.fetchLimit = 1
+        _weights = Query(descriptor)
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if let profile = profiles.first {
+                    Section {
+                        NavigationLink {
+                            GoalEditorView(profile: profile, weightKg: weights.first?.kg ?? 70)
+                        } label: {
+                            LabeledContent {
+                                Text("\(Int(profile.targetKcal.rounded())) kcal")
+                            } label: {
+                                Label("Hedefler", systemImage: "target")
+                            }
+                        }
+                    }
+                }
+
+                Section {
+                    Toggle(isOn: $syncEnabled) {
+                        Label("iCloud eşitleme", systemImage: "icloud")
+                    }
+                    .onChange(of: syncEnabled) { _, value in SyncPreference.setEnabled(value) }
+                } footer: {
+                    if syncEnabled != syncAtLaunch {
+                        Text("Değişiklik uygulamayı kapatıp açınca geçerli olur.")
+                    } else {
+                        Text("Öğünlerin, antrenmanların ve hedeflerin kendi iCloud hesabında saklanır ve cihazların arasında eşitlenir. Sağlık verileri hiçbir zaman eşitlenmez.")
+                    }
+                }
+
+                Section {
+                    if health.isAvailable {
+                        LabeledContent {
+                            if health.needsConnection {
+                                Button("Bağlan") { Task { await health.connect(in: context) } }
+                            } else {
+                                Text("Bağlandı")
+                            }
+                        } label: {
+                            Label("Sağlık", systemImage: "heart")
+                        }
+                    }
+                    LabeledContent {
+                        notificationControl
+                    } label: {
+                        Label("Bildirimler", systemImage: "bell")
+                    }
+                } header: {
+                    Text("İzinler")
+                } footer: {
+                    if health.isAvailable {
+                        Text("Sağlık izinlerini Sağlık uygulamasında Profil > Uygulamalar > UnFat bölümünden değiştirebilirsin.")
+                    }
+                }
+
+                Section("Hakkında") {
+                    NavigationLink {
+                        MethodologyView()
+                    } label: {
+                        Label("Yöntem ve uyarı", systemImage: "function")
+                    }
+                    NavigationLink {
+                        AcknowledgementsView()
+                    } label: {
+                        Label("Kaynaklar ve lisanslar", systemImage: "doc.text")
+                    }
+                    Link(destination: Self.privacyPolicyURL) {
+                        Label("Gizlilik politikası", systemImage: "hand.raised")
+                    }
+                    LabeledContent("Sürüm", value: Self.versionText)
+                }
+            }
+            .navigationTitle("Ayarlar")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Bitti") { dismiss() }
+                }
+            }
+        }
+        // Re-read on return from the system Settings app, where the user may have changed it.
+        .task(id: scenePhase) {
+            guard scenePhase == .active else { return }
+            notificationStatus = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+        }
+    }
+
+    @ViewBuilder private var notificationControl: some View {
+        switch notificationStatus {
+        case .notDetermined:
+            Button("Aç") {
+                Task {
+                    await WorkoutRestNotification.requestAuthorization()
+                    notificationStatus = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+                }
+            }
+        case .denied:
+            Button("Ayarlar'ı aç") {
+                if let url = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(url) }
+            }
+        case nil:
+            EmptyView()
+        default:
+            Text("Açık")
+        }
+    }
+
+    /// "0.1.0 (42)" from the bundle.
+    static var versionText: String {
+        let info = Bundle.main.infoDictionary
+        let version = info?["CFBundleShortVersionString"] as? String ?? "?"
+        let build = info?["CFBundleVersion"] as? String ?? "?"
+        return "\(version) (\(build))"
+    }
+}

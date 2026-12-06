@@ -53,6 +53,9 @@ enum LaunchRoute: String, CaseIterable, Sendable {
     case progressEmpty = "progress-empty"
     case weightEntry = "weight-entry"
     case exerciseProgress = "exercise-progress"
+    case settings
+    case methodology
+    case acknowledgements
 
     var destination: LaunchDestination {
         switch self {
@@ -93,6 +96,9 @@ enum LaunchRoute: String, CaseIterable, Sendable {
         case .progressEmpty: .screen(.progress(.empty))
         case .weightEntry: .screen(.progress(.weightEntry))
         case .exerciseProgress: .screen(.progress(.exercise))
+        case .settings: .screen(.settings(.settings))
+        case .methodology: .screen(.settings(.methodology))
+        case .acknowledgements: .screen(.settings(.acknowledgements))
         }
     }
 }

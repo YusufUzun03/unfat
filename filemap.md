@@ -4,6 +4,8 @@
 - `README.md` — short project overview, no-Mac build approach, links to docs
 - `docs/SPEC.md` — goals, stack, architecture, data model, flows, design decisions
 - `docs/PLAN.md` — ordered tasks with status; update when a task is accepted
+- `docs/privacy.md` — privacy policy (Turkish), served by GitHub Pages at `yusufuzun03.github.io/unfat/privacy.html`; linked from Settings
+- `docs/appstore-tr.md` — App Store Connect metadata draft: name, description, keywords, privacy label, review notes, screenshot list
 - `docs/research/github-competitors.md` — open-source repos (with licenses), libraries, competitor UX patterns
 - `docs/research/data-and-science.md` — food/exercise data sources, formulas, photo recognition options, App Store health rules
 - `docs/research/ios-stack.md` — stack decision, Live Activity/widget/data/HealthKit details, CI sketch, submission checklist
@@ -54,6 +56,10 @@
 - `ios/UnFat/Features/FoodLog/BarcodeFlowView.swift` — add-sheet barcode screen: scan, lookup, card; routes to editor or prefilled custom food form
 - `ios/UnFat/Debug/BarcodeDebug.swift` — DEBUG fixtures and views for `barcode-scanner`, `product-card`, `product-partial`, `product-not-found`
 - `ios/UnFatTests/OpenFoodFactsTests.swift` — OFF parsing, request shape, fake transport, lookup order and TTLs, cached-product search, barcode routes
+- `ios/UnFat/Features/Settings/SettingsScreen.swift` — settings sheet (gear on Today): goals (`GoalEditorView`), iCloud sync toggle (relaunch note), Health and notification status, about links, version
+- `ios/UnFat/Features/Settings/AboutPages.swift` — `MethodologyView` (disclaimer + formulas, mirrors UnFatCore) and `AcknowledgementsView` (OFF ODbL, USDA FDC, free-exercise-db, Compendium)
+- `ios/UnFat/Debug/SettingsDebug.swift` — DEBUG views for `settings`, `methodology`, `acknowledgements`
+- `ios/UnFat/Resources/PrivacyInfo.xcprivacy` — privacy manifest: no tracking, no collected data, UserDefaults reason 1C8F.1 (App Group); the archive job fails if it is missing from the app
 - `ios/UnFat/Resources/Localizable.xcstrings` — String Catalog, source language tr
 - `ios/UnFat/Resources/Assets.xcassets` — `AccentColor` (#FF6A3D, light + dark), `AppIcon` (placeholder 1024 PNG, plain accent color)
 - `ios/Shared/AppGroup.swift` — App Group id and container URL (app + widgets)

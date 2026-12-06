@@ -153,6 +153,9 @@ jobs:
           if ! grep -q "group.io.github.yusufuzun03.unfat" "$RUNNER_TEMP/appex-entitlements.plist"; then
             echo "::error::UnFatWidgets.appex is missing the App Group entitlement"; missing=1
           fi
+          if [ ! -f "$app/PrivacyInfo.xcprivacy" ]; then
+            echo "::error::UnFat.app is missing PrivacyInfo.xcprivacy"; missing=1
+          fi
           exit $missing
       - name: Export
         working-directory: ios
@@ -208,9 +211,9 @@ jobs:
     timeout-minutes: 40
     env:
       # Every `-UNFAT_SCREEN` route to capture, in order. Later tasks append names here.
-      SCREENS: today workout progress add gallery gallery-2 gallery-3 gallery-tuning gallery-widgets gallery-live-activity onboarding-sex onboarding-body onboarding-weight onboarding-activity onboarding-goal onboarding-targets onboarding-permissions goal-editor workout-empty program-editor exercise-picker session session-summary today-empty today-over add-search entry-editor quick-kcal custom-food barcode-scanner product-card product-partial product-not-found progress-90 progress-empty weight-entry exercise-progress
+      SCREENS: today workout progress add gallery gallery-2 gallery-3 gallery-tuning gallery-widgets gallery-live-activity onboarding-sex onboarding-body onboarding-weight onboarding-activity onboarding-goal onboarding-targets onboarding-permissions goal-editor workout-empty program-editor exercise-picker session session-summary today-empty today-over add-search entry-editor quick-kcal custom-food barcode-scanner product-card product-partial product-not-found progress-90 progress-empty weight-entry exercise-progress settings methodology acknowledgements
       # Routes captured a second time in dark appearance.
-      DARK_SCREENS: today gallery gallery-2 gallery-3 gallery-widgets gallery-live-activity onboarding-targets session session-summary entry-editor product-card progress exercise-progress
+      DARK_SCREENS: today gallery gallery-2 gallery-3 gallery-widgets gallery-live-activity onboarding-targets session session-summary entry-editor product-card progress exercise-progress settings
     steps:
       - uses: actions/checkout@v4
       - name: Select Xcode

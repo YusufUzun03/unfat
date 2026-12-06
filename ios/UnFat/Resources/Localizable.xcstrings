@@ -702,6 +702,126 @@
     },
     "−15 sn" : {
       "comment" : "Rest timer button: subtract 15 seconds."
+    },
+    "iCloud eşitleme" : {
+      "comment" : "Settings."
+    },
+    "Değişiklik uygulamayı kapatıp açınca geçerli olur." : {
+      "comment" : "Settings."
+    },
+    "Öğünlerin, antrenmanların ve hedeflerin kendi iCloud hesabında saklanır ve cihazların arasında eşitlenir. Sağlık verileri hiçbir zaman eşitlenmez." : {
+      "comment" : "Settings."
+    },
+    "Sağlık izinlerini Sağlık uygulamasında Profil > Uygulamalar > UnFat bölümünden değiştirebilirsin." : {
+      "comment" : "Settings."
+    },
+    "Hakkında" : {
+      "comment" : "Settings."
+    },
+    "Yöntem ve uyarı" : {
+      "comment" : "Settings."
+    },
+    "Kaynaklar ve lisanslar" : {
+      "comment" : "Settings."
+    },
+    "Gizlilik politikası" : {
+      "comment" : "Settings."
+    },
+    "Sürüm" : {
+      "comment" : "Settings."
+    },
+    "Ayarlar" : {
+      "comment" : "Settings."
+    },
+    "Ayarlar'ı aç" : {
+      "comment" : "Settings."
+    },
+    "UnFat bir tıbbi cihaz değildir ve tıbbi tavsiye vermez. Hesaplanan değerler nüfus ortalamalarına dayanan tahminlerdir. Hamileysen, emziriyorsan, 18 yaşından küçüksen, bir hastalığın veya yeme bozukluğu geçmişin varsa hedef belirlemeden önce bir doktora ya da diyetisyene danış." : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "Uyarı" : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "Bazal metabolizma" : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "Mifflin-St Jeor denklemi: 10 × kilo + 6,25 × boy − 5 × yaş, erkekte +5, kadında −161." : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "Günlük harcama" : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "Bazal metabolizma × seçtiğin aktivite düzeyinin katsayısı." : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "Kalori hedefi" : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "1 kg vücut ağırlığı yaklaşık 7.700 kcal sayılır. Haftalık hedef hız, vücut ağırlığının en fazla yüzde 1'i olacak şekilde günlük açığa ya da fazlaya çevrilir." : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "Alt sınır uyarısı" : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "Hedef kadınlarda 1.200, erkeklerde 1.500 kcal'nin ya da bazal metabolizmanın altına düşerse uyarı gösterilir." : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "Eğilim kilosu" : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "Günlük tartı dalgalanmalarını yumuşatmak için üstel hareketli ortalama (α = 0,1, yaklaşık 10 gün)." : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "Uyarlanan harcama" : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "En az 14 gün, 10 tartı ve 10 kayıtlı gün olunca: ortalama alım − eğilim değişimi × 7.700 / gün sayısı. Öneri haftada en fazla yüzde 15 değişir ve sen onaylamadan hedefin değişmez." : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "Yakılan enerji" : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "Net enerji: (MET − 1) × 3,5 × kilo / 200 × dakika. Dinlenme harcaması zaten günlük hesapta olduğu için çıkarılır. MET değerleri egzersiz türüne göre Compendium of Physical Activities'ten alınır." : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "Tahmini 1 tekrar maksimum" : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "Epley formülü: ağırlık × (1 + tekrar / 30). Yalnızca 10 ve altı tekrarlı setler için gösterilir." : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "Besin değerleri" : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "Hazır yemeklerin değerleri USDA FoodData Central'daki malzemelerden tarifle hesaplanır; barkodlu ürünler Open Food Facts'ten gelir. Gerçek değerler tarife, porsiyona ve markaya göre değişebilir." : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "Open Food Facts" : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "Barkodlu ürün verileri, Open Food Facts katkıcıları. Open Database License (ODbL) 1.0; içerik Database Contents License 1.0." : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "USDA FoodData Central" : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "Malzeme besin değerleri, SR Legacy (Nisan 2018). Kamu malı (CC0 1.0)." : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "free-exercise-db" : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "Egzersiz adları ve kas grupları. The Unlicense." : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "Compendium of Physical Activities" : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "Egzersizlerin MET değerleri (2024 Adult Compendium, Herrmann ve ark.)." : {
+      "comment" : "Settings: methodology or acknowledgements page."
+    },
+    "%lld kcal" : {
+      "comment" : "Settings: daily calorie target on the goals row, e.g. '1850 kcal'."
     }
   },
   "version" : "1.0"
