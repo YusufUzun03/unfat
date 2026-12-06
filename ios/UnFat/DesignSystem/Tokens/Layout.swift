@@ -16,4 +16,6 @@ enum Spacing {
 /// Corner radii. Grouped containers use 14 pt with `.continuous` style; chips are capsules.
 enum Radius {
     static let container: CGFloat = 14
+    /// Cards of the bold layouts.
+    static let card: CGFloat = 22
 }

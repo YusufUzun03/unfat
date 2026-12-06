@@ -38,56 +38,61 @@ struct WorkoutScreen: View {
 
     var body: some View {
         NavigationStack {
-            List {
-                if let activeSession {
-                    Section {
+            ScrollView {
+                VStack(spacing: Spacing.md) {
+                    if let activeSession {
+                        activeBanner(activeSession)
+                    } else if let next = nextDay {
+                        heroCard(next)
+                    } else {
+                        emptyHero
+                    }
+
+                    if !history.isEmpty {
+                        weekStrip
+                        HStack(spacing: Spacing.sm) {
+                            StatTile(value: "\(weekSessions)", caption: "Bu hafta antrenman", systemImage: "flame.fill")
+                            StatTile(value: WorkoutFormat.kg(weekVolume), caption: "Haftalık hacim", systemImage: "scalemass.fill")
+                        }
+                    }
+
+                    programsSection
+
+                    HStack(spacing: Spacing.sm) {
                         Button {
-                            presentedSession = activeSession
+                            requestStart(day: nil)
                         } label: {
-                            HStack {
-                                Text("Devam eden antrenman")
-                                    .fontWeight(.semibold)
-                                Spacer(minLength: Spacing.sm)
-                                Text(activeSession.startedAt, style: .timer)
-                                    .roundedNumbers()
-                            }
-                            .foregroundStyle(Palette.accent)
-                            .contentShape(.rect)
+                            quickAction("Boş antrenman", systemImage: "plus")
                         }
-                    }
-                }
-
-                programsSection
-
-                Section {
-                    Button {
-                        requestStart(day: nil)
-                    } label: {
-                        Label("Boş antrenman başlat", systemImage: "plus.circle")
-                            .foregroundStyle(Palette.accent)
-                    }
-                }
-
-                if !history.isEmpty {
-                    Section {
-                        NavigationLink {
-                            MuscleVolumeView()
-                        } label: {
-                            Label("Kas hacmi", systemImage: "figure.strengthtraining.traditional")
-                        }
-                    }
-
-                    Section("Geçmiş") {
-                        ForEach(history) { session in
+                        .buttonStyle(.plain)
+                        if !history.isEmpty {
                             NavigationLink {
-                                SessionDetailView(session: session)
+                                MuscleVolumeView()
                             } label: {
-                                HistoryRow(session: session)
+                                quickAction("Kas hacmi", systemImage: "figure.strengthtraining.traditional")
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+
+                    if !history.isEmpty {
+                        CardSectionTitle("Geçmiş")
+                        VStack(spacing: Spacing.xs) {
+                            ForEach(history) { session in
+                                NavigationLink {
+                                    SessionDetailView(session: session)
+                                } label: {
+                                    HistoryRow(session: session)
+                                }
+                                .buttonStyle(.plain)
                             }
                         }
                     }
                 }
+                .padding(.horizontal, Spacing.sideMargin)
+                .padding(.bottom, Spacing.lg)
             }
+            .background(Palette.groupedBackground)
             .navigationTitle("Antrenman")
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
@@ -149,32 +154,182 @@ struct WorkoutScreen: View {
         }
     }
 
+    // MARK: - Hero and stats
+
+    /// The day after the one trained last (wrapping), else the first day of the first program.
+    private var nextDay: ProgramDay? {
+        let days = visiblePrograms.flatMap(\.sortedDays)
+        guard !days.isEmpty else { return nil }
+        if let last = sessions.first(where: { !$0.isActive && $0.programDayID != nil }),
+           let program = visiblePrograms.first(where: { $0.sortedDays.contains { $0.uuid == last.programDayID } }) {
+            let ordered = program.sortedDays
+            if let index = ordered.firstIndex(where: { $0.uuid == last.programDayID }) {
+                return ordered[(index + 1) % ordered.count]
+            }
+        }
+        return days.first
+    }
+
+    private var weekStart: Date {
+        Calendar.current.date(byAdding: .day, value: -6, to: Calendar.current.startOfDay(for: .now)) ?? .now
+    }
+
+    private var weekSessionList: [WorkoutSession] {
+        sessions.filter { !$0.isActive && $0.startedAt >= weekStart }
+    }
+
+    private var weekSessions: Int { weekSessionList.count }
+
+    private var weekVolume: Double {
+        weekSessionList.reduce(0) { $0 + WorkoutSessionService.volumeKg(of: $1) }
+    }
+
+    private func activeBanner(_ session: WorkoutSession) -> some View {
+        Button {
+            presentedSession = session
+        } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
+                    Text("Devam eden antrenman")
+                        .font(.footnote.weight(.semibold))
+                        .opacity(0.85)
+                    Text(verbatim: session.name)
+                        .font(.title2.weight(.semibold))
+                }
+                Spacer(minLength: Spacing.sm)
+                Text(session.startedAt, style: .timer)
+                    .font(.system(.title, design: .rounded, weight: .semibold))
+                    .monospacedDigit()
+                    .multilineTextAlignment(.trailing)
+                    .frame(maxWidth: 110, alignment: .trailing)
+            }
+            .heroSurface()
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func heroCard(_ day: ProgramDay) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            Text("Sıradaki antrenman")
+                .font(.footnote.weight(.semibold))
+                .opacity(0.85)
+            Text(verbatim: day.name)
+                .font(.system(.largeTitle, design: .rounded, weight: .bold))
+            Text(verbatim: heroSummary(day))
+                .font(.subheadline)
+                .opacity(0.9)
+            Button {
+                requestStart(day: day)
+            } label: {
+                Label("Başlat", systemImage: "play.fill")
+                    .font(.headline)
+                    .foregroundStyle(Palette.accent)
+                    .frame(maxWidth: .infinity, minHeight: 50)
+                    .background(.white, in: .capsule)
+            }
+            .buttonStyle(.plain)
+            .padding(.top, Spacing.xs)
+        }
+        .heroSurface(padding: Spacing.lg)
+    }
+
+    private func heroSummary(_ day: ProgramDay) -> String {
+        let exercises = day.sortedExercises
+        let sets = exercises.reduce(0) { $0 + $1.sets }
+        let names = exercises.prefix(3).map(\.exerciseName).joined(separator: ", ")
+        return "\(exercises.count) egzersiz · \(sets) set\(names.isEmpty ? "" : " · " + names)"
+    }
+
+    private var emptyHero: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            Text("Antrenmana başla")
+                .font(.system(.title, design: .rounded, weight: .bold))
+            Text("Hazır bir şablon seç ya da boş bir antrenmanla başla.")
+                .font(.subheadline)
+                .opacity(0.9)
+            Button {
+                showsTemplates = true
+            } label: {
+                Label("Şablondan başla", systemImage: "square.stack")
+                    .font(.headline)
+                    .foregroundStyle(Palette.accent)
+                    .frame(maxWidth: .infinity, minHeight: 50)
+                    .background(.white, in: .capsule)
+            }
+            .buttonStyle(.plain)
+            .padding(.top, Spacing.xs)
+        }
+        .heroSurface(padding: Spacing.lg)
+    }
+
+    /// Last seven days, today on the right; a filled coral dot marks a trained day.
+    private var weekStrip: some View {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: .now)
+        let days = (0..<7).reversed().compactMap { calendar.date(byAdding: .day, value: -$0, to: today) }
+        return HStack {
+            ForEach(days, id: \.self) { day in
+                let trained = weekSessionList.contains { calendar.isDate($0.startedAt, inSameDayAs: day) }
+                VStack(spacing: Spacing.xs) {
+                    Text(day, format: .dateTime.weekday(.narrow))
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(Palette.secondaryLabel)
+                    ZStack {
+                        Circle().fill(trained ? Palette.accent : Palette.track)
+                        if trained {
+                            Image(systemName: "checkmark")
+                                .font(.caption.weight(.bold))
+                                .foregroundStyle(Palette.onAccent)
+                        }
+                    }
+                    .frame(width: 32, height: 32)
+                    .overlay {
+                        if calendar.isDateInToday(day) {
+                            Circle().strokeBorder(Palette.accent, lineWidth: 2).padding(-4)
+                        }
+                    }
+                }
+                .frame(maxWidth: .infinity)
+            }
+        }
+        .cardSurface()
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Son 7 günde \(weekSessions) antrenman"))
+    }
+
+    private func quickAction(_ title: LocalizedStringKey, systemImage: String) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            Image(systemName: systemImage)
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(Palette.accent)
+            Text(title)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Palette.label)
+        }
+        .cardSurface()
+    }
+
     // MARK: - Programs
 
     @ViewBuilder
     private var programsSection: some View {
-        if visiblePrograms.isEmpty {
-            Section("Programların") {
-                Button {
-                    showsTemplates = true
-                } label: {
-                    Label("Şablondan başla", systemImage: "square.stack")
-                        .foregroundStyle(Palette.accent)
-                }
-            }
-        } else {
-            Section("Programların") {
-                ForEach(visiblePrograms) { program in
+        if !visiblePrograms.isEmpty {
+            CardSectionTitle("Programların")
+            ForEach(visiblePrograms) { program in
+                VStack(spacing: 0) {
                     programHeader(program)
-                    ForEach(program.sortedDays) { day in
+                    ForEach(Array(program.sortedDays.enumerated()), id: \.element.uuid) { index, day in
+                        Divider().padding(.leading, 56)
                         Button {
                             requestStart(day: day)
                         } label: {
-                            dayRow(day)
+                            dayRow(day, index: index + 1)
                         }
                         .buttonStyle(.plain)
                     }
                 }
+                .background(Palette.secondaryGroupedBackground, in: .rect(cornerRadius: Radius.card, style: .continuous))
+                .shadow(color: .black.opacity(0.06), radius: 8, y: 2)
             }
         }
     }
@@ -203,10 +358,17 @@ struct WorkoutScreen: View {
             }
             .accessibilityLabel(Text("Program seçenekleri"))
         }
+        .padding(.leading, Spacing.md)
+        .padding(.trailing, Spacing.xxs)
     }
 
-    private func dayRow(_ day: ProgramDay) -> some View {
+    private func dayRow(_ day: ProgramDay, index: Int) -> some View {
         HStack(spacing: Spacing.sm) {
+            Text(verbatim: "\(index)")
+                .font(.system(.subheadline, design: .rounded, weight: .bold))
+                .foregroundStyle(Palette.accent)
+                .frame(width: 32, height: 32)
+                .background(Palette.accent.opacity(0.14), in: .circle)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: day.name)
                 Text("\((day.exercises ?? []).count) egzersiz")
@@ -218,8 +380,11 @@ struct WorkoutScreen: View {
                 .font(.footnote)
                 .foregroundStyle(Palette.accent)
         }
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.sm)
         .contentShape(.rect)
     }
+
 
     // MARK: - Actions
 
@@ -288,24 +453,30 @@ struct WorkoutScreen: View {
     }
 }
 
-/// One history row: day name and date, then duration and volume.
+/// One history card: day name and date, then duration and volume.
 private struct HistoryRow: View {
     let session: WorkoutSession
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.xxs) {
-            HStack {
+        HStack(spacing: Spacing.sm) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: session.name)
-                Spacer(minLength: Spacing.sm)
-                Text(session.startedAt, format: .dateTime.day().month(.abbreviated))
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Palette.label)
+                Text(verbatim: detail)
                     .font(.footnote)
                     .foregroundStyle(Palette.secondaryLabel)
+                    .monospacedDigit()
             }
-            Text(verbatim: detail)
+            Spacer(minLength: Spacing.sm)
+            Text(session.startedAt, format: .dateTime.day().month(.abbreviated))
                 .font(.footnote)
                 .foregroundStyle(Palette.secondaryLabel)
-                .monospacedDigit()
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(Palette.tertiaryLabel)
         }
+        .cardSurface(padding: Spacing.sm)
     }
 
     private var detail: String {
