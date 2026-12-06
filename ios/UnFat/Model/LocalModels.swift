@@ -46,3 +46,18 @@ final class HealthDaySummary {
         self.bodyMassKg = bodyMassKg
     }
 }
+
+/// Progress photo, kept on this device only (local store, never synced or uploaded).
+@Model
+final class ProgressPhoto {
+    var uuid: UUID = UUID()
+    var date: Date = Date.now
+    @Attribute(.externalStorage) var imageData: Data?
+    var note: String?
+
+    init(date: Date = .now, imageData: Data?, note: String? = nil) {
+        self.date = date
+        self.imageData = imageData
+        self.note = note
+    }
+}

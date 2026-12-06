@@ -9,8 +9,12 @@ struct MuscleVolumeView: View {
     var now: Date = .now
 
     private var entries: [MuscleVolume.Entry] {
-        let catalog = ExerciseCatalog(seed: .shared, custom: customExercises.map(ExerciseItem.init(custom:)))
-        let since = now.addingTimeInterval(-7 * 86_400)
+        Self.entries(sessions: sessions, custom: customExercises, since: now.addingTimeInterval(-7 * 86_400))
+    }
+
+    /// Counted strength sets of finished sessions since `since`, with their muscles.
+    static func entries(sessions: [WorkoutSession], custom: [CustomExercise], since: Date) -> [MuscleVolume.Entry] {
+        let catalog = ExerciseCatalog(seed: .shared, custom: custom.map(ExerciseItem.init(custom:)))
         return sessions.filter { $0.endedAt != nil && $0.startedAt >= since }.flatMap { session in
             session.sortedExercises.compactMap { exercise -> MuscleVolume.Entry? in
                 guard let item = catalog.item(ref: exercise.exerciseRef), item.kind == .strength else { return nil }

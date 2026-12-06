@@ -44,6 +44,9 @@
 - `ios/UnFatTests/HealthTests.swift` — day mapping, workout skip rules, body weight resolution, sync and workout write with the fake source
 - `ios/UnFat/Features/Progress/ProgressScreen.swift` — Progress tab: range picker, weight chart, weekly calories chart, TDEE card, record list (bounded `@Query`s rebuilt per range)
 - `ios/UnFat/Features/Progress/ProgressData.swift` — builds the Progress numbers from rows (`ProgressData`), `WeightInput` rules, write helpers (add weigh-in, accept suggested target)
+- `ios/UnFat/Features/Progress/ProgressDetails.swift` — "Daha fazla" section and the measurements, nutrition history, workout stats and goal projection screens
+- `ios/UnFat/Features/Progress/ProgressPhotosView.swift` — progress photos (local-only store)
+- `ios/UnFatCore/Sources/UnFatCore/ProgressAggregates.swift` — nutrition history, workout stats, BMI/goal ETA and measurement change aggregates
 - `ios/UnFat/Features/Progress/WeightEntrySheet.swift` — "Kilo ekle" sheet
 - `ios/UnFat/Features/Progress/ExerciseProgressView.swift` — per-exercise e1RM chart, records, history
 - `ios/UnFat/Features/FoodLog/AddSheet.swift` — add sheet: action rows, recents, favorites, search; "Barkod tara" row, cached OFF products in search; pushes `AddRoute` screens (editor, quick kcal, custom food, barcode)

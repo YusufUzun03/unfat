@@ -115,6 +115,7 @@ private struct ProgressContent: View {
             caloriesSection(snap)
             energySection(snap)
             recordsSection(rows)
+            ProgressMoreSection()
         }
         .motion(.standard, value: range)
         .sheet(isPresented: $showWeightSheet) {

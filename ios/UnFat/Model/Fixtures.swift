@@ -18,6 +18,7 @@ enum Fixtures {
         insertPastFood(context, today: today, calendar: calendar)
         insertHealth(context, today: today)
         context.insert(WaterDay(day: today, ml: 1250))
+        insertMeasurements(context, today: today, calendar: calendar)
         let days = insertProgram(context)
         insertSessions(context, days: days, today: today, calendar: calendar)
         do {
@@ -41,6 +42,7 @@ enum Fixtures {
             targetProteinG: 150,
             targetCarbsG: 250,
             targetFatG: 66,
+            targetWeightKg: 76,
             unitSystem: .metric,
             onboardingCompletedAt: calendar.date(byAdding: .day, value: -30, to: today)
         )
@@ -135,6 +137,23 @@ enum Fixtures {
     static func isSkippedWeightDay(_ daysAgo: Int) -> Bool {
         daysAgo > 0 && daysAgo % 6 == 4
     }
+
+    // MARK: - Measurements
+
+    /// Every 14 days for 90 days: waist and body fat shrink, arm grows a little.
+    private static func insertMeasurements(_ context: ModelContext, today: Date, calendar: Calendar) {
+        for daysAgo in stride(from: 0, to: weightDays, by: 14) {
+            guard let day = calendar.date(byAdding: .day, value: -daysAgo, to: today) else { continue }
+            let t = Double(daysAgo)
+            context.insert(BodyMeasurement(date: day, kind: .waist, value: round1(89.5 + t * 0.045 + 0.3 * sin(t))))
+            context.insert(BodyMeasurement(date: day, kind: .hip, value: round1(99 + t * 0.02)))
+            context.insert(BodyMeasurement(date: day, kind: .chest, value: round1(102 + t * 0.03)))
+            context.insert(BodyMeasurement(date: day, kind: .arm, value: round1(35.2 - t * 0.01)))
+            context.insert(BodyMeasurement(date: day, kind: .bodyFat, value: round1(17.8 + t * 0.03)))
+        }
+    }
+
+    private static func round1(_ value: Double) -> Double { (value * 10).rounded() / 10 }
 
     // MARK: - Past food
 

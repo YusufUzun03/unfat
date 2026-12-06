@@ -22,6 +22,8 @@ final class UserProfile {
     var targetProteinG: Double = 0
     var targetCarbsG: Double = 0
     var targetFatG: Double = 0
+    /// Goal weight in kg; 0 = not set (goal projection asks for it).
+    var targetWeightKg: Double = 0
     var unitSystemRaw: String = UnitSystem.metric.rawValue
     var onboardingCompletedAt: Date?
 
@@ -36,6 +38,7 @@ final class UserProfile {
         targetProteinG: Double = 0,
         targetCarbsG: Double = 0,
         targetFatG: Double = 0,
+        targetWeightKg: Double = 0,
         unitSystem: UnitSystem = .metric,
         onboardingCompletedAt: Date? = nil
     ) {
@@ -49,6 +52,7 @@ final class UserProfile {
         self.targetProteinG = targetProteinG
         self.targetCarbsG = targetCarbsG
         self.targetFatG = targetFatG
+        self.targetWeightKg = targetWeightKg
         self.unitSystemRaw = unitSystem.rawValue
         self.onboardingCompletedAt = onboardingCompletedAt
     }
@@ -94,5 +98,43 @@ final class WeightEntry {
     init(date: Date = .now, kg: Double) {
         self.date = date
         self.kg = kg
+    }
+}
+
+enum MeasurementKind: String, Codable, Sendable, CaseIterable, Identifiable {
+    case waist, hip, chest, arm, bodyFat
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .waist: String(localized: "Bel")
+        case .hip: String(localized: "Kalça")
+        case .chest: String(localized: "Göğüs")
+        case .arm: String(localized: "Kol")
+        case .bodyFat: String(localized: "Yağ oranı")
+        }
+    }
+
+    var unit: String { self == .bodyFat ? "%" : "cm" }
+}
+
+/// A body measurement (circumference in cm, or body fat in percent). Synced; additive model.
+@Model
+final class BodyMeasurement {
+    var uuid: UUID = UUID()
+    var date: Date = Date.now
+    var kindRaw: String = MeasurementKind.waist.rawValue
+    var value: Double = 0
+
+    init(date: Date = .now, kind: MeasurementKind, value: Double) {
+        self.date = date
+        self.kindRaw = kind.rawValue
+        self.value = value
+    }
+
+    var kind: MeasurementKind {
+        get { MeasurementKind(rawValue: kindRaw) ?? .waist }
+        set { kindRaw = newValue.rawValue }
     }
 }

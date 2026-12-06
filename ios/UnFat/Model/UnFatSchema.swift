@@ -26,6 +26,7 @@ enum UnFatSchemaV1: VersionedSchema {
             SetLog.self,
             CustomExercise.self,
             WaterDay.self,
+            BodyMeasurement.self,
         ]
     }
 
@@ -34,6 +35,7 @@ enum UnFatSchemaV1: VersionedSchema {
         [
             CachedProduct.self,
             HealthDaySummary.self,
+            ProgressPhoto.self,
         ]
     }
 }

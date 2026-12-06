@@ -12,6 +12,7 @@ enum ProgressDebugScreen: Hashable, Sendable {
     case weightEntry
     /// Detail of the most recently trained fixture exercise.
     case exercise
+    case measurements, nutrition, workouts, goal, photos
 }
 
 /// Each route gets its own in-memory container so the shared fixture container stays untouched.
@@ -49,6 +50,11 @@ struct ProgressDebugView: View {
                     ExerciseProgressView(ref: exerciseRef)
                 }
             }
+        case .measurements: NavigationStack { MeasurementsView() }
+        case .nutrition: NavigationStack { NutritionHistoryView() }
+        case .workouts: NavigationStack { WorkoutStatsView() }
+        case .goal: NavigationStack { GoalProjectionView() }
+        case .photos: NavigationStack { ProgressPhotosView() }
         }
     }
 
