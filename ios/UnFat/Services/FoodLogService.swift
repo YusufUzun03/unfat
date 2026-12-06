@@ -251,7 +251,7 @@ enum FoodLogService {
         return try context.fetch(descriptor)
     }
 
-    static func totals(of entries: [FoodEntry]) -> DayTotals {
+    nonisolated static func totals(of entries: [FoodEntry]) -> DayTotals {
         entries.reduce(into: DayTotals.zero) { totals, entry in
             totals.kcal += entry.kcal
             totals.protein += entry.protein
