@@ -54,6 +54,7 @@ final class WorkoutFixture {
             case .muscleVolume:
                 Fixtures.populate(context, now: now)
                 _ = try makeFinishedSession(in: context, now: now)
+                try useCatalogExercises(in: context)
                 return WorkoutFixture(container: container, session: nil, summary: nil)
             case .programEditor, .exercisePicker, .exerciseDetail:
                 return nil
@@ -114,6 +115,20 @@ final class WorkoutFixture {
             now: start.addingTimeInterval(62 * 60)
         )
         return (session, summary)
+    }
+
+    /// Fixture exercise refs are placeholders; point sessions at real catalog moves so muscles resolve.
+    static func useCatalogExercises(in context: ModelContext) throws {
+        let catalog = ExerciseCatalog(seed: .shared)
+        let refs = ["bench press", "squat", "row", "overhead press", "curl", "deadlift"]
+            .compactMap { catalog.search($0).first(where: { $0.kind == .strength })?.id }
+        guard !refs.isEmpty else { return }
+        for session in try context.fetch(FetchDescriptor<WorkoutSession>()) {
+            for (index, exercise) in session.sortedExercises.enumerated() {
+                exercise.exerciseRef = refs[index % refs.count]
+            }
+        }
+        try context.save()
     }
 
     enum FixtureError: Error {

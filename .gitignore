@@ -16,3 +16,4 @@ GoogleService-Info.plist
 ios/**/Info.plist
 ios/**/*.entitlements
 tools/seed/cache/
+.shots/

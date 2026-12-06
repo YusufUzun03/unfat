@@ -69,6 +69,7 @@ struct ProgressDebugView: View {
             try? context.delete(model: WorkoutSession.self)
             try? context.save()
         }
+        if kind == .workouts { try? WorkoutFixture.useCatalogExercises(in: context) }
         if kind == .exercise {
             let sessions = (try? context.fetch(FetchDescriptor<WorkoutSession>())) ?? []
             exerciseRef = ProgressData.exerciseRows(sessions: sessions).first?.ref
