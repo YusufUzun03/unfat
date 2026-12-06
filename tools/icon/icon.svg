@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100">
+  <!-- Full-bleed square: iOS applies the corner mask. Accent #FF6A3D, flat, no transparency. -->
+  <rect width="100" height="100" fill="#FF6A3D"/>
+  <path d="M52 12 C64 26 76 38 76 56 A26 26 0 0 1 24 56 C24 46 29 39 35 33 C36 40 39 44 43 46 C41 34 44 22 52 12 Z" fill="#fff"/>
+  <g fill="#FF6A3D">
+    <rect x="38" y="57.5" width="24" height="5" rx="2.5"/>
+    <rect x="30.5" y="50" width="8.5" height="20" rx="4.25"/>
+    <rect x="61" y="50" width="8.5" height="20" rx="4.25"/>
+  </g>
+</svg>
