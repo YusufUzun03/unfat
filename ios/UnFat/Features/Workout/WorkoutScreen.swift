@@ -223,9 +223,9 @@ struct WorkoutScreen: View {
             } label: {
                 Label("Başlat", systemImage: "play.fill")
                     .font(.headline)
-                    .foregroundStyle(Palette.accent)
+                    .foregroundStyle(Palette.onAccent)
                     .frame(maxWidth: .infinity, minHeight: 50)
-                    .background(.white, in: .capsule)
+                    .background(Palette.accent, in: .capsule)
             }
             .buttonStyle(.plain)
             .padding(.top, Spacing.xs)
@@ -252,9 +252,9 @@ struct WorkoutScreen: View {
             } label: {
                 Label("Şablondan başla", systemImage: "square.stack")
                     .font(.headline)
-                    .foregroundStyle(Palette.accent)
+                    .foregroundStyle(Palette.onAccent)
                     .frame(maxWidth: .infinity, minHeight: 50)
-                    .background(.white, in: .capsule)
+                    .background(Palette.accent, in: .capsule)
             }
             .buttonStyle(.plain)
             .padding(.top, Spacing.xs)

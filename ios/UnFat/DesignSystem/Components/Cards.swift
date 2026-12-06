@@ -2,10 +2,10 @@ import SwiftUI
 
 /// Bold-style surfaces for the redesign: elevated cards, a coral hero fill and stat tiles.
 extension Palette {
-    /// Coral hero fill (accent to a deeper shade); text on it is `onAccent`.
+    /// Graphite hero fill (charcoal to near black); text on it is white, controls on it use the accent.
     static var heroFill: LinearGradient {
         LinearGradient(
-            colors: [accent, Color(red: 0.93, green: 0.36, blue: 0.20)],
+            colors: [Color(red: 0.23, green: 0.23, blue: 0.25), Color(red: 0.09, green: 0.09, blue: 0.10)],
             startPoint: .topLeading,
             endPoint: .bottomTrailing
         )
@@ -29,7 +29,7 @@ extension View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .foregroundStyle(Palette.onAccent)
             .background(Palette.heroFill, in: .rect(cornerRadius: Radius.card, style: .continuous))
-            .shadow(color: Palette.accent.opacity(0.35), radius: 14, y: 6)
+            .shadow(color: .black.opacity(0.25), radius: 14, y: 6)
     }
 }
 
