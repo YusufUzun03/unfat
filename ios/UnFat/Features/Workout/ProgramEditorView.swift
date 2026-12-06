@@ -11,18 +11,30 @@ struct ProgramEditorView: View {
     var body: some View {
         List {
             Section {
+                EditorHero(
+                    caption: "Program",
+                    title: program.name.isEmpty ? String(localized: "Yeni program") : program.name,
+                    detail: String(localized: "\(program.sortedDays.count) gün")
+                )
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
+            }
+            Section {
                 TextField("Program adı", text: $program.name)
             }
             Section("Günler") {
-                ForEach(program.sortedDays) { day in
+                ForEach(Array(program.sortedDays.enumerated()), id: \.element.uuid) { index, day in
                     NavigationLink {
                         DayEditorView(day: day)
                     } label: {
-                        VStack(alignment: .leading, spacing: Spacing.xxs) {
-                            Text(verbatim: day.name)
-                            Text("\((day.exercises ?? []).count) egzersiz")
-                                .font(.footnote)
-                                .foregroundStyle(Palette.secondaryLabel)
+                        HStack(spacing: Spacing.sm) {
+                            NumberBadge(index + 1)
+                            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                                Text(verbatim: day.name)
+                                Text("\((day.exercises ?? []).count) egzersiz")
+                                    .font(.footnote)
+                                    .foregroundStyle(Palette.secondaryLabel)
+                            }
                         }
                     }
                 }
@@ -37,6 +49,8 @@ struct ProgramEditorView: View {
                 }
             }
         }
+        .scrollContentBackground(.hidden)
+        .background(Palette.groupedBackground)
         .navigationTitle(program.name.isEmpty ? String(localized: "Yeni program") : program.name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -84,6 +98,15 @@ struct DayEditorView: View {
     var body: some View {
         List {
             Section {
+                EditorHero(
+                    caption: "Gün",
+                    title: day.name,
+                    detail: String(localized: "\(day.sortedExercises.count) egzersiz · \(day.sortedExercises.reduce(0) { $0 + $1.sets }) set")
+                )
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
+            }
+            Section {
                 TextField("Gün adı", text: $day.name)
             }
             Section("Egzersizler") {
@@ -124,6 +147,8 @@ struct DayEditorView: View {
                 }
             }
         }
+        .scrollContentBackground(.hidden)
+        .background(Palette.groupedBackground)
         .navigationTitle(day.name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -195,7 +220,47 @@ struct PlannedExerciseEditView: View {
                 }
             }
         }
+        .scrollContentBackground(.hidden)
+        .background(Palette.groupedBackground)
         .navigationTitle(planned.exerciseName)
         .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+/// Graphite header row of the editors: small caption, big title, one detail line.
+private struct EditorHero: View {
+    let caption: LocalizedStringKey
+    let title: String
+    let detail: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
+            Text(caption)
+                .font(.footnote)
+                .foregroundStyle(.white.opacity(0.65))
+            Text(verbatim: title)
+                .font(.system(size: 30, weight: .semibold, design: .rounded))
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+            Text(verbatim: detail)
+                .font(.subheadline)
+                .foregroundStyle(Palette.accent)
+        }
+        .heroSurface(padding: Spacing.lg)
+    }
+}
+
+/// Small orange numbered circle.
+private struct NumberBadge: View {
+    let number: Int
+
+    init(_ number: Int) { self.number = number }
+
+    var body: some View {
+        Text(verbatim: "\(number)")
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(Palette.accent)
+            .frame(width: 26, height: 26)
+            .background(Palette.accent.opacity(0.14), in: .circle)
     }
 }
