@@ -15,6 +15,8 @@ enum WidgetSnapshotWriter {
         entries: [FoodEntry],
         profile: UserProfile?,
         day: Date,
+        waterMl: Int? = nil,
+        waterGoalMl: Int? = nil,
         calendar: Calendar = .current
     ) -> WidgetSnapshot {
         let start = calendar.startOfDay(for: day)
@@ -28,7 +30,9 @@ enum WidgetSnapshotWriter {
             carbsEaten: dayEntries.reduce(0) { $0 + $1.carbs },
             carbsTarget: profile?.targetCarbsG ?? 0,
             fatEaten: dayEntries.reduce(0) { $0 + $1.fat },
-            fatTarget: profile?.targetFatG ?? 0
+            fatTarget: profile?.targetFatG ?? 0,
+            waterMl: waterMl,
+            waterGoalMl: waterGoalMl
         )
     }
 
@@ -47,7 +51,9 @@ enum WidgetSnapshotWriter {
         )
         let entries = try context.fetch(descriptor)
         let profile = try UserProfile.current(in: context)
-        return makeSnapshot(entries: entries, profile: profile, day: start, calendar: calendar)
+        let water = try context.fetch(FetchDescriptor<WaterDay>(predicate: #Predicate { $0.day == start })).first?.ml ?? 0
+        let goal = UserDefaults.standard.object(forKey: WaterService.goalKey) as? Int ?? WaterService.defaultGoalMl
+        return makeSnapshot(entries: entries, profile: profile, day: start, waterMl: water, waterGoalMl: goal, calendar: calendar)
     }
 
     /// Computes, writes and reloads widgets. Returns the written snapshot, or nil on failure (logged).

@@ -14,6 +14,9 @@ struct WidgetSnapshot: Codable, Sendable, Equatable {
     var carbsTarget: Double
     var fatEaten: Double
     var fatTarget: Double
+    /// Water drunk today and the daily goal, in ml. nil in files written before water existed.
+    var waterMl: Int?
+    var waterGoalMl: Int?
 
     init(
         date: Date,
@@ -24,7 +27,9 @@ struct WidgetSnapshot: Codable, Sendable, Equatable {
         carbsEaten: Double = 0,
         carbsTarget: Double = 0,
         fatEaten: Double = 0,
-        fatTarget: Double = 0
+        fatTarget: Double = 0,
+        waterMl: Int? = nil,
+        waterGoalMl: Int? = nil
     ) {
         self.date = date
         self.kcalEaten = kcalEaten
@@ -35,6 +40,8 @@ struct WidgetSnapshot: Codable, Sendable, Equatable {
         self.carbsTarget = carbsTarget
         self.fatEaten = fatEaten
         self.fatTarget = fatTarget
+        self.waterMl = waterMl
+        self.waterGoalMl = waterGoalMl
     }
 }
 

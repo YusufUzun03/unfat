@@ -191,6 +191,18 @@ struct HealthSyncTests {
         #expect(fake.state.savedWorkouts.count == 1)
     }
 
+    @Test func writeNutritionPassesTheDayToTheSourceOnlyAfterTheRequest() async {
+        let draft = HealthNutritionDraft(day: noon, energyKcal: 1800, waterMl: 1500)
+
+        let waiting = FakeHealthDataSource(.init(needsRequest: true))
+        await HealthSyncService(source: waiting, calendar: calendar).writeNutrition(draft)
+        #expect(waiting.state.savedNutrition.isEmpty)
+
+        let ready = FakeHealthDataSource(.init(needsRequest: false))
+        await HealthSyncService(source: ready, calendar: calendar).writeNutrition(draft)
+        #expect(ready.state.savedNutrition == [draft])
+    }
+
     @Test func writeWorkoutSkipsWhenSharingIsNotAllowedOrSaveFails() async throws {
         let session = WorkoutSession(name: "Test", startedAt: noon)
         session.endedAt = noon.addingTimeInterval(3000)

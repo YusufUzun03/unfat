@@ -25,6 +25,9 @@
     "Karbonhidrat" : {
       "comment" : "Macro name (carbohydrate)."
     },
+    "Su" : {
+      "comment" : "Water row in the medium calorie widget."
+    },
     "Protein" : {
       "comment" : "Macro name."
     },

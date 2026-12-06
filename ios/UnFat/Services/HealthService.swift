@@ -31,6 +31,14 @@ struct HealthDayValues: Equatable, Sendable {
 }
 
 /// What to write to Health for a finished session.
+/// One day's logged nutrition, written to Health as a single replaceable sample per type.
+struct HealthNutritionDraft: Equatable, Sendable {
+    /// Start of the calendar day.
+    var day: Date
+    var energyKcal: Double
+    var waterMl: Double
+}
+
 struct HealthWorkoutDraft: Equatable, Sendable {
     var start: Date
     var end: Date
@@ -61,6 +69,8 @@ protocol HealthDataSource: Sendable {
     func dailyBodyMassKg(from: Date, to: Date) async throws -> [DaySample]
     /// Saves a traditional strength training workout and returns its `HKWorkout` UUID.
     func saveStrengthWorkout(_ draft: HealthWorkoutDraft) async throws -> UUID
+    /// Replaces the day's dietary energy and water samples (removes them when the value is 0).
+    func saveDailyNutrition(_ draft: HealthNutritionDraft) async throws
 }
 
 // MARK: - Pure mapping
@@ -152,7 +162,7 @@ struct LiveHealthDataSource: HealthDataSource {
     }
 
     private static func shareTypes() -> Set<HKSampleType> {
-        [HKObjectType.workoutType(), HKQuantityType(.activeEnergyBurned)]
+        [HKObjectType.workoutType(), HKQuantityType(.activeEnergyBurned), HKQuantityType(.dietaryEnergyConsumed), HKQuantityType(.dietaryWater)]
     }
 
     var isAvailable: Bool { HKHealthStore.isHealthDataAvailable() }
@@ -220,6 +230,34 @@ struct LiveHealthDataSource: HealthDataSource {
         }
     }
 
+    /// One sample per day and type, tagged with a sync identifier: HealthKit replaces an older sample that
+    /// has the same identifier and a lower version, so edits never pile up duplicates.
+    func saveDailyNutrition(_ draft: HealthNutritionDraft) async throws {
+        let day = calendar.startOfDay(for: draft.day)
+        let stamp = Int(day.timeIntervalSince1970 / 86_400)
+        let version = Int(Date.now.timeIntervalSince1970 * 1000)
+        let items: [(HKQuantityTypeIdentifier, String, HKUnit, Double)] = [
+            (.dietaryEnergyConsumed, "unfat.energy.(stamp)", .kilocalorie(), draft.energyKcal),
+            (.dietaryWater, "unfat.water.(stamp)", .literUnit(with: .milli), draft.waterMl)
+        ]
+        for (identifier, syncID, unit, value) in items {
+            let type = HKQuantityType(identifier)
+            if value <= 0 {
+                let predicate = HKQuery.predicateForObjects(withMetadataKey: HKMetadataKeySyncIdentifier, allowedValues: [syncID])
+                _ = try await store.deleteObjects(of: type, predicate: predicate)
+                continue
+            }
+            let sample = HKQuantitySample(
+                type: type,
+                quantity: HKQuantity(unit: unit, doubleValue: value),
+                start: day,
+                end: day,
+                metadata: [HKMetadataKeySyncIdentifier: syncID, HKMetadataKeySyncVersion: version]
+            )
+            try await store.save(sample)
+        }
+    }
+
     func saveStrengthWorkout(_ draft: HealthWorkoutDraft) async throws -> UUID {
         let configuration = HKWorkoutConfiguration()
         configuration.activityType = .traditionalStrengthTraining
@@ -252,6 +290,7 @@ struct UnavailableHealthDataSource: HealthDataSource {
     func dailyActiveEnergyKcal(from: Date, to: Date) async throws -> [DaySample] { [] }
     func dailyBodyMassKg(from: Date, to: Date) async throws -> [DaySample] { [] }
     func saveStrengthWorkout(_ draft: HealthWorkoutDraft) async throws -> UUID { throw HealthError.workoutNotSaved }
+    func saveDailyNutrition(_ draft: HealthNutritionDraft) async throws {}
 }
 
 #if DEBUG
@@ -267,6 +306,7 @@ final class FakeHealthDataSource: HealthDataSource {
         var activeEnergy: [DaySample] = []
         var bodyMass: [DaySample] = []
         var savedWorkouts: [HealthWorkoutDraft] = []
+        var savedNutrition: [HealthNutritionDraft] = []
         var authorizationRequests = 0
         var failsToSave = false
     }
@@ -318,6 +358,10 @@ final class FakeHealthDataSource: HealthDataSource {
             state.savedWorkouts.append(draft)
         }
         return UUID()
+    }
+
+    func saveDailyNutrition(_ draft: HealthNutritionDraft) async throws {
+        lock.withLock { $0.savedNutrition.append(draft) }
     }
 
     private static func slice(_ samples: [DaySample], from: Date, to: Date) -> [DaySample] {

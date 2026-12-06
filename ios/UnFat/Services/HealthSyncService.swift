@@ -155,6 +155,17 @@ final class HealthSyncService {
         }
     }
 
+    /// Writes the day's logged kcal and water to Health, replacing what an earlier call wrote. Skips while
+    /// the permission question is still open; failures (e.g. denied sharing) are logged only.
+    func writeNutrition(_ draft: HealthNutritionDraft) async {
+        guard source.isAvailable, !(await source.needsAuthorizationRequest()) else { return }
+        do {
+            try await source.saveDailyNutrition(draft)
+        } catch {
+            Self.logger.error("Nutrition write failed: (error.localizedDescription, privacy: .public)")
+        }
+    }
+
     /// Fire-and-forget variant for the UI.
     func writeWorkoutInBackground(for session: WorkoutSession, in context: ModelContext) {
         Task { await writeWorkout(for: session, in: context) }

@@ -14,6 +14,7 @@ enum WidgetSnapshotDisplay {
             snapshot.proteinEaten = 0
             snapshot.carbsEaten = 0
             snapshot.fatEaten = 0
+            if snapshot.waterMl != nil { snapshot.waterMl = 0 }
             return snapshot
         }
         return snapshot
@@ -54,7 +55,9 @@ extension WidgetSnapshot {
             carbsEaten: 140,
             carbsTarget: 220,
             fatEaten: 40,
-            fatTarget: 65
+            fatTarget: 65,
+            waterMl: 1500,
+            waterGoalMl: 2500
         )
     }
 }

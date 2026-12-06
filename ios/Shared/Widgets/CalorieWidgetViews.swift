@@ -98,11 +98,18 @@ private struct WidgetNoTargetRing: View {
 
 // MARK: - Macro row
 
+/// "1,5 / 2,5 L" for the water row.
+private func waterText(_ ml: Int, _ goalMl: Int) -> String {
+    let style = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(0...1))
+    return "\((Double(ml) / 1000).formatted(style)) / \((Double(goalMl) / 1000).formatted(style)) L"
+}
+
 /// Title, "eaten / target g" and a 5 pt capsule bar (accent fill, clamped at full), like the app's `MacroBar`.
 private struct WidgetMacroRow: View {
     let title: LocalizedStringKey
     let eaten: Double
     let target: Double
+    var valueText: String? = nil
 
     private var fraction: Double {
         guard target > 0 else { return 0 }
@@ -114,7 +121,7 @@ private struct WidgetMacroRow: View {
             HStack(alignment: .firstTextBaseline) {
                 Text(title, tableName: widgetStringTable)
                 Spacer(minLength: 4)
-                Text(verbatim: "\(wholeNumber(eaten)) / \(wholeNumber(target)) g")
+                Text(verbatim: valueText ?? "\(wholeNumber(eaten)) / \(wholeNumber(target)) g")
                     .fontDesign(.rounded)
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
@@ -170,6 +177,9 @@ struct MediumCalorieWidgetView: View {
                 WidgetMacroRow(title: "Protein", eaten: snapshot.proteinEaten, target: snapshot.proteinTarget)
                 WidgetMacroRow(title: "Karbonhidrat", eaten: snapshot.carbsEaten, target: snapshot.carbsTarget)
                 WidgetMacroRow(title: "Yağ", eaten: snapshot.fatEaten, target: snapshot.fatTarget)
+                if let water = snapshot.waterMl, let goal = snapshot.waterGoalMl, goal > 0 {
+                    WidgetMacroRow(title: "Su", eaten: Double(water), target: Double(goal), valueText: waterText(water, goal))
+                }
             }
             .frame(maxWidth: .infinity)
         }

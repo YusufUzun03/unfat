@@ -138,6 +138,9 @@ struct TodayScreen: View {
         }
         .sensoryFeedback(Haptics.foodLogged, trigger: savedTick)
         .task { await health.refresh(in: context) }
+        .task(id: "\(nutritionDraft.energyKcal)|\(nutritionDraft.waterMl)|\(health.needsConnection)") {
+            await health.writeNutrition(nutritionDraft)
+        }
     }
 
     // MARK: - Pieces
@@ -236,6 +239,15 @@ struct TodayScreen: View {
         savedTick += 1
     }
 
+    /// Today's logged kcal and water, mirrored to Health.
+    private var nutritionDraft: HealthNutritionDraft {
+        HealthNutritionDraft(
+            day: Calendar.current.startOfDay(for: .now),
+            energyKcal: FoodLogService.totals(of: todayEntries).kcal.rounded(),
+            waterMl: Double(waterMl)
+        )
+    }
+
     private var waterMl: Int {
         waterDays.first { Calendar.current.isDateInToday($0.day) }?.ml ?? 0
     }
@@ -294,6 +306,7 @@ struct TodayScreen: View {
     private func addWater(_ ml: Int) {
         do {
             try WaterService.add(ml: ml, in: context)
+            refreshWidgetSnapshot(context)
             savedTick += 1
         } catch {
             actionFailed = true

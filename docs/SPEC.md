@@ -81,7 +81,7 @@ Formulas and constants as in `data-and-science.md` §3:
 |---|---|---|
 | Open Food Facts API v3 | barcode lookup | one call per scan, cache locally, custom `User-Agent: UnFat/<ver> (github URL)`, ODbL attribution in About; missing product → custom food form prefilled with barcode |
 | Gemini Flash-Lite via Firebase AI Logic + App Check (App Attest) | photo → editable draft | free Spark plan, Turkey storefront only (EEA/UK excluded by free tier), 18+ age rating note, explicit consent screen before first photo; `GoogleService-Info.plist` injected from a CI secret, not committed |
-| HealthKit | read body mass, steps, active energy; write `HKWorkout` (traditional strength training) with energy | local-only cache, usage strings, privacy policy page |
+| HealthKit | read body mass, steps, active energy; write `HKWorkout` (traditional strength training) with energy; write daily dietary energy and water (one replaceable sample per day via sync identifier) | local-only cache, usage strings, privacy policy page |
 | CloudKit | opt-in sync | schema deployed to Production before TestFlight sync tests |
 
 Photo flow returns structured JSON (items: name, grams, kcal, P/C/F, confidence) shown as editable rows with a question about oil/sauce; nothing is logged until the user confirms.

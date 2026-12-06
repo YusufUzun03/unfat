@@ -39,6 +39,22 @@ struct WidgetSnapshotTests {
         FileManager.default.temporaryDirectory.appending(path: "widget-snapshot-\(UUID().uuidString).json")
     }
 
+    @Test func waterRollsOverButKeepsTheGoal() throws {
+        let stored = WidgetSnapshot(date: try date(3, 0), kcalEaten: 500, kcalTarget: 2000, waterMl: 1500, waterGoalMl: 2500)
+        let next = WidgetSnapshotDisplay.snapshot(stored: stored, now: try date(4, 9), calendar: calendar)
+        #expect(next.waterMl == 0 && next.waterGoalMl == 2500)
+        #expect(WidgetSnapshotDisplay.snapshot(stored: stored, now: try date(3, 9), calendar: calendar).waterMl == 1500)
+        let old = WidgetSnapshot(date: try date(3, 0))
+        #expect(old.waterMl == nil)
+    }
+
+    @Test func makeSnapshotCarriesWater() throws {
+        let snapshot = WidgetSnapshotWriter.makeSnapshot(
+            entries: [], profile: nil, day: try date(3, 12), waterMl: 750, waterGoalMl: 2500, calendar: calendar
+        )
+        #expect(snapshot.waterMl == 750 && snapshot.waterGoalMl == 2500)
+    }
+
     @Test func sumsOnlyTheRequestedDay() throws {
         let profile = UserProfile(targetKcal: 2200, targetProteinG: 150, targetCarbsG: 250, targetFatG: 66)
         let entries = [
