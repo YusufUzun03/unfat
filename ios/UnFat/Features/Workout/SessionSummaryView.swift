@@ -15,55 +15,43 @@ struct SessionSummaryView: View {
     }
 
     var body: some View {
-        List {
-            Section {
-                row("Süre", WorkoutFormat.duration(summary.duration))
-                row("Hacim", WorkoutFormat.kg(summary.volumeKg))
-                row("Enerji", WorkoutFormat.kcal(summary.energyKcal))
-                row("Tamamlanan set", summary.doneSetCount.formatted())
-                row("Egzersiz", summary.exerciseCount.formatted())
-            }
+        ScrollView {
+            VStack(spacing: Spacing.md) {
+                heroCard
 
-            if !summary.records.isEmpty {
-                Section("Rekorlar") {
-                    ForEach(summary.records) { record in
-                        HStack(spacing: Spacing.sm) {
-                            Image(systemName: "trophy")
-                                .foregroundStyle(Palette.accent)
-                            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                                Text(verbatim: record.exerciseName)
-                                Text(verbatim: record.kind.title)
-                                    .font(.footnote)
-                                    .foregroundStyle(Palette.secondaryLabel)
-                            }
-                            Spacer(minLength: Spacing.sm)
-                            Text(verbatim: WorkoutFormat.kg(record.valueKg))
-                                .roundedNumbers()
-                                .foregroundStyle(Palette.accent)
+                HStack(spacing: Spacing.sm) {
+                    StatTile(value: WorkoutFormat.kcal(summary.energyKcal), caption: "Enerji", systemImage: "flame")
+                    StatTile(value: summary.doneSetCount.formatted(), caption: "Set", systemImage: "checkmark.circle")
+                    StatTile(value: summary.exerciseCount.formatted(), caption: "Egzersiz", systemImage: "dumbbell")
+                }
+
+                if !summary.records.isEmpty {
+                    CardSectionTitle("Rekorlar")
+                    VStack(spacing: Spacing.sm) {
+                        ForEach(summary.records) { record in
+                            recordCard(record)
                         }
                     }
                 }
-            }
 
-            if let session {
-                let exercises = session.sortedExercises.filter { exercise in
-                    exercise.sortedSetLogs.contains(where: \.isDone)
-                }
-                if !exercises.isEmpty {
-                    Section("Egzersizler") {
-                        ForEach(exercises) { exercise in
-                            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                                Text(verbatim: exercise.exerciseName)
-                                Text(verbatim: setsText(exercise))
-                                    .font(.footnote)
-                                    .foregroundStyle(Palette.secondaryLabel)
-                                    .monospacedDigit()
+                if let session {
+                    let exercises = session.sortedExercises.filter { exercise in
+                        exercise.sortedSetLogs.contains(where: \.isDone)
+                    }
+                    if !exercises.isEmpty {
+                        CardSectionTitle("Egzersizler")
+                        VStack(spacing: Spacing.sm) {
+                            ForEach(exercises) { exercise in
+                                exerciseCard(exercise)
                             }
                         }
                     }
                 }
             }
+            .padding(.horizontal, Spacing.sideMargin)
+            .padding(.vertical, Spacing.md)
         }
+        .background(Palette.groupedBackground)
         .toolbar {
             if let onDone {
                 ToolbarItem(placement: .confirmationAction) {
@@ -73,17 +61,72 @@ struct SessionSummaryView: View {
         }
     }
 
-    private func row(_ title: LocalizedStringKey, _ value: String) -> some View {
-        LabeledContent(title) {
-            Text(verbatim: value).roundedNumbers()
+    private var heroCard: some View {
+        VStack(alignment: .leading, spacing: Spacing.md) {
+            Label("Antrenman tamamlandı", systemImage: "checkmark.seal.fill")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Palette.accent)
+            HStack(alignment: .firstTextBaseline) {
+                heroValue(WorkoutFormat.duration(summary.duration), "Süre")
+                Spacer(minLength: Spacing.md)
+                heroValue(WorkoutFormat.kg(summary.volumeKg), "Hacim")
+            }
+        }
+        .heroSurface(padding: Spacing.lg)
+    }
+
+    private func heroValue(_ value: String, _ caption: LocalizedStringKey) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
+            Text(verbatim: value)
+                .font(.system(size: 34, weight: .semibold, design: .rounded))
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+            Text(caption)
+                .font(.footnote)
+                .foregroundStyle(.white.opacity(0.65))
         }
     }
 
-    private func setsText(_ exercise: SessionExercise) -> String {
-        exercise.sortedSetLogs
-            .filter(\.isDone)
-            .map { "\(WorkoutFormat.kg($0.weightKg)) × \($0.reps)" }
-            .joined(separator: ", ")
+    private func recordCard(_ record: RecordItem) -> some View {
+        HStack(spacing: Spacing.sm) {
+            Image(systemName: "trophy.fill")
+                .font(.title3)
+                .foregroundStyle(Palette.accent)
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                Text(verbatim: record.exerciseName)
+                    .font(.body.weight(.medium))
+                Text(verbatim: record.kind.title)
+                    .font(.footnote)
+                    .foregroundStyle(Palette.secondaryLabel)
+            }
+            Spacer(minLength: Spacing.sm)
+            Text(verbatim: WorkoutFormat.kg(record.valueKg))
+                .font(.system(.title3, design: .rounded, weight: .semibold))
+                .monospacedDigit()
+                .foregroundStyle(Palette.accent)
+        }
+        .cardSurface()
+    }
+
+    private func exerciseCard(_ exercise: SessionExercise) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            Text(verbatim: exercise.exerciseName)
+                .font(.body.weight(.semibold))
+            ForEach(Array(exercise.sortedSetLogs.filter(\.isDone).enumerated()), id: \.offset) { index, log in
+                HStack {
+                    Text(verbatim: "\(index + 1)")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(Palette.accent)
+                        .frame(width: 22, height: 22)
+                        .background(Palette.accent.opacity(0.14), in: .circle)
+                    Text(verbatim: "\(WorkoutFormat.kg(log.weightKg)) × \(log.reps)")
+                        .roundedNumbers()
+                    Spacer(minLength: 0)
+                }
+            }
+        }
+        .cardSurface()
     }
 }
 
