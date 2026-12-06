@@ -142,6 +142,16 @@ struct SeedLoaderTests {
         #expect(SeedCatalog.empty.isEmpty)
     }
 
+    @Test func bundledBrandedProductsLoadAndAreSearchable() throws {
+        let url = try #require(SeedLoader.resourceURL(SeedLoader.brandedResource, in: .main))
+        let foods = SeedLoader.loadFoods(from: url)
+        #expect(foods.count > 3000)
+        #expect(foods.allSatisfy { $0.id.allSatisfy(\.isNumber) && $0.per100g.kcal >= 0 })
+        #expect(Set(foods.map(\.id)).count == foods.count)
+        let catalog = SeedCatalog(foods: [], exercises: [], branded: foods)
+        #expect(!catalog.searchBranded("ülker").isEmpty)
+    }
+
     @Test func missingBundleResourceResolvesToNil() {
         #expect(SeedLoader.resourceURL("no-such-seed-\(UUID().uuidString)", in: .main) == nil)
     }

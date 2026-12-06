@@ -799,7 +799,7 @@
     "Open Food Facts" : {
       "comment" : "Settings: methodology or acknowledgements page."
     },
-    "Barkodlu ürün verileri, Open Food Facts katkıcıları. Open Database License (ODbL) 1.0; içerik Database Contents License 1.0." : {
+    "Markalı ve barkodlu ürün verileri, Open Food Facts katkıcıları. Türkiye'de satılan ürünlerden türetilen veri tabanı uygulamayla birlikte gelir ve aynı lisansla (ODbL 1.0) github.com/YusufUzun03/unfat/tree/master/tools/off adresinde paylaşılır. İçerik Database Contents License 1.0." : {
       "comment" : "Settings: methodology or acknowledgements page."
     },
     "USDA FoodData Central" : {

@@ -85,6 +85,19 @@ struct LoggableFood: Hashable, Sendable, Identifiable {
         servings = food.servings
     }
 
+    /// A bundled Open Food Facts product; the reference matches scanned products (`off:<barcode>`).
+    init(branded food: SeedFood) {
+        foodRef = ItemRef.openFoodFacts(food.id)
+        name = food.name
+        source = .openFoodFacts
+        kcalPer100g = food.per100g.kcal
+        proteinPer100g = food.per100g.protein
+        carbsPer100g = food.per100g.carbs
+        fatPer100g = food.per100g.fat
+        fiberPer100g = food.per100g.fiber
+        servings = food.servings
+    }
+
     init(custom food: CustomFood) {
         foodRef = food.foodRef
         name = food.name
@@ -211,6 +224,8 @@ enum FoodLogError: Error {
 enum FoodLogService {
     private static let seedPrefix = "seed:"
     private static let customPrefix = "custom:"
+    private static let offPrefix = "off:"
+    private static let brandedLimit = 30
 
     // MARK: - Day queries
 
@@ -263,6 +278,9 @@ enum FoodLogService {
     private static func lookup(foodRef: String, customFoods: [CustomFood], catalog: SeedCatalog) -> LoggableFood? {
         if foodRef.hasPrefix(seedPrefix), let food = catalog.food(id: String(foodRef.dropFirst(seedPrefix.count))) {
             return LoggableFood(seed: food)
+        }
+        if foodRef.hasPrefix(offPrefix), let food = catalog.brandedFood(barcode: String(foodRef.dropFirst(offPrefix.count))) {
+            return LoggableFood(branded: food)
         }
         if foodRef.hasPrefix(customPrefix),
            let uuid = UUID(uuidString: String(foodRef.dropFirst(customPrefix.count))),
@@ -342,7 +360,7 @@ enum FoodLogService {
     }
 
     /// Custom foods first (best match first), then scanned Open Food Facts products from the cache,
-    /// then bundled foods. Cached products without a name or kcal value are left out.
+    /// then bundled dishes, then bundled branded products (at most `brandedLimit`). Cached products without a name or kcal value are left out.
     static func search(
         _ query: String,
         customFoods: [CustomFood],
@@ -360,7 +378,11 @@ enum FoodLogService {
             LoggableFood(product: BarcodeLookupService.product(from: scanned[$0]))
         }
         let seeds = catalog.searchFoods(query, limit: limit).map { LoggableFood(seed: $0) }
-        return customs + offFoods + seeds
+        let scannedRefs = Set(offFoods.map(\.foodRef))
+        let packaged = catalog.searchBranded(query, limit: brandedLimit)
+            .map { LoggableFood(branded: $0) }
+            .filter { !scannedRefs.contains($0.foodRef) }
+        return customs + offFoods + seeds + packaged
     }
 
     // MARK: - Portion math

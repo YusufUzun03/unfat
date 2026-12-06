@@ -5,14 +5,24 @@ import os
 struct SeedCatalog: Sendable {
     let foods: [SeedFood]
     let exercises: [SeedExercise]
+    /// Packaged products sold in Turkey (Open Food Facts, ODbL), keyed by barcode.
+    let branded: [SeedFood]
     private let foodIndex: SeedSearchIndex
+    private let brandedIndex: SeedSearchIndex
     private let exerciseIndex: SeedSearchIndex
     private let foodPositions: [String: Int]
     private let exercisePositions: [String: Int]
+    private let brandedPositions: [String: Int]
 
-    init(foods: [SeedFood], exercises: [SeedExercise]) {
+    init(foods: [SeedFood], exercises: [SeedExercise], branded: [SeedFood] = []) {
         self.foods = foods
         self.exercises = exercises
+        self.branded = branded
+        brandedIndex = SeedSearchIndex(branded.map { SearchableText(name: $0.name) })
+        brandedPositions = Dictionary(
+            branded.enumerated().map { pair in (pair.element.id, pair.offset) },
+            uniquingKeysWith: { first, _ in first }
+        )
         foodIndex = SeedSearchIndex(foods.map { SearchableText(name: $0.name, aliases: $0.aliases) })
         // Exercises are named in Turkish; the English name counts as an alias.
         exerciseIndex = SeedSearchIndex(exercises.map {
@@ -33,10 +43,18 @@ struct SeedCatalog: Sendable {
     /// Catalog loaded from the main bundle on first access.
     static let shared: SeedCatalog = SeedLoader.load()
 
-    var isEmpty: Bool { foods.isEmpty && exercises.isEmpty }
+    var isEmpty: Bool { foods.isEmpty && exercises.isEmpty && branded.isEmpty }
 
     func searchFoods(_ query: String, limit: Int? = 50) -> [SeedFood] {
         foodIndex.search(query, limit: limit).map { foods[$0] }
+    }
+
+    func searchBranded(_ query: String, limit: Int? = 30) -> [SeedFood] {
+        brandedIndex.search(query, limit: limit).map { branded[$0] }
+    }
+
+    func brandedFood(barcode: String) -> SeedFood? {
+        brandedPositions[barcode].map { branded[$0] }
     }
 
     func searchExercises(_ query: String, limit: Int? = 50) -> [SeedExercise] {
@@ -57,6 +75,7 @@ struct SeedCatalog: Sendable {
 enum SeedLoader {
     static let foodsResource = "foods_tr"
     static let exercisesResource = "exercises"
+    static let brandedResource = "foods_branded"
     static let subdirectory = "seed"
 
     private static let logger = Logger(subsystem: "io.github.yusufuzun03.unfat", category: "Seed")
@@ -64,12 +83,17 @@ enum SeedLoader {
     static func load(bundle: Bundle = .main) -> SeedCatalog {
         load(
             foodsURL: resourceURL(foodsResource, in: bundle),
-            exercisesURL: resourceURL(exercisesResource, in: bundle)
+            exercisesURL: resourceURL(exercisesResource, in: bundle),
+            brandedURL: resourceURL(brandedResource, in: bundle)
         )
     }
 
-    static func load(foodsURL: URL?, exercisesURL: URL?) -> SeedCatalog {
-        SeedCatalog(foods: loadFoods(from: foodsURL), exercises: loadExercises(from: exercisesURL))
+    static func load(foodsURL: URL?, exercisesURL: URL?, brandedURL: URL? = nil) -> SeedCatalog {
+        SeedCatalog(
+            foods: loadFoods(from: foodsURL),
+            exercises: loadExercises(from: exercisesURL),
+            branded: loadFoods(from: brandedURL)
+        )
     }
 
     /// Looks in `seed/` first (folder reference), then the bundle root (XcodeGen copies grouped

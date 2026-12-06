@@ -10,6 +10,8 @@ enum FoodLogDebugScreen: Hashable, Sendable {
     case todayOver
     /// Add sheet with "mercimek" typed in the search field.
     case addSearch
+    /// Add sheet with a brand typed in the search field (bundled Open Food Facts products).
+    case addSearchBrand
     /// Amount editor for a seed food with "1 kase" selected.
     case entryEditor
     case quickKcal
@@ -60,7 +62,7 @@ enum FoodLogFixtures {
             case .todayOver:
                 let evening = calendar.startOfDay(for: now).addingTimeInterval(20 * 3600)
                 context.insert(FoodEntry.quickAdd(name: "Akşam yemeği", kcal: 900, loggedAt: evening))
-            case .addSearch, .entryEditor, .quickKcal, .customFood:
+            case .addSearch, .addSearchBrand, .entryEditor, .quickKcal, .customFood:
                 break
             }
             try context.save()
@@ -96,6 +98,8 @@ struct FoodLogDebugView: View {
             TodayScreen()
         case .addSearch:
             AddSheet(initialSearch: "mercimek")
+        case .addSearchBrand:
+            AddSheet(initialSearch: "ülker")
         case .entryEditor:
             NavigationStack {
                 EntryEditorView(food: Self.editorFood, initialUnitID: Self.editorUnitID) {}

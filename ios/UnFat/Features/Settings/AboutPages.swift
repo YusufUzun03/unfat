@@ -42,7 +42,7 @@ struct AcknowledgementsView: View {
     var body: some View {
         List {
             Section {
-                MethodRow(title: "Open Food Facts", detail: "Barkodlu ürün verileri, Open Food Facts katkıcıları. Open Database License (ODbL) 1.0; içerik Database Contents License 1.0.")
+                MethodRow(title: "Open Food Facts", detail: "Markalı ve barkodlu ürün verileri, Open Food Facts katkıcıları. Türkiye'de satılan ürünlerden türetilen veri tabanı uygulamayla birlikte gelir ve aynı lisansla (ODbL 1.0) github.com/YusufUzun03/unfat/tree/master/tools/off adresinde paylaşılır. İçerik Database Contents License 1.0.")
                 Link("openfoodfacts.org", destination: URL(string: "https://world.openfoodfacts.org")!)
             }
             Section {

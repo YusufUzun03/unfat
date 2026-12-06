@@ -17,6 +17,7 @@ enum LaunchRoute: String, CaseIterable, Sendable {
     case todayEmpty = "today-empty"
     case todayOver = "today-over"
     case addSearch = "add-search"
+    case addSearchBrand = "add-search-brand"
     case entryEditor = "entry-editor"
     case quickKcal = "quick-kcal"
     case customFood = "custom-food"
@@ -66,6 +67,7 @@ enum LaunchRoute: String, CaseIterable, Sendable {
         case .todayEmpty: .screen(.foodLog(.todayEmpty))
         case .todayOver: .screen(.foodLog(.todayOver))
         case .addSearch: .screen(.foodLog(.addSearch))
+        case .addSearchBrand: .screen(.foodLog(.addSearchBrand))
         case .entryEditor: .screen(.foodLog(.entryEditor))
         case .quickKcal: .screen(.foodLog(.quickKcal))
         case .customFood: .screen(.foodLog(.customFood))

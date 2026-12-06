@@ -31,7 +31,21 @@ struct FoodLogServiceTests {
                     servings: [SeedServing(label: "bardak", grams: 200)]
                 ),
             ],
-            exercises: []
+            exercises: [],
+            branded: [
+                SeedFood(
+                    id: "8690000000011",
+                    name: "Ülker Çikolatalı Gofret",
+                    per100g: SeedNutrients(kcal: 520, protein: 6, carbs: 60, fat: 28, fiber: 2),
+                    servings: [SeedServing(label: "porsiyon", grams: 33)],
+                    source: "off"
+                ),
+                SeedFood(
+                    id: "8690000000028",
+                    name: "Mercimek Çorbası Hazır Torba",
+                    per100g: SeedNutrients(kcal: 330, protein: 12, carbs: 60, fat: 4, fiber: 6)
+                ),
+            ]
         )
     }
 
@@ -170,6 +184,32 @@ struct FoodLogServiceTests {
         let results = FoodLogService.search("mercimek", customFoods: [custom], catalog: catalog)
         #expect(results.map(\.name) == ["Mercimek köftesi", "Mercimek çorbası"])
         #expect(FoodLogService.search("xyz", customFoods: [custom], catalog: catalog).isEmpty)
+    }
+
+    @Test func brandQueryFindsPackagedProductWithServing() {
+        let results = FoodLogService.search("ulker", customFoods: [], catalog: catalog)
+        #expect(results.map(\.name) == ["Ülker Çikolatalı Gofret"])
+        #expect(results[0].source == .openFoodFacts)
+        #expect(results[0].foodRef == ItemRef.openFoodFacts("8690000000011"))
+        #expect(results[0].servings == [SeedServing(label: "porsiyon", grams: 33)])
+    }
+
+    @Test func packagedProductsComeAfterBundledDishes() {
+        let results = FoodLogService.search("mercimek", customFoods: [], catalog: catalog)
+        #expect(results.map(\.source) == [.seed, .openFoodFacts])
+    }
+
+    @Test func scannedProductIsNotListedTwice() {
+        let cached = CachedProduct(barcode: "8690000000011")
+        cached.name = "Ülker Çikolatalı Gofret"
+        cached.kcalPer100g = 520
+        let results = FoodLogService.search("gofret", customFoods: [], cachedProducts: [cached], catalog: catalog)
+        #expect(results.filter { $0.foodRef == ItemRef.openFoodFacts("8690000000011") }.count == 1)
+    }
+
+    @Test func packagedProductResolvesFromItsReference() {
+        let food = FoodLogService.resolve(foodRef: ItemRef.openFoodFacts("8690000000028"), entries: [], customFoods: [], catalog: catalog)
+        #expect(food?.name == "Mercimek Çorbası Hazır Torba")
     }
 
     @Test func addFavoriteSkipsDuplicatesAndQuickEntries() throws {
