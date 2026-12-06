@@ -316,6 +316,59 @@ struct WorkoutSessionServiceTests {
         #expect(WorkoutSessionService.duration(of: session) == 1_800)
     }
 
+    @Test func warmUpSetsAreKeptButExcludedFromVolumeAndRecords() throws {
+        let session = try WorkoutSessionService.startSession(day: nil, in: context, now: t0)
+        let exercise = try WorkoutSessionService.addExercise(item(), to: session, in: context)
+        let logs = exercise.sortedSetLogs
+        logs[0].type = .warmup
+        for (log, kg) in zip(logs.prefix(2), [20.0, 60.0]) {
+            log.weightKg = kg
+            log.reps = 10
+            WorkoutSessionService.toggleSet(log, now: t0.addingTimeInterval(300))
+        }
+        let summary = try WorkoutSessionService.finish(session, catalog: catalog, in: context, now: t0.addingTimeInterval(1_800))
+
+        #expect(exercise.sortedSetLogs.count == 2)
+        #expect(summary.volumeKg == 600)
+        #expect(WorkoutSessionService.volumeKg(of: session) == 600)
+        #expect(WorkoutSessionService.setRecords(of: session).map(\.weightKg) == [60])
+        #expect(try WorkoutSessionService.previousSets(forRef: exercise.exerciseRef, in: context).map(\.weightKg) == [60])
+    }
+
+    @Test func supersetLinksWithThePreviousExerciseAndUnlinks() throws {
+        let session = try WorkoutSessionService.startSession(day: nil, in: context, now: t0)
+        let a = try WorkoutSessionService.addExercise(item(), to: session, in: context)
+        let b = try WorkoutSessionService.addExercise(item(), to: session, in: context)
+        let c = try WorkoutSessionService.addExercise(item(), to: session, in: context)
+
+        WorkoutSessionService.toggleSuperset(a, in: session)
+        #expect(a.supersetGroup == nil) // first exercise has nothing to link with
+
+        WorkoutSessionService.toggleSuperset(b, in: session)
+        #expect(a.supersetGroup == 1 && b.supersetGroup == 1)
+        WorkoutSessionService.toggleSuperset(c, in: session)
+        #expect(c.supersetGroup == 1)
+
+        WorkoutSessionService.toggleSuperset(c, in: session)
+        #expect(c.supersetGroup == nil && b.supersetGroup == 1)
+        WorkoutSessionService.toggleSuperset(b, in: session)
+        #expect(a.supersetGroup == nil && b.supersetGroup == nil)
+    }
+
+    @Test func plannedSupersetGroupCarriesIntoTheSession() throws {
+        let program = Program(name: "P")
+        let day = ProgramDay(name: "D", order: 0)
+        let first = PlannedExercise(exerciseRef: "seed:a", exerciseName: "A", order: 0)
+        let second = PlannedExercise(exerciseRef: "seed:b", exerciseName: "B", order: 1)
+        first.supersetGroup = 2
+        second.supersetGroup = 2
+        context.insert(program)
+        program.days = [day]
+        day.exercises = [first, second]
+        let session = try WorkoutSessionService.startSession(day: day, in: context, now: t0)
+        #expect(session.sortedExercises.map(\.supersetGroup) == [2, 2])
+    }
+
     @Test func finishRemovesExercisesWithoutDoneSets() throws {
         let session = try WorkoutSessionService.startSession(day: nil, in: context, now: t0)
         try WorkoutSessionService.addExercise(item(), to: session, in: context)

@@ -124,11 +124,30 @@ enum WorkoutSessionService {
     ) throws -> [SetValue] {
         for session in try finishedSessions(in: context) where session.startedAt < date {
             for exercise in session.sortedExercises where exercise.exerciseRef == ref {
-                let done = exercise.sortedSetLogs.filter(\.isDone).map { SetValue(weightKg: $0.weightKg, reps: $0.reps) }
+                let done = exercise.sortedSetLogs.filter(\.countsTowardStats).map { SetValue(weightKg: $0.weightKg, reps: $0.reps) }
                 if !done.isEmpty { return done }
             }
         }
         return []
+    }
+
+    // MARK: - Set types and supersets
+
+    /// Links `exercise` with the exercise before it as a superset, or unlinks it if already linked.
+    static func toggleSuperset(_ exercise: SessionExercise, in session: WorkoutSession) {
+        let exercises = session.sortedExercises
+        if exercise.supersetGroup != nil {
+            let group = exercise.supersetGroup
+            exercise.supersetGroup = nil
+            let rest = exercises.filter { $0.supersetGroup == group }
+            if rest.count == 1 { rest[0].supersetGroup = nil }
+            return
+        }
+        guard let index = exercises.firstIndex(where: { $0 === exercise }), index > 0 else { return }
+        let previous = exercises[index - 1]
+        let group = previous.supersetGroup ?? ((exercises.compactMap(\.supersetGroup).max() ?? 0) + 1)
+        previous.supersetGroup = group
+        exercise.supersetGroup = group
     }
 
     // MARK: - Start and edit
@@ -147,7 +166,7 @@ enum WorkoutSessionService {
         if let day {
             for planned in day.sortedExercises {
                 let previous = try previousSets(forRef: planned.exerciseRef, in: context)
-                try appendExercise(
+                let exercise = try appendExercise(
                     ref: planned.exerciseRef,
                     name: planned.exerciseName,
                     restSeconds: planned.restSeconds,
@@ -158,6 +177,7 @@ enum WorkoutSessionService {
                     to: session,
                     in: context
                 )
+                exercise.supersetGroup = planned.supersetGroup
             }
         }
         try context.save()
@@ -309,7 +329,7 @@ enum WorkoutSessionService {
         var namesByRef: [String: String] = [:]
 
         for exercise in session.sortedExercises {
-            let done = exercise.sortedSetLogs.filter(\.isDone)
+            let done = exercise.sortedSetLogs.filter(\.countsTowardStats)
             guard !done.isEmpty else { continue }
             exerciseCount += 1
             namesByRef[exercise.exerciseRef] = exercise.exerciseName
@@ -382,7 +402,7 @@ enum WorkoutSessionService {
     /// Done sets of a session as core records; the date is the completion time (session start as fallback).
     static func setRecords(of session: WorkoutSession) -> [SetRecord] {
         session.sortedExercises.flatMap { exercise in
-            exercise.sortedSetLogs.filter { $0.isDone }.map { log in
+            exercise.sortedSetLogs.filter(\.countsTowardStats).map { log in
                 SetRecord(
                     exerciseID: exercise.exerciseRef,
                     date: log.completedAt ?? session.startedAt,
@@ -396,7 +416,7 @@ enum WorkoutSessionService {
     /// Sum of weight x reps over the done sets of a session (history rows).
     static func volumeKg(of session: WorkoutSession) -> Double {
         let values = session.sortedExercises.flatMap { exercise in
-            exercise.sortedSetLogs.filter(\.isDone).map { SetValue(weightKg: $0.weightKg, reps: $0.reps) }
+            exercise.sortedSetLogs.filter(\.countsTowardStats).map { SetValue(weightKg: $0.weightKg, reps: $0.reps) }
         }
         return WorkoutMath.volume(of: values)
     }

@@ -75,6 +75,11 @@ final class WorkoutFixture {
         if exercises.count > 1, let log = exercises[1].sortedSetLogs.first {
             WorkoutSessionService.toggleSet(log, now: start.addingTimeInterval(18 * 60))
         }
+        // Show the set types, RPE, note and superset header in the screenshot.
+        exercises.first?.sortedSetLogs.first?.type = .warmup
+        exercises.first?.sortedSetLogs.dropFirst().first?.rpe = 8
+        exercises.first?.sortedSetLogs.dropFirst(2).first?.note = "Son tekrar zordu"
+        if exercises.count > 1 { WorkoutSessionService.toggleSuperset(exercises[1], in: session) }
         try context.save()
         return session
     }

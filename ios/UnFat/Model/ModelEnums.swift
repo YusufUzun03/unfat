@@ -63,6 +63,32 @@ enum Equipment: String, Codable, Sendable, CaseIterable {
     case other
 }
 
+/// How a logged set counts. Warm-ups are excluded from volume, records and previous-set hints.
+enum SetType: String, Codable, Sendable, CaseIterable {
+    case normal, warmup, drop, failure
+
+    var title: String {
+        switch self {
+        case .normal: "Normal"
+        case .warmup: "Isınma"
+        case .drop: "Drop set"
+        case .failure: "Başarısız"
+        }
+    }
+
+    /// Replaces the set number in the row; nil keeps the number.
+    var badge: String? {
+        switch self {
+        case .normal: nil
+        case .warmup: "I"
+        case .drop: "D"
+        case .failure: "B"
+        }
+    }
+
+    var countsTowardStats: Bool { self != .warmup }
+}
+
 enum ExerciseKind: String, Codable, Sendable, CaseIterable {
     case strength
     case cardio

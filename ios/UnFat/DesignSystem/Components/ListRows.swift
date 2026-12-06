@@ -63,6 +63,7 @@ struct SetRowHeader: View {
 /// With `onEditWeight` / `onEditReps` the kg and reps values become tap targets (keypad sheet).
 struct SetRow: View {
     let number: Int
+    let badge: String?
     let weightKg: Double
     let reps: Int
     let isDone: Bool
@@ -72,6 +73,7 @@ struct SetRow: View {
 
     init(
         number: Int,
+        badge: String? = nil,
         weightKg: Double,
         reps: Int,
         isDone: Bool,
@@ -80,6 +82,7 @@ struct SetRow: View {
         onToggle: @escaping () -> Void
     ) {
         self.number = number
+        self.badge = badge
         self.weightKg = weightKg
         self.reps = reps
         self.isDone = isDone
@@ -90,9 +93,14 @@ struct SetRow: View {
 
     var body: some View {
         HStack(spacing: Spacing.sm) {
-            Text(number, format: .number)
-                .foregroundStyle(Palette.secondaryLabel)
-                .frame(width: SetColumns.set, alignment: .leading)
+            Group {
+                if let badge {
+                    Text(verbatim: badge).foregroundStyle(Palette.accent)
+                } else {
+                    Text(number, format: .number).foregroundStyle(Palette.secondaryLabel)
+                }
+            }
+            .frame(width: SetColumns.set, alignment: .leading)
             valueCell(action: onEditWeight) {
                 Text(weightKg, format: .number.precision(.fractionLength(0...1)))
             }

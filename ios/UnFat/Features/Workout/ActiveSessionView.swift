@@ -46,6 +46,8 @@ struct ActiveSessionView: View {
     @State private var catalog = ExerciseCatalog(seed: .shared)
     @State private var previousByRef: [String: [SetValue]] = [:]
     @State private var editing: SetEdit?
+    @State private var noteLog: SetLog?
+    @State private var noteText = ""
     @State private var showsPicker = false
     @State private var detailItem: ExerciseItem?
     @State private var showsFinishDialog = false
@@ -139,6 +141,15 @@ struct ActiveSessionView: View {
         .sheet(item: $detailItem) { item in
             NavigationStack { ExerciseDetailView(item: item) }
         }
+        .alert("Set notu", isPresented: Binding(get: { noteLog != nil }, set: { if !$0 { noteLog = nil } })) {
+            TextField("Not", text: $noteText)
+            Button("Kaydet") {
+                noteLog?.note = noteText.isEmpty ? nil : noteText
+                save()
+                noteLog = nil
+            }
+            Button("Vazgeç", role: .cancel) { noteLog = nil }
+        }
         .sheet(isPresented: $showsPicker) {
             ExercisePickerView { item in
                 addExercise(item)
@@ -185,6 +196,7 @@ struct ActiveSessionView: View {
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     SetRow(
                         number: index + 1,
+                        badge: log.type.badge,
                         weightKg: log.weightKg,
                         reps: log.reps,
                         isDone: log.isDone,
@@ -198,7 +210,13 @@ struct ActiveSessionView: View {
                             .foregroundStyle(Palette.tertiaryLabel)
                             .monospacedDigit()
                     }
+                    if let detail = setDetail(log) {
+                        Text(verbatim: detail)
+                            .font(.caption)
+                            .foregroundStyle(Palette.secondaryLabel)
+                    }
                 }
+                .contextMenu { setMenu(log) }
                 .swipeActions(edge: .trailing) {
                     Button(role: .destructive) {
                         WorkoutSessionService.deleteSet(log, from: exercise, in: context)
@@ -218,6 +236,11 @@ struct ActiveSessionView: View {
         } header: {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
+                    if let group = exercise.supersetGroup {
+                        Text("Süperset \(String(UnicodeScalar(UInt8(64 + min(group, 26)))))")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(Palette.accent)
+                    }
                     Text(verbatim: exercise.exerciseName)
                         .font(.headline)
                         .foregroundStyle(Palette.label)
@@ -236,6 +259,17 @@ struct ActiveSessionView: View {
                             Label("Egzersiz detayı", systemImage: "info.circle")
                         }
                     }
+                    if exercise.order > 0 || exercise.supersetGroup != nil {
+                        Button {
+                            WorkoutSessionService.toggleSuperset(exercise, in: session)
+                            save()
+                        } label: {
+                            Label(
+                                exercise.supersetGroup == nil ? "Öncekiyle süperset yap" : "Süpersetten çıkar",
+                                systemImage: "link"
+                            )
+                        }
+                    }
                     Button(role: .destructive) {
                         WorkoutSessionService.deleteExercise(exercise, in: context)
                         save()
@@ -251,6 +285,43 @@ struct ActiveSessionView: View {
                 .accessibilityLabel(Text("Egzersiz seçenekleri"))
             }
             .textCase(nil)
+        }
+    }
+
+    // MARK: - Set details
+
+    private func setDetail(_ log: SetLog) -> String? {
+        var parts: [String] = []
+        if log.type != .normal { parts.append(log.type.title) }
+        if let rpe = log.rpe { parts.append("RPE \(rpe.formatted(.number.precision(.fractionLength(0...1))))") }
+        if let note = log.note, !note.isEmpty { parts.append(note) }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+
+    @ViewBuilder
+    private func setMenu(_ log: SetLog) -> some View {
+        Picker("Set türü", selection: Binding(get: { log.type }, set: { log.type = $0; save() })) {
+            ForEach(SetType.allCases, id: \.self) { Text(verbatim: $0.title).tag($0) }
+        }
+        Menu("RPE") {
+            ForEach([6.0, 7.0, 8.0, 9.0, 10.0], id: \.self) { value in
+                Button(value.formatted(.number.precision(.fractionLength(0)))) {
+                    log.rpe = value
+                    save()
+                }
+            }
+            if log.rpe != nil {
+                Button("Temizle", role: .destructive) {
+                    log.rpe = nil
+                    save()
+                }
+            }
+        }
+        Button {
+            noteText = log.note ?? ""
+            noteLog = log
+        } label: {
+            Label("Not", systemImage: "note.text")
         }
     }
 

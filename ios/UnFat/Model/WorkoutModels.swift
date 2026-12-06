@@ -62,6 +62,8 @@ final class PlannedExercise {
     var repMax: Int = 12
     var restSeconds: Int = 90
     var targetWeightKg: Double?
+    /// Exercises sharing a value run as a superset; nil = standalone.
+    var supersetGroup: Int?
     var day: ProgramDay?
 
     init(
@@ -124,6 +126,7 @@ final class SessionExercise {
     var exerciseName: String = ""
     var order: Int = 0
     var restSeconds: Int = 90
+    var supersetGroup: Int?
     var session: WorkoutSession?
     @Relationship(deleteRule: .cascade, inverse: \SetLog.sessionExercise)
     var setLogs: [SetLog]? = []
@@ -149,7 +152,17 @@ final class SetLog {
     var isDone: Bool = false
     var completedAt: Date?
     var rpe: Double?
+    var typeRaw: String = SetType.normal.rawValue
+    var note: String?
     var sessionExercise: SessionExercise?
+
+    var type: SetType {
+        get { SetType(rawValue: typeRaw) ?? .normal }
+        set { typeRaw = newValue.rawValue }
+    }
+
+    /// Done and not a warm-up: the sets that feed volume, records and hints.
+    var countsTowardStats: Bool { isDone && type.countsTowardStats }
 
     init(order: Int, reps: Int, weightKg: Double, isDone: Bool = false, completedAt: Date? = nil, rpe: Double? = nil) {
         self.order = order
