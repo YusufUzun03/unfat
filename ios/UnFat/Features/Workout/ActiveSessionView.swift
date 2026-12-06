@@ -125,11 +125,6 @@ struct ActiveSessionView: View {
                 }
                 .accessibilityLabel(Text("Küçült"))
             }
-            ToolbarItem(placement: .topBarTrailing) {
-                Text(session.startedAt, style: .timer)
-                    .monospacedDigit()
-                    .foregroundStyle(Palette.secondaryLabel)
-            }
             ToolbarItem(placement: .confirmationAction) {
                 Button("Bitir") { showsFinishDialog = true }
             }
