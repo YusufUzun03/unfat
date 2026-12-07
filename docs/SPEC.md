@@ -91,7 +91,7 @@ Formulas and constants as in `data-and-science.md` §3:
 4. **Progress**: weight entry, trend line, weekly average intake vs target, adaptive TDEE card, per-exercise e1RM chart.
 
 ## Design
-Apple style: flat, plain backgrounds, grouped lists over card stacks, no gradients, no emoji, one accent color, SF Pro + SF Rounded for numbers, `contentTransition(.numericText())` for changing numbers, spring animations, `sensoryFeedback` haptics. Overshooting the target is never red (neutral tone). Concrete tokens and screen mockups: section "Design decisions" below (filled after mockup review).
+Updated 2026-12-07: bolder style, see "Redesign 2026-12" below. Original base: Apple style: grouped lists, no emoji, one accent color, SF Pro + SF Rounded for numbers, `contentTransition(.numericText())` for changing numbers, spring animations, `sensoryFeedback` haptics. Overshooting the target is never red (neutral tone). Concrete tokens and screen mockups: section "Design decisions" below (filled after mockup review).
 
 ### Design decisions
 Approved 2026-11-03 (mockups: Today, entry editor, active workout, Lock Screen Live Activity).
@@ -99,6 +99,7 @@ Approved 2026-11-03 (mockups: Today, entry editor, active workout, Lock Screen L
 - **Over target**: ring completes in accent; the overflow continues as a second lap in `secondaryLabel`; text says "120 kcal fazla" in `secondaryLabel`. Never red.
 - **Type**: SF Pro for text, SF Rounded (`.fontDesign(.rounded)`) for all numbers, `monospacedDigit()` on timers. Large title for tab roots; hero numbers 34 pt semibold rounded.
 - **Spacing**: 4 / 8 / 12 / 16 / 24 / 32 scale; screen side margin 16; grouped container corner radius 14 (continuous); chips are capsules.
+- **Redesign 2026-12**: graphite hero cards (`Palette.heroFill` gradient, white text, shadow) hold each screen's key figure; orange accent stays the only hue; grey grouped background. Shared helpers in `DesignSystem/Components/Cards.swift` (`heroSurface`, `cardSurface`, `StatTile`, `CardSectionTitle`). Heroes on `List` rows force `.environment(\.colorScheme, .dark)` so ring, bars and charts read white. Applies to Antrenman, Bugün, Ekle, İlerleme, Ayarlar.
 - **Layout**: grouped lists and plain sections, not card stacks. Entry timeline rows: time (secondary, monospaced) · name · kcal right-aligned.
 - **Components**: calorie ring (stroke 11 pt on a 110 pt ring, round caps, value + "kcal kaldı" centered); macro bars (5 pt, capsule, accent fill); entry editor with summary block (kcal + P/K/Y), serving chips (selected = accent fill, white text), custom 3×4 keypad, full-width accent "Ekle" button; set rows (Set · kg · Reps · check circle, done = accent); rest block (time, −15 / +15 / Geç, progress bar).
 - **Motion**: default `.spring(duration: 0.35, bounce: 0.15)`; ring fill `.spring(duration: 0.6, bounce: 0.1)`; numbers `.contentTransition(.numericText())`; sheet and navigation use system transitions; respect Reduce Motion (fades instead of springs). All values live in `Motion` tokens and are tunable in the DEBUG panel.

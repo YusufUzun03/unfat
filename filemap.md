@@ -101,7 +101,7 @@
 - `ios/UnFatCore/Sources/UnFatCore/Units.swift` — unit conversions and display rounding
 - `ios/UnFatCore/Tests/UnFatCoreTests/*.swift` — formula tests with hand-computed values
 - `ios/UnFat/DesignSystem/Tokens/` — Palette (accent + semantic colors), Layout (spacing, radius), Typography (rounded numbers), Motion (springs, Reduce Motion), Haptics
-- `ios/UnFat/DesignSystem/Components/` — CalorieRing, MacroBar, NumberRoll, Keypad (+KeypadInput), ServingChips, RestTimerView, ListRows, PrimaryActionButton
+- `ios/UnFat/DesignSystem/Components/` — Cards (heroSurface, cardSurface, StatTile), CalorieRing, MacroBar, NumberRoll, Keypad (+KeypadInput), ServingChips, RestTimerView, ListRows, PrimaryActionButton
 - `ios/UnFat/Debug/` — DEBUG only: GalleryView, TuningPanel + DesignTuning, DebugScreen (full-screen routes like `gallery`)
 - `ios/UnFat/Model/` — SwiftData models (synced: profile, food, workout; local: CachedProduct, HealthDaySummary), `UnFatSchema` (V1 + migration plan), `ModelContainerFactory` (Synced/Local configs in App Group), `SyncPreference`, DEBUG `Fixtures` (90 days of weigh-ins, 75 past food days, 8 weeks of sessions)
 - `ios/UnFat/Model/Seed/` — Codable seed types (`SeedFood`, `SeedExercise`) and `LossyArray`

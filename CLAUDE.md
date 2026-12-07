@@ -17,7 +17,7 @@ Native iOS 26 calorie + workout tracker. Swift 6 / SwiftUI / SwiftData+CloudKit 
 - HealthKit data lives only in the local-only configuration; it must never sync.
 - Widgets and the Live Activity read the App Group `WidgetSnapshot` / activity state, never the database.
 - Formulas live in `UnFatCore` with tests; views do no nutrition math.
-- Design: tokens in `DesignSystem/`, one accent color, no gradients, no red for "over target". New screens need a `-UNFAT_SCREEN` route with fixture data.
+- Design: tokens in `DesignSystem/`, graphite hero cards + orange accent (#FF6A3D) on a grey grouped background, gradients and depth allowed (2026-12), no red for "over target". New screens need a `-UNFAT_SCREEN` route with fixture data.
 - Never commit `GoogleService-Info.plist`, `*.p8`, `*.mobileprovision`; CI injects them from secrets.
 - Do not copy code from GPL/AGPL/unlicensed repos listed in `docs/research/github-competitors.md`.
 - Update `filemap.md` when adding or moving files.
