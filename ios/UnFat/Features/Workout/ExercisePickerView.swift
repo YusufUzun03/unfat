@@ -69,6 +69,8 @@ struct ExercisePickerView: View {
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Palette.groupedBackground)
             .overlay {
                 if results.isEmpty {
                     ContentUnavailableView.search(text: query)
@@ -97,6 +99,7 @@ struct ExercisePickerView: View {
     private func row(_ item: ExerciseItem) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
             Text(verbatim: item.name)
+                .font(.body.weight(.medium))
             Text(verbatim: "\(item.muscle.title) · \(item.equipment.title)")
                 .font(.footnote)
                 .foregroundStyle(Palette.secondaryLabel)
@@ -137,6 +140,8 @@ struct CustomExerciseSheet: View {
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Palette.groupedBackground)
             .navigationTitle("Özel egzersiz")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
