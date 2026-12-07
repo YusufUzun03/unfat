@@ -27,6 +27,7 @@ enum UnFatSchemaV1: VersionedSchema {
             CustomExercise.self,
             WaterDay.self,
             BodyMeasurement.self,
+            SavedMeal.self,
         ]
     }
 

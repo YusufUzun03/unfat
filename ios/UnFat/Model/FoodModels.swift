@@ -194,6 +194,59 @@ final class FoodEntry {
     var fiber: Double? { fiberPer100g.map { $0 * grams / 100 } }
 }
 
+/// One food inside a `SavedMeal`: a nutrition snapshot, like `FoodEntry`.
+struct SavedMealItem: Codable, Equatable, Sendable {
+    var name: String
+    var kcalPer100g: Double
+    var proteinPer100g: Double
+    var carbsPer100g: Double
+    var fatPer100g: Double
+    var fiberPer100g: Double?
+    var grams: Double
+    var servingLabel: String?
+    var servingCount: Double?
+    var sourceRaw: String
+    var foodRef: String
+
+    init(entry: FoodEntry) {
+        name = entry.name
+        kcalPer100g = entry.kcalPer100g
+        proteinPer100g = entry.proteinPer100g
+        carbsPer100g = entry.carbsPer100g
+        fatPer100g = entry.fatPer100g
+        fiberPer100g = entry.fiberPer100g
+        grams = entry.grams
+        servingLabel = entry.servingLabel
+        servingCount = entry.servingCount
+        sourceRaw = entry.sourceRaw
+        foodRef = entry.foodRef
+    }
+
+    var kcal: Double { kcalPer100g * grams / 100 }
+}
+
+/// A named combination of foods ("yulaf + süt + muz") for one-tap logging. The items are JSON in one
+/// optional field, so there is no relationship to keep in sync (CloudKit-safe, additive).
+@Model
+final class SavedMeal {
+    var uuid: UUID = UUID()
+    var createdAt: Date = Date.now
+    var name: String = ""
+    var itemsData: Data?
+
+    init(name: String, items: [SavedMealItem]) {
+        self.name = name
+        self.items = items
+    }
+
+    var items: [SavedMealItem] {
+        get { itemsData.flatMap { try? JSONDecoder().decode([SavedMealItem].self, from: $0) } ?? [] }
+        set { itemsData = try? JSONEncoder().encode(newValue) }
+    }
+
+    var totalKcal: Double { items.reduce(0) { $0 + $1.kcal } }
+}
+
 /// A pinned food for the top of the add sheet. Points at the food by `foodRef` and keeps a
 /// display name so it still renders if the referenced food is gone.
 @Model

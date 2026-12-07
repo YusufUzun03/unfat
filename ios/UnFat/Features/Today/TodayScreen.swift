@@ -19,6 +19,8 @@ struct TodayScreen: View {
     @State private var actionFailed = false
     @State private var isSettingsPresented = false
     @State private var addingMeal: Meal?
+    @State private var savingMeal: MealGroup?
+    @State private var savedMealName = ""
     @State private var addOpenedAt = Date.now
 
     init() {
@@ -80,6 +82,7 @@ struct TodayScreen: View {
                                 Spacer()
                                 Text("\(group.totals.kcal.formatted(.number.precision(.fractionLength(0)))) kcal")
                                     .monospacedDigit()
+                                mealMenu(for: group)
                                 addButton(for: group.meal)
                             }
                         }
@@ -123,6 +126,15 @@ struct TodayScreen: View {
             Button("Kopyala", action: copyYesterday)
         } message: {
             Text("Dünkü \(yesterdayCount) kayıt bugüne eklenecek.")
+        }
+        .alert("Kayıtlı öğün", isPresented: Binding(get: { savingMeal != nil }, set: { if !$0 { savingMeal = nil } })) {
+            TextField("Ad (ör. Kahvaltım)", text: $savedMealName)
+            Button("Kaydet") {
+                if let group = savingMeal { saveMeal(group) }
+                savingMeal = nil
+            }
+            .disabled(savedMealName.trimmingCharacters(in: .whitespaces).isEmpty)
+            Button("Vazgeç", role: .cancel) { savingMeal = nil }
         }
         .alert("Kaydedilemedi", isPresented: $actionFailed) {
             Button("Tamam", role: .cancel) {}
@@ -222,6 +234,28 @@ struct TodayScreen: View {
                 }
             }
         }
+    }
+
+    private func mealMenu(for group: MealGroup) -> some View {
+        Menu {
+            Button {
+                savingMeal = group
+                savedMealName = ""
+            } label: {
+                Label("Kayıtlı öğün yap", systemImage: "bookmark")
+            }
+            Button {
+                copyYesterdayMeal(group.meal)
+            } label: {
+                Label("Dünkü \(group.meal.title) öğününü kopyala", systemImage: "doc.on.doc")
+            }
+        } label: {
+            Image(systemName: "ellipsis.circle")
+                .frame(minWidth: 44, minHeight: 28)
+                .contentShape(.rect)
+        }
+        .foregroundStyle(Palette.secondaryLabel)
+        .accessibilityLabel(Text("\(group.meal.title) işlemleri"))
     }
 
     private func addButton(for meal: Meal) -> some View {
@@ -344,6 +378,27 @@ struct TodayScreen: View {
     private func addFavorite(_ entry: FoodEntry) {
         do {
             try FoodLogService.addFavorite(from: entry, in: context)
+        } catch {
+            actionFailed = true
+        }
+    }
+
+    private func saveMeal(_ group: MealGroup) {
+        do {
+            try FoodLogService.saveMeal(name: savedMealName, from: group.entries, in: context)
+            savedTick += 1
+        } catch {
+            actionFailed = true
+        }
+    }
+
+    private func copyYesterdayMeal(_ meal: Meal) {
+        do {
+            let copied = try FoodLogService.copyYesterday(meal: meal, in: context)
+            if copied > 0 {
+                refreshWidgetSnapshot(context)
+                savedTick += 1
+            }
         } catch {
             actionFailed = true
         }

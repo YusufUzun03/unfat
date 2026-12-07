@@ -350,6 +350,45 @@ struct FoodLogServiceTests {
         #expect(try allEntries().count == 1)
     }
 
+    @Test func copyYesterdayMealCopiesOnlyThatMeal() throws {
+        insertEntry("breakfast", kcal: 200, at: try date(2, 8, 5))
+        insertEntry("dinner", kcal: 300, at: try date(2, 19, 40))
+        try context.save()
+        let now = try date(3, 9)
+        let count = try FoodLogService.copyYesterday(now: now, meal: Meal.defaultMeal(for: try date(2, 8, 5)), in: context, calendar: calendar)
+        #expect(count == 1)
+        #expect(try FoodLogService.entries(on: now, in: context, calendar: calendar).map(\.name) == ["breakfast"])
+    }
+
+    // MARK: - Saved meals
+
+    @Test func savedMealRoundTripsAndLogsItsItems() throws {
+        insertEntry("oats", kcal: 380, protein: 13, carbs: 66, fat: 7, grams: 50, at: try date(2, 8))
+        insertEntry("milk", kcal: 60, grams: 200, at: try date(2, 8, 5))
+        try context.save()
+        let source = try FoodLogService.entries(on: try date(2, 12), in: context, calendar: calendar)
+
+        let saved = try FoodLogService.saveMeal(name: "  Kahvaltım ", from: source, in: context)
+        #expect(saved.name == "Kahvaltım")
+        #expect(saved.items.map(\.name) == ["oats", "milk"])
+        #expect(saved.totalKcal == 380 * 0.5 + 120)
+
+        let now = try date(5, 9)
+        #expect(try FoodLogService.logSavedMeal(saved, at: now, in: context) == 2)
+        let logged = try FoodLogService.entries(on: now, in: context, calendar: calendar)
+        #expect(logged.map(\.name) == ["oats", "milk"])
+        #expect(logged[0].grams == 50)
+        #expect(logged[0].proteinPer100g == 13)
+    }
+
+    @Test func savedMealNeedsANameAndEntries() throws {
+        insertEntry("oats", kcal: 380, at: try date(2, 8))
+        try context.save()
+        let source = try allEntries()
+        #expect(throws: FoodLogError.self) { try FoodLogService.saveMeal(name: "  ", from: source, in: context) }
+        #expect(throws: FoodLogError.self) { try FoodLogService.saveMeal(name: "x", from: [], in: context) }
+    }
+
     // MARK: - Custom food
 
     @Test func decimalInputAcceptsCommaAndRejectsGarbage() {

@@ -21,6 +21,7 @@ struct AddSheet: View {
     @Environment(\.modelContext) private var context
     @Query private var entries: [FoodEntry]
     @Query private var favorites: [FavoriteFood]
+    @Query(sort: \SavedMeal.createdAt, order: .reverse) private var savedMeals: [SavedMeal]
     @Query private var customFoods: [CustomFood]
     @Query private var cachedProducts: [CachedProduct]
     @State private var path: [AddRoute] = []
@@ -119,6 +120,39 @@ struct AddSheet: View {
             .listRowBackground(Color.clear)
         }
 
+        if !savedMeals.isEmpty {
+            Section("Kayıtlı öğünler") {
+                ForEach(savedMeals) { saved in
+                    Button {
+                        logSavedMeal(saved)
+                    } label: {
+                        HStack {
+                            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                                Text(verbatim: saved.name).foregroundStyle(Palette.label)
+                                Text(verbatim: saved.items.map(\.name).joined(separator: ", "))
+                                    .font(.caption)
+                                    .foregroundStyle(Palette.secondaryLabel)
+                                    .lineLimit(1)
+                            }
+                            Spacer(minLength: Spacing.xs)
+                            Text("\(saved.totalKcal.formatted(.number.precision(.fractionLength(0)))) kcal")
+                                .roundedNumbers()
+                                .foregroundStyle(Palette.secondaryLabel)
+                        }
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .swipeActions(edge: .trailing) {
+                        Button(role: .destructive) {
+                            deleteSavedMeal(saved)
+                        } label: {
+                            Label("Sil", systemImage: "trash")
+                        }
+                    }
+                }
+            }
+        }
+
         let recentFoods = recents
         if !recentFoods.isEmpty {
             Section("Son eklenenler") {
@@ -213,6 +247,22 @@ struct AddSheet: View {
         refreshWidgetSnapshot(context)
         onLogged()
         dismiss()
+    }
+
+    private func logSavedMeal(_ saved: SavedMeal) {
+        do {
+            if try FoodLogService.logSavedMeal(saved, in: context) > 0 { finish() }
+        } catch {
+            actionFailed = true
+        }
+    }
+
+    private func deleteSavedMeal(_ saved: SavedMeal) {
+        do {
+            try FoodLogService.deleteSavedMeal(saved, in: context)
+        } catch {
+            actionFailed = true
+        }
     }
 
     private func copyYesterday() {

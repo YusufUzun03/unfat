@@ -509,13 +509,16 @@ enum FoodLogService {
     }
 
     /// Duplicates yesterday's entries onto today, keeping each time of day. Returns how many were copied.
+    /// With `meal`, only that meal's entries are copied.
     @discardableResult
     static func copyYesterday(
         now: Date = .now,
+        meal: Meal? = nil,
         in context: ModelContext,
         calendar: Calendar = .current
     ) throws -> Int {
         let source = try yesterdayEntries(now: now, in: context, calendar: calendar)
+            .filter { meal == nil || $0.meal == meal }
         for entry in source {
             let copy = FoodEntry(
                 name: entry.name,
@@ -537,6 +540,48 @@ enum FoodLogService {
         }
         if !source.isEmpty { try save(context) }
         return source.count
+    }
+
+    // MARK: - Saved meals
+
+    /// Saves `entries` (one meal's entries) as a named combination. Needs a name and at least one entry.
+    @discardableResult
+    static func saveMeal(name: String, from entries: [FoodEntry], in context: ModelContext) throws -> SavedMeal {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, !entries.isEmpty else { throw FoodLogError.invalidInput }
+        let saved = SavedMeal(name: trimmed, items: entries.map(SavedMealItem.init(entry:)))
+        context.insert(saved)
+        try save(context)
+        return saved
+    }
+
+    /// Logs every item of a saved meal at `date`. Returns how many entries were created.
+    @discardableResult
+    static func logSavedMeal(_ saved: SavedMeal, at date: Date = .now, in context: ModelContext) throws -> Int {
+        let items = saved.items
+        for item in items {
+            context.insert(FoodEntry(
+                name: item.name,
+                kcalPer100g: item.kcalPer100g,
+                proteinPer100g: item.proteinPer100g,
+                carbsPer100g: item.carbsPer100g,
+                fatPer100g: item.fatPer100g,
+                fiberPer100g: item.fiberPer100g,
+                grams: item.grams,
+                servingLabel: item.servingLabel,
+                servingCount: item.servingCount,
+                source: FoodSource(rawValue: item.sourceRaw) ?? .custom,
+                foodRef: item.foodRef,
+                loggedAt: date
+            ))
+        }
+        if !items.isEmpty { try save(context) }
+        return items.count
+    }
+
+    static func deleteSavedMeal(_ saved: SavedMeal, in context: ModelContext) throws {
+        context.delete(saved)
+        try save(context)
     }
 
     // MARK: - Favorites and custom foods
