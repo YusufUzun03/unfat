@@ -61,17 +61,8 @@ struct TodayScreen: View {
             List {
                 Section {
                     header(totals)
-                    if let todayHealth {
-                        HealthDayRow(steps: todayHealth.steps, activeKcal: todayHealth.activeKcal)
-                    }
-                    if health.needsConnection {
-                        Button {
-                            Task { await health.connect(in: context) }
-                        } label: {
-                            Label("Sağlık'a bağlan", systemImage: "heart")
-                                .foregroundStyle(Palette.accent)
-                        }
-                    }
+                        .listRowInsets(EdgeInsets(top: Spacing.xs, leading: Spacing.md, bottom: Spacing.xs, trailing: Spacing.md))
+                        .listRowBackground(Color.clear)
                 }
                 if today.isEmpty {
                     Section("Bugün yediklerin") {
@@ -101,6 +92,8 @@ struct TodayScreen: View {
                     weeklyRows
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Palette.groupedBackground)
             .navigationTitle("Bugün")
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
@@ -145,16 +138,33 @@ struct TodayScreen: View {
 
     // MARK: - Pieces
 
+    /// Graphite hero: ring and macros, then the Health line and connect button. Forced dark so the shared
+    /// ring and bars read white on graphite.
     private func header(_ totals: DayTotals) -> some View {
-        HStack(spacing: Spacing.lg) {
-            CalorieRing(value: totals.kcal, target: profile?.targetKcal ?? 0)
-            VStack(spacing: Spacing.sm) {
-                MacroBar(title: "Protein", eaten: totals.protein, target: profile?.targetProteinG ?? 0)
-                MacroBar(title: "Karbonhidrat", eaten: totals.carbs, target: profile?.targetCarbsG ?? 0)
-                MacroBar(title: "Yağ", eaten: totals.fat, target: profile?.targetFatG ?? 0)
+        VStack(alignment: .leading, spacing: Spacing.md) {
+            HStack(spacing: Spacing.lg) {
+                CalorieRing(value: totals.kcal, target: profile?.targetKcal ?? 0)
+                VStack(spacing: Spacing.sm) {
+                    MacroBar(title: "Protein", eaten: totals.protein, target: profile?.targetProteinG ?? 0)
+                    MacroBar(title: "Karbonhidrat", eaten: totals.carbs, target: profile?.targetCarbsG ?? 0)
+                    MacroBar(title: "Yağ", eaten: totals.fat, target: profile?.targetFatG ?? 0)
+                }
+            }
+            if let todayHealth {
+                HealthDayRow(steps: todayHealth.steps, activeKcal: todayHealth.activeKcal)
+            }
+            if health.needsConnection {
+                Button {
+                    Task { await health.connect(in: context) }
+                } label: {
+                    Label("Sağlık'a bağlan", systemImage: "heart")
+                        .foregroundStyle(Palette.accent)
+                }
+                .buttonStyle(.borderless)
             }
         }
-        .padding(.vertical, Spacing.xs)
+        .environment(\.colorScheme, .dark)
+        .heroSurface(padding: Spacing.lg)
     }
 
     @ViewBuilder
