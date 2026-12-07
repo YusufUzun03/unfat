@@ -68,6 +68,8 @@ struct AddSheet: View {
                     browseSections
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Palette.groupedBackground)
             .overlay {
                 if isSearching && searchResults.isEmpty {
                     ContentUnavailableView.search(text: trimmedSearch)
@@ -105,21 +107,16 @@ struct AddSheet: View {
     @ViewBuilder
     private var browseSections: some View {
         Section {
-            NavigationLink(value: AddRoute.barcode) {
-                AddActionLabel(title: "Barkod tara", systemImage: "barcode.viewfinder")
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: Spacing.sm), GridItem(.flexible())], spacing: Spacing.sm) {
+                actionTile("Barkod tara", systemImage: "barcode.viewfinder") { path.append(.barcode) }
+                actionTile("Hızlı kcal", systemImage: "bolt") { path.append(.quickKcal) }
+                actionTile("Özel yemek", systemImage: "square.and.pencil") { path.append(.customFood) }
+                actionTile("Dünü kopyala", systemImage: "doc.on.doc", disabled: yesterdayCount == 0) {
+                    isCopyConfirmationPresented = true
+                }
             }
-            NavigationLink(value: AddRoute.quickKcal) {
-                AddActionLabel(title: "Hızlı kcal", systemImage: "bolt")
-            }
-            NavigationLink(value: AddRoute.customFood) {
-                AddActionLabel(title: "Özel yemek", systemImage: "square.and.pencil")
-            }
-            Button {
-                isCopyConfirmationPresented = true
-            } label: {
-                AddActionLabel(title: "Dünü kopyala", systemImage: "doc.on.doc")
-            }
-            .disabled(yesterdayCount == 0)
+            .listRowInsets(EdgeInsets(top: Spacing.xs, leading: Spacing.md, bottom: Spacing.xs, trailing: Spacing.md))
+            .listRowBackground(Color.clear)
         }
 
         let recentFoods = recents
@@ -157,6 +154,31 @@ struct AddSheet: View {
                 }
             }
         }
+    }
+
+    private func actionTile(
+        _ title: LocalizedStringKey,
+        systemImage: String,
+        disabled: Bool = false,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                Image(systemName: systemImage)
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(Palette.accent)
+                    .frame(width: 40, height: 40)
+                    .background(Palette.accent.opacity(0.14), in: .circle)
+                Text(title)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Palette.label)
+            }
+            .cardSurface(padding: Spacing.md)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .disabled(disabled)
+        .opacity(disabled ? 0.45 : 1)
     }
 
     // MARK: - Navigation
