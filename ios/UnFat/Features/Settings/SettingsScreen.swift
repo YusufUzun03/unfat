@@ -26,11 +26,44 @@ struct SettingsScreen: View {
         _weights = Query(descriptor)
     }
 
+    /// Graphite summary of the daily targets.
+    private func targetHero(_ profile: UserProfile) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            Text("Günlük hedef")
+                .font(.footnote)
+                .foregroundStyle(.white.opacity(0.65))
+            Text("\(Int(profile.targetKcal.rounded())) kcal")
+                .font(.system(size: 34, weight: .semibold, design: .rounded))
+                .monospacedDigit()
+            HStack(spacing: Spacing.lg) {
+                macro("Protein", profile.targetProteinG)
+                macro("Karbonhidrat", profile.targetCarbsG)
+                macro("Yağ", profile.targetFatG)
+            }
+        }
+        .heroSurface(padding: Spacing.lg)
+    }
+
+    private func macro(_ title: LocalizedStringKey, _ grams: Double) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
+            Text("\(Int(grams.rounded())) g")
+                .font(.headline)
+                .monospacedDigit()
+                .foregroundStyle(Palette.accent)
+            Text(title)
+                .font(.caption)
+                .foregroundStyle(.white.opacity(0.65))
+        }
+    }
+
     var body: some View {
         NavigationStack {
             List {
                 if let profile = profiles.first {
                     Section {
+                        targetHero(profile)
+                            .listRowInsets(EdgeInsets(top: Spacing.xs, leading: Spacing.md, bottom: Spacing.xs, trailing: Spacing.md))
+                            .listRowBackground(Color.clear)
                         NavigationLink {
                             GoalEditorView(profile: profile, weightKg: weights.first?.kg ?? 70)
                         } label: {
@@ -111,6 +144,8 @@ struct SettingsScreen: View {
                     LabeledContent("Sürüm", value: Self.versionText)
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Palette.groupedBackground)
             .navigationTitle("Ayarlar")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
