@@ -100,6 +100,9 @@ struct SetRow: View {
                     Text(number, format: .number).foregroundStyle(Palette.secondaryLabel)
                 }
             }
+            .font(.system(.subheadline, design: .rounded, weight: .bold))
+            .frame(width: 28, height: 28)
+            .background(isDone ? Palette.accent.opacity(0.18) : Palette.track, in: .circle)
             .frame(width: SetColumns.set, alignment: .leading)
             valueCell(action: onEditWeight) {
                 Text(weightKg, format: .number.precision(.fractionLength(0...1)))
@@ -132,6 +135,7 @@ struct SetRow: View {
         if let action {
             Button(action: action) {
                 content()
+                    .fontWeight(.semibold)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .contentShape(.rect)
             }

@@ -262,16 +262,14 @@ struct ActiveSessionView: View {
                         onEditReps: { editing = SetEdit(log: log, field: .reps) },
                         onToggle: { toggle(log, in: exercise) }
                     )
-                    if let hint = previousHint(previous, index: index) {
-                        Text(verbatim: hint)
-                            .font(.caption)
-                            .foregroundStyle(Palette.tertiaryLabel)
-                            .monospacedDigit()
-                    }
-                    if let detail = setDetail(log) {
-                        Text(verbatim: detail)
+                    // One caption line (previous set + type/note); tertiary text was unreadable on the done tint.
+                    let note = [previousHint(previous, index: index), setDetail(log)].compactMap { $0 }.joined(separator: " · ")
+                    if !note.isEmpty {
+                        Text(verbatim: note)
                             .font(.caption)
                             .foregroundStyle(Palette.secondaryLabel)
+                            .monospacedDigit()
+                            .lineLimit(1)
                     }
                 }
                 .padding(.horizontal, Spacing.sm)
