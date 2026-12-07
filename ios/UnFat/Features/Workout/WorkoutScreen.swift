@@ -494,22 +494,41 @@ struct TemplateListView: View {
 
     var body: some View {
         NavigationStack {
-            List(ProgramTemplate.all) { template in
-                Button {
-                    onPick(template)
-                    dismiss()
-                } label: {
-                    VStack(alignment: .leading, spacing: Spacing.xxs) {
-                        Text(verbatim: template.name)
-                        Text("\(template.dayCount) gün")
-                            .font(.footnote)
-                            .foregroundStyle(Palette.secondaryLabel)
+            ScrollView {
+                VStack(spacing: Spacing.xs) {
+                    ForEach(ProgramTemplate.all) { template in
+                        Button {
+                            onPick(template)
+                            dismiss()
+                        } label: {
+                            HStack(spacing: Spacing.sm) {
+                                Image(systemName: "square.stack.fill")
+                                    .foregroundStyle(Palette.accent)
+                                    .frame(width: 40, height: 40)
+                                    .background(Palette.accent.opacity(0.14), in: .circle)
+                                VStack(alignment: .leading, spacing: Spacing.xxs) {
+                                    Text(verbatim: template.name)
+                                        .font(.body.weight(.semibold))
+                                        .foregroundStyle(Palette.label)
+                                    Text("\(template.dayCount) gün")
+                                        .font(.footnote)
+                                        .foregroundStyle(Palette.secondaryLabel)
+                                }
+                                Spacer(minLength: Spacing.sm)
+                                Image(systemName: "chevron.right")
+                                    .font(.footnote.weight(.semibold))
+                                    .foregroundStyle(Palette.tertiaryLabel)
+                            }
+                            .cardSurface(padding: Spacing.sm)
+                            .contentShape(.rect)
+                        }
+                        .buttonStyle(.plain)
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .contentShape(.rect)
                 }
-                .buttonStyle(.plain)
+                .padding(.horizontal, Spacing.sideMargin)
+                .padding(.vertical, Spacing.md)
             }
+            .background(Palette.groupedBackground)
             .navigationTitle("Şablonlar")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

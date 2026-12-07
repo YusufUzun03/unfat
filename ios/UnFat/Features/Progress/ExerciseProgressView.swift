@@ -13,8 +13,17 @@ struct ExerciseProgressView: View {
         let detail = ProgressData.exerciseDetail(ref: ref, sessions: sessions)
         List {
             if !detail.estimates.isEmpty {
-                Section("Tahmini 1TM") {
-                    estimateChart(detail)
+                Section {
+                    VStack(alignment: .leading, spacing: Spacing.sm) {
+                        Text("Tahmini 1TM")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.white.opacity(0.65))
+                        estimateChart(detail)
+                    }
+                    .environment(\.colorScheme, .dark)
+                    .heroSurface(padding: Spacing.md)
+                    .listRowInsets(EdgeInsets(top: Spacing.xs, leading: Spacing.md, bottom: Spacing.xs, trailing: Spacing.md))
+                    .listRowBackground(Color.clear)
                 }
             }
             if !detail.records.isEmpty {
@@ -51,6 +60,8 @@ struct ExerciseProgressView: View {
                 }
             }
         }
+        .scrollContentBackground(.hidden)
+        .background(Palette.groupedBackground)
         .navigationTitle(detail.name)
         .navigationBarTitleDisplayMode(.inline)
     }
