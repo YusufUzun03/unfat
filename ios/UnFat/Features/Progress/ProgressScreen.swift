@@ -117,6 +117,8 @@ private struct ProgressContent: View {
             recordsSection(rows)
             ProgressMoreSection()
         }
+        .scrollContentBackground(.hidden)
+        .background(Palette.groupedBackground)
         .motion(.standard, value: range)
         .sheet(isPresented: $showWeightSheet) {
             WeightEntrySheet()
@@ -129,38 +131,48 @@ private struct ProgressContent: View {
 
     @ViewBuilder
     private func weightSection(_ snap: ProgressSnapshot) -> some View {
-        Section("Kilo") {
-            if let trendNow = snap.trendNowKg {
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(progressKg(trendNow))
-                        .font(.system(size: 34, weight: .semibold, design: .rounded))
-                        .monospacedDigit()
-                        .contentTransition(.numericText())
-                    if let change = snap.trendChangeKg {
-                        Text("\(snap.range.days) günde \(signedKg(change))")
+        Section {
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                Text("Kilo")
+                    .font(.footnote)
+                    .foregroundStyle(.white.opacity(0.65))
+                if let trendNow = snap.trendNowKg {
+                    VStack(alignment: .leading, spacing: Spacing.xxs) {
+                        Text(progressKg(trendNow))
+                            .font(.system(size: 34, weight: .semibold, design: .rounded))
+                            .monospacedDigit()
+                            .contentTransition(.numericText())
+                        if let change = snap.trendChangeKg {
+                            Text("\(snap.range.days) günde \(signedKg(change))")
+                                .font(.subheadline)
+                                .foregroundStyle(Palette.secondaryLabel)
+                                .contentTransition(.numericText())
+                        }
+                    }
+                    .roundedNumbers()
+                    .accessibilityElement(children: .combine)
+                    weightChart(snap)
+                } else {
+                    VStack(alignment: .leading, spacing: Spacing.xxs) {
+                        Text("Henüz tartı yok")
+                            .font(.headline)
+                        Text("İlk tartını ekleyince kilo eğilimin burada görünür.")
                             .font(.subheadline)
                             .foregroundStyle(Palette.secondaryLabel)
-                            .contentTransition(.numericText())
                     }
                 }
-                .roundedNumbers()
-                .accessibilityElement(children: .combine)
-                weightChart(snap)
-            } else {
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text("Henüz tartı yok")
-                        .font(.headline)
-                    Text("İlk tartını ekleyince kilo eğilimin burada görünür.")
-                        .font(.subheadline)
-                        .foregroundStyle(Palette.secondaryLabel)
+                Button {
+                    showWeightSheet = true
+                } label: {
+                    Label("Kilo ekle", systemImage: "plus")
+                        .foregroundStyle(Palette.accent)
                 }
+                .buttonStyle(.borderless)
             }
-            Button {
-                showWeightSheet = true
-            } label: {
-                Label("Kilo ekle", systemImage: "plus")
-                    .foregroundStyle(Palette.accent)
-            }
+            .environment(\.colorScheme, .dark)
+            .heroSurface(padding: Spacing.lg)
+            .listRowInsets(EdgeInsets(top: Spacing.xs, leading: Spacing.md, bottom: Spacing.xs, trailing: Spacing.md))
+            .listRowBackground(Color.clear)
         }
     }
 
