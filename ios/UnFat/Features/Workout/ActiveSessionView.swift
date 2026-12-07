@@ -41,6 +41,7 @@ struct ActiveSessionView: View {
     let onClose: () -> Void
 
     @Environment(\.modelContext) private var context
+    @AppStorage(RestAlertSettings.hapticKey) private var restHaptic = true
     @Environment(WorkoutLiveActivityController.self) private var live
     @Environment(HealthSyncService.self) private var health
     @Query(sort: \CustomExercise.createdAt) private var customExercises: [CustomExercise]
@@ -88,7 +89,7 @@ struct ActiveSessionView: View {
             }
         }
         .restTimerCompletion(rest)
-        .sensoryFeedback(Haptics.restFinished, trigger: rest.finishedCount)
+        .sensoryFeedback(Haptics.restFinished, trigger: rest.finishedCount) { _, _ in restHaptic }
         .interactiveDismissDisabled()
     }
 

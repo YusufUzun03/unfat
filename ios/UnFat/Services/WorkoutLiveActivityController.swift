@@ -24,7 +24,7 @@ enum WorkoutRestNotification {
         if let name = plan.exerciseName {
             content.body = String(localized: "Sıradaki: \(name)")
         }
-        content.sound = .default
+        content.sound = RestAlertSettings.soundEnabled ? .default : nil
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: delay, repeats: false)
         let request = UNNotificationRequest(identifier: identifier, content: content, trigger: trigger)
         try? await UNUserNotificationCenter.current().add(request)

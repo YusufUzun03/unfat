@@ -23,6 +23,17 @@ enum RestTimerMath {
     }
 }
 
+/// User settings for the end-of-rest alert. Both default to on.
+enum RestAlertSettings {
+    static let soundKey = "restAlertSound"
+    static let hapticKey = "restAlertHaptic"
+
+    /// Read at schedule time by the local notification (no view involved).
+    static var soundEnabled: Bool {
+        UserDefaults.standard.object(forKey: soundKey) as? Bool ?? true
+    }
+}
+
 /// What happened to the rest timer. Task 12 (Live Activity) observes these through `onEvent`.
 enum RestTimerEvent: Equatable, Sendable {
     case started(start: Date, end: Date)
