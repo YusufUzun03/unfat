@@ -29,7 +29,8 @@ extension View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .foregroundStyle(Palette.onAccent)
             .background(Palette.heroFill, in: .rect(cornerRadius: Radius.card, style: .continuous))
-            .shadow(color: .black.opacity(0.25), radius: 14, y: 6)
+            // Extent (radius + y) must fit the 8 pt list-row inset, or the row clips it into a visible halo.
+            .shadow(color: .black.opacity(0.2), radius: 6, y: 2)
     }
 }
 
