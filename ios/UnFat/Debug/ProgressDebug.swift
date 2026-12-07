@@ -13,6 +13,8 @@ enum ProgressDebugScreen: Hashable, Sendable {
     /// Detail of the most recently trained fixture exercise.
     case exercise
     case measurements, nutrition, workouts, goal, photos
+    /// The weekly check-in sheet content, built from the fixture data.
+    case checkIn
 }
 
 /// Each route gets its own in-memory container so the shared fixture container stays untouched.
@@ -50,12 +52,31 @@ struct ProgressDebugView: View {
                     ExerciseProgressView(ref: exerciseRef)
                 }
             }
+        case .checkIn:
+            WeeklyCheckInView(snapshot: checkInSnapshot, currentTargetKcal: checkInTarget) { _ in }
         case .measurements: NavigationStack { MeasurementsView() }
         case .nutrition: NavigationStack { NutritionHistoryView() }
         case .workouts: NavigationStack { WorkoutStatsView() }
         case .goal: NavigationStack { GoalProjectionView() }
         case .photos: NavigationStack { ProgressPhotosView() }
         }
+    }
+
+    // The made container is applied to `content`, so read its own context, not the environment's.
+    private var context: ModelContext { container!.mainContext }
+    private var profile: UserProfile? { (try? context.fetch(FetchDescriptor<UserProfile>()))?.first }
+    private var checkInTarget: Double { profile?.targetKcal ?? 0 }
+
+    private var checkInSnapshot: ProgressSnapshot {
+        let weights = (try? context.fetch(FetchDescriptor<WeightEntry>(sortBy: [SortDescriptor(\.date)]))) ?? []
+        let foods = (try? context.fetch(FetchDescriptor<FoodEntry>(sortBy: [SortDescriptor(\.loggedAt)]))) ?? []
+        return ProgressData.snapshot(
+            weights: ProgressData.coreWeights(weights),
+            intakes: ProgressData.intakes(foods),
+            profile: profile.map(ProfileInputs.init),
+            range: .days30,
+            now: .now
+        )
     }
 
     @MainActor

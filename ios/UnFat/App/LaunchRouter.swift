@@ -61,6 +61,7 @@ enum LaunchRoute: String, CaseIterable, Sendable {
     case progressWorkouts = "progress-workouts"
     case progressGoal = "progress-goal"
     case progressPhotos = "progress-photos"
+    case weeklyCheckIn = "weekly-check-in"
     case settings
     case methodology
     case acknowledgements
@@ -112,6 +113,7 @@ enum LaunchRoute: String, CaseIterable, Sendable {
         case .progressWorkouts: .screen(.progress(.workouts))
         case .progressGoal: .screen(.progress(.goal))
         case .progressPhotos: .screen(.progress(.photos))
+        case .weeklyCheckIn: .screen(.progress(.checkIn))
         case .settings: .screen(.settings(.settings))
         case .methodology: .screen(.settings(.methodology))
         case .acknowledgements: .screen(.settings(.acknowledgements))

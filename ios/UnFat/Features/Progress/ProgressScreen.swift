@@ -69,6 +69,7 @@ private struct ProgressContent: View {
     @Environment(\.modelContext) private var context
 
     @State private var showWeightSheet = false
+    @State private var showCheckIn = false
     @State private var selectedDay: Date?
     @State private var selectedWeekDate: Date?
     @State private var acceptTick = 0
@@ -123,6 +124,12 @@ private struct ProgressContent: View {
         .sheet(isPresented: $showWeightSheet) {
             WeightEntrySheet()
                 .presentationDetents([.medium])
+        }
+        .sheet(isPresented: $showCheckIn) {
+            WeeklyCheckInView(snapshot: snap, currentTargetKcal: profile?.targetKcal ?? 0) { kcal in
+                accept(kcal, snap: snap)
+            }
+            .presentationDetents([.medium])
         }
         .sensoryFeedback(.success, trigger: acceptTick)
     }
@@ -347,15 +354,15 @@ private struct ProgressContent: View {
                 if suggestion.isSignificant {
                     Text("Önerilen hedef: \(progressNumber(suggestion.suggestedKcal)) kcal")
                         .roundedNumbers()
-                    Button {
-                        accept(suggestion.suggestedKcal, snap: snap)
-                    } label: {
-                        Text("Hedefi güncelle")
-                            .foregroundStyle(Palette.accent)
-                    }
                 } else {
                     Text("Hedefin güncel.")
                         .foregroundStyle(Palette.secondaryLabel)
+                }
+                Button {
+                    showCheckIn = true
+                } label: {
+                    Text("Haftalık değerlendirme")
+                        .foregroundStyle(Palette.accent)
                 }
             }
         }
