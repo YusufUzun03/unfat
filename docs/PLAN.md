@@ -44,5 +44,13 @@ Feedback on build 58: the UI is too bare; food search must find branded products
 
 Order: 16 → (17 ∥ 18) → 19 → (20 ∥ 21) → 22. Task 15 stays open until the device review.
 
+## M6 — Competitor-gap first wave (2026-12-07)
+From `docs/research/competitor-gap-2026-12.md`. Not compiled until CI runs.
+
+- [~] **23 Saved meals + copy meal** · medium. `SavedMeal` (synced, items as JSON in one optional `Data` field), "Kayıtlı öğün yap" and "Dünkü öğünü kopyala" in the meal menu on Today, "Kayıtlı öğünler" list in the add sheet. Tests in `FoodLogServiceTests`.
+- [~] **24 Rest alert setting** · light. Sound and haptic toggles in Settings (`RestAlertSettings`); sound applies to the rest notification, haptic to the in-session feedback.
+- [~] **25 Weekly check-in** · medium. `WeeklyCheckInView` sheet from the energy card: week mean intake, 7-day trend change, current vs offered target, accept or keep. Route `weekly-check-in`.
+- [~] **26 CSV export** · medium. Settings → "Veriyi dışa aktar": food, weight and workout-set CSVs via `ShareLink`. Tests in `DataExportTests`.
+
 ## Order
 U1 → 1 → (2 ∥ 3 ∥ 4 ∥ 5) → 6 → 7 → (8 ∥ 10 ∥ 11) → (9 ∥ 12 ∥ 13) → 14 → 15

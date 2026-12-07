@@ -43,6 +43,8 @@
 - `ios/UnFatTests/WorkoutSessionTests.swift` — prefill, volume, summary kcal, PR integration, rest timer, templates, catalog search, workout route parsing
 - `ios/UnFatTests/HealthTests.swift` — day mapping, workout skip rules, body weight resolution, sync and workout write with the fake source
 - `ios/UnFat/Features/Progress/ProgressScreen.swift` — Progress tab: range picker, weight chart, weekly calories chart, TDEE card, record list (bounded `@Query`s rebuilt per range)
+- `ios/UnFat/Features/Progress/WeeklyCheckInView.swift` — weekly check-in sheet (mean intake, trend change, offered target) + `ProgressData.weeklyTrendChangeKg`
+- `ios/UnFat/Services/DataExport.swift` — CSV builders (food, weight, workout sets) and the `CSVFile` Transferable
 - `ios/UnFat/Features/Progress/ProgressData.swift` — builds the Progress numbers from rows (`ProgressData`), `WeightInput` rules, write helpers (add weigh-in, accept suggested target)
 - `ios/UnFat/Features/Progress/ProgressDetails.swift` — "Daha fazla" section and the measurements, nutrition history, workout stats and goal projection screens
 - `ios/UnFat/Features/Progress/ProgressPhotosView.swift` — progress photos (local-only store)
@@ -65,6 +67,7 @@
 - `ios/UnFat/Debug/BarcodeDebug.swift` — DEBUG fixtures and views for `barcode-scanner`, `product-card`, `product-partial`, `product-not-found`
 - `ios/UnFatTests/OpenFoodFactsTests.swift` — OFF parsing, request shape, fake transport, lookup order and TTLs, cached-product search, barcode routes
 - `ios/UnFat/Features/Settings/SettingsScreen.swift` — settings sheet (gear on Today): goals (`GoalEditorView`), iCloud sync toggle (relaunch note), Health and notification status, about links, version
+- `ios/UnFat/Features/Settings/DataExportView.swift` — Settings → export screen: three `ShareLink`s (food, weight, workout-set CSV)
 - `ios/UnFat/Features/Settings/AboutPages.swift` — `MethodologyView` (disclaimer + formulas, mirrors UnFatCore) and `AcknowledgementsView` (OFF ODbL, USDA FDC, free-exercise-db, Compendium)
 - `ios/UnFat/Debug/SettingsDebug.swift` — DEBUG views for `settings`, `methodology`, `acknowledgements`
 - `ios/UnFat/Resources/PrivacyInfo.xcprivacy` — privacy manifest: no tracking, no collected data, UserDefaults reason 1C8F.1 (App Group); the archive job fails if it is missing from the app
