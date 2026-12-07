@@ -19,6 +19,8 @@ struct SettingsScreen: View {
     @State private var notificationStatus: UNAuthorizationStatus?
     @AppStorage(WaterService.goalKey) private var waterGoalMl = WaterService.defaultGoalMl
     @AppStorage(WaterService.glassKey) private var waterGlassMl = WaterService.defaultGlassMl
+    @AppStorage(RestAlertSettings.soundKey) private var restSound = true
+    @AppStorage(RestAlertSettings.hapticKey) private var restHaptic = true
 
     init() {
         var descriptor = FetchDescriptor<WeightEntry>(sortBy: [SortDescriptor(\WeightEntry.date, order: .reverse)])
@@ -87,7 +89,24 @@ struct SettingsScreen: View {
                     }
                 }
 
+                Section {
+                    Toggle("Ses", isOn: $restSound)
+                    Toggle("Titreşim", isOn: $restHaptic)
+                } header: {
+                    Text("Dinlenme bitince")
+                } footer: {
+                    Text("Ses, uygulama kapalıyken gelen bildirimin sesidir.")
+                }
+
                 PlateSettingsSection()
+
+                Section {
+                    NavigationLink {
+                        DataExportView()
+                    } label: {
+                        Label("Veriyi dışa aktar", systemImage: "square.and.arrow.up")
+                    }
+                }
 
                 Section {
                     Toggle(isOn: $syncEnabled) {
