@@ -376,9 +376,11 @@ struct FoodLogServiceTests {
         let now = try date(5, 9)
         #expect(try FoodLogService.logSavedMeal(saved, at: now, in: context) == 2)
         let logged = try FoodLogService.entries(on: now, in: context, calendar: calendar)
-        #expect(logged.map(\.name) == ["oats", "milk"])
-        #expect(logged[0].grams == 50)
-        #expect(logged[0].proteinPer100g == 13)
+        // Items share one timestamp, so the fetch order is not defined.
+        #expect(Set(logged.map(\.name)) == ["oats", "milk"])
+        let oats = try #require(logged.first { $0.name == "oats" })
+        #expect(oats.grams == 50)
+        #expect(oats.proteinPer100g == 13)
     }
 
     @Test func savedMealNeedsANameAndEntries() throws {
