@@ -360,6 +360,37 @@ struct FoodLogServiceTests {
         #expect(try FoodLogService.entries(on: now, in: context, calendar: calendar).map(\.name) == ["breakfast"])
     }
 
+    // MARK: - Quick add
+
+    @Test func logAgainUsesTheLastPortion() throws {
+        let old = insertEntry("old", kcal: 63, grams: 125, ref: ItemRef.seed("tr-test-soup"), at: try date(1, 12))
+        old.servingCount = 0.5
+        insertEntry("last", kcal: 63, grams: 500, ref: ItemRef.seed("tr-test-soup"), at: try date(2, 12))
+        try context.save()
+        let food = try #require(FoodLogService.resolve(foodRef: ItemRef.seed("tr-test-soup"), entries: try allEntries(), customFoods: [], catalog: catalog))
+
+        let entry = try FoodLogService.logAgain(food: food, entries: try allEntries(), loggedAt: try date(3, 9), in: context)
+        #expect(entry.grams == 500)
+        #expect(entry.servingLabel == "kase")
+        #expect(entry.servingCount == 2)
+    }
+
+    @Test func logAgainWithoutHistoryUsesOneServing() throws {
+        let food = try #require(FoodLogService.resolve(foodRef: ItemRef.seed("tr-test-ayran"), entries: [], customFoods: [], catalog: catalog))
+        let entry = try FoodLogService.logAgain(food: food, entries: [], in: context)
+        #expect(entry.grams == 200)
+        #expect(entry.servingLabel == "bardak")
+    }
+
+    @Test func duplicateCopiesTheEntryIntoTheSameMeal() throws {
+        let source = insertEntry("breakfast", kcal: 200, grams: 150, at: try date(2, 8, 5))
+        try context.save()
+        let copy = try FoodLogService.duplicate(source, at: try date(3, 22), in: context)
+        #expect(copy.grams == 150)
+        #expect(copy.meal == source.meal)
+        #expect(copy.loggedAt == (try date(3, 22)))
+    }
+
     // MARK: - Saved meals
 
     @Test func savedMealRoundTripsAndLogsItsItems() throws {

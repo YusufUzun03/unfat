@@ -452,6 +452,57 @@ enum FoodLogService {
         return entry
     }
 
+    /// Logs `food` again with the portion of its newest entry, or one default serving (or 100 g) when
+    /// it was never logged. One tap in the add sheet, no editor.
+    @discardableResult
+    static func logAgain(
+        food: LoggableFood,
+        entries: [FoodEntry],
+        loggedAt: Date = .now,
+        in context: ModelContext
+    ) throws -> FoodEntry {
+        let last = entries.filter { $0.foodRef == food.foodRef }.max { $0.loggedAt < $1.loggedAt }
+        let unit: PortionUnit
+        let amount: Double
+        if let last, last.grams > 0 {
+            if let label = last.servingLabel, !label.isEmpty, let count = last.servingCount, count > 0 {
+                unit = .serving(index: 0, label: label, grams: last.grams / count)
+                amount = count
+            } else {
+                unit = .grams
+                amount = last.grams
+            }
+        } else {
+            unit = food.portionUnits[0]
+            amount = 1
+        }
+        return try log(food: food, unit: unit, amount: amount, loggedAt: loggedAt, in: context)
+    }
+
+    /// A copy of `entry` logged now, in the same meal.
+    @discardableResult
+    static func duplicate(_ entry: FoodEntry, at date: Date = .now, in context: ModelContext) throws -> FoodEntry {
+        let copy = FoodEntry(
+            name: entry.name,
+            kcalPer100g: entry.kcalPer100g,
+            proteinPer100g: entry.proteinPer100g,
+            carbsPer100g: entry.carbsPer100g,
+            fatPer100g: entry.fatPer100g,
+            fiberPer100g: entry.fiberPer100g,
+            grams: entry.grams,
+            servingLabel: entry.servingLabel,
+            servingCount: entry.servingCount,
+            source: entry.source,
+            foodRef: entry.foodRef,
+            loggedAt: date,
+            tag: entry.tag
+        )
+        copy.mealRaw = entry.mealRaw ?? entry.meal.rawValue
+        context.insert(copy)
+        try save(context)
+        return copy
+    }
+
     /// Changes the amount and time of an entry; its nutrition snapshot stays as logged.
     static func update(
         _ entry: FoodEntry,

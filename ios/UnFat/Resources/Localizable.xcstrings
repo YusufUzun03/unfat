@@ -196,6 +196,9 @@
     "Barkod numarası" : {
       "comment" : "Manual barcode field placeholder."
     },
+    "Barkod" : {
+      "comment" : "Add sheet shortcut: scan a barcode."
+    },
     "Barkod tara" : {
       "comment" : "Add sheet action row and barcode scanner title."
     },
@@ -672,6 +675,18 @@
     },
     "Özel egzersiz" : {
       "comment" : "Exercise picker."
+    },
+    "Özel" : {
+      "comment" : "Add sheet shortcut: create a custom food."
+    },
+    "Dünkü %@ öğününü ekle (%lld)" : {
+      "comment" : "Add sheet suggestion: meal name and entry count."
+    },
+    "Tekrar ekle" : {
+      "comment" : "Today row swipe action: log the same food again now."
+    },
+    "Son porsiyonla ekle" : {
+      "comment" : "VoiceOver label of the plus button that logs a food with its last portion."
     },
     "Özel yemek" : {
       "comment" : "Add sheet action row and custom food form title."

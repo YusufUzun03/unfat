@@ -60,6 +60,15 @@ struct AddSheet: View {
         FoodLogService.entries(on: FoodLogService.yesterday(of: .now), from: entries).count
     }
 
+    /// The meal that fits the current time of day; yesterday's entries of it are offered as one tap.
+    private var suggestedMeal: Meal { Meal.defaultMeal(for: .now) }
+
+    private var suggestedMealCount: Int {
+        FoodLogService.entries(on: FoodLogService.yesterday(of: .now), from: entries)
+            .filter { $0.meal == suggestedMeal }
+            .count
+    }
+
     var body: some View {
         NavigationStack(path: $path) {
             List {
@@ -108,16 +117,26 @@ struct AddSheet: View {
     @ViewBuilder
     private var browseSections: some View {
         Section {
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: Spacing.sm), GridItem(.flexible())], spacing: Spacing.sm) {
-                actionTile("Barkod tara", systemImage: "barcode.viewfinder") { path.append(.barcode) }
+            HStack(spacing: Spacing.xs) {
+                actionTile("Barkod", systemImage: "barcode.viewfinder") { path.append(.barcode) }
                 actionTile("Hızlı kcal", systemImage: "bolt") { path.append(.quickKcal) }
-                actionTile("Özel yemek", systemImage: "square.and.pencil") { path.append(.customFood) }
+                actionTile("Özel", systemImage: "square.and.pencil") { path.append(.customFood) }
                 actionTile("Dünü kopyala", systemImage: "doc.on.doc", disabled: yesterdayCount == 0) {
                     isCopyConfirmationPresented = true
                 }
             }
             .listRowInsets(EdgeInsets(top: Spacing.xs, leading: Spacing.md, bottom: Spacing.xs, trailing: Spacing.md))
             .listRowBackground(Color.clear)
+        }
+
+        if suggestedMealCount > 0 {
+            Section {
+                Button {
+                    copyYesterdayMeal()
+                } label: {
+                    Label("Dünkü \(suggestedMeal.title) öğününü ekle (\(suggestedMealCount))", systemImage: "clock.arrow.circlepath")
+                }
+            }
         }
 
         if !savedMeals.isEmpty {
@@ -157,9 +176,7 @@ struct AddSheet: View {
         if !recentFoods.isEmpty {
             Section("Son eklenenler") {
                 ForEach(recentFoods) { food in
-                    NavigationLink(value: AddRoute.food(food)) {
-                        FoodChoiceRow(food: food)
-                    }
+                    foodRow(food)
                 }
             }
         }
@@ -168,9 +185,7 @@ struct AddSheet: View {
         if !pinned.isEmpty {
             Section("Favoriler") {
                 ForEach(pinned) { food in
-                    NavigationLink(value: AddRoute.food(food)) {
-                        FoodChoiceRow(food: food)
-                    }
+                    foodRow(food)
                 }
             }
         }
@@ -182,9 +197,7 @@ struct AddSheet: View {
         if !results.isEmpty {
             Section {
                 ForEach(results) { food in
-                    NavigationLink(value: AddRoute.food(food)) {
-                        FoodChoiceRow(food: food)
-                    }
+                    foodRow(food)
                 }
             }
         }
@@ -197,22 +210,41 @@ struct AddSheet: View {
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            VStack(alignment: .leading, spacing: Spacing.sm) {
+            VStack(spacing: Spacing.xxs) {
                 Image(systemName: systemImage)
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(Palette.accent)
-                    .frame(width: 40, height: 40)
-                    .background(Palette.accent.opacity(0.14), in: .circle)
                 Text(title)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.caption.weight(.semibold))
                     .foregroundStyle(Palette.label)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
             }
-            .cardSurface(padding: Spacing.md)
+            .frame(maxWidth: .infinity)
+            .cardSurface(padding: Spacing.sm)
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
         .disabled(disabled)
         .opacity(disabled ? 0.45 : 1)
+    }
+
+    /// Opens the amount editor on tap; the trailing plus logs the last portion at once.
+    private func foodRow(_ food: LoggableFood) -> some View {
+        HStack {
+            NavigationLink(value: AddRoute.food(food)) {
+                FoodChoiceRow(food: food)
+            }
+            Button {
+                logAgain(food)
+            } label: {
+                Image(systemName: "plus.circle.fill")
+                    .font(.title2)
+                    .foregroundStyle(Palette.accent)
+            }
+            .buttonStyle(.borderless)
+            .accessibilityLabel("Son porsiyonla ekle")
+        }
     }
 
     // MARK: - Navigation
@@ -249,6 +281,15 @@ struct AddSheet: View {
         dismiss()
     }
 
+    private func logAgain(_ food: LoggableFood) {
+        do {
+            try FoodLogService.logAgain(food: food, entries: entries, in: context)
+            finish()
+        } catch {
+            actionFailed = true
+        }
+    }
+
     private func logSavedMeal(_ saved: SavedMeal) {
         do {
             if try FoodLogService.logSavedMeal(saved, in: context) > 0 { finish() }
@@ -260,6 +301,14 @@ struct AddSheet: View {
     private func deleteSavedMeal(_ saved: SavedMeal) {
         do {
             try FoodLogService.deleteSavedMeal(saved, in: context)
+        } catch {
+            actionFailed = true
+        }
+    }
+
+    private func copyYesterdayMeal() {
+        do {
+            if try FoodLogService.copyYesterday(meal: suggestedMeal, in: context) > 0 { finish() }
         } catch {
             actionFailed = true
         }

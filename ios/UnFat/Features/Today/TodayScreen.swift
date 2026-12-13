@@ -203,6 +203,14 @@ struct TodayScreen: View {
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
+        .swipeActions(edge: .leading, allowsFullSwipe: true) {
+            Button {
+                duplicate(entry)
+            } label: {
+                Label("Tekrar ekle", systemImage: "plus.square.on.square")
+            }
+            .tint(Palette.accent)
+        }
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
             Button(role: .destructive) {
                 delete(entry)
@@ -370,6 +378,16 @@ struct TodayScreen: View {
         do {
             try FoodLogService.delete(entry, in: context)
             refreshWidgetSnapshot(context)
+        } catch {
+            actionFailed = true
+        }
+    }
+
+    private func duplicate(_ entry: FoodEntry) {
+        do {
+            try FoodLogService.duplicate(entry, in: context)
+            refreshWidgetSnapshot(context)
+            savedTick += 1
         } catch {
             actionFailed = true
         }
