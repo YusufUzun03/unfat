@@ -46,6 +46,7 @@ struct UnFatApp: App {
                 // Reads Health only after the authorization request was shown once.
                 Task { await health.refresh(in: modelContainer.mainContext) }
                 Task { await replanMealReminder() }
+                drainWidgetWater()
             }
         }
     }
@@ -62,5 +63,15 @@ struct UnFatApp: App {
             hour: defaults.object(forKey: MealReminder.hourKey) as? Int ?? MealReminder.defaultHour,
             hasLoggedToday: logged
         )
+    }
+
+    /// Writes water added from the widget into the database, then refreshes the snapshot.
+    @MainActor
+    private func drainWidgetWater() {
+        let ml = PendingWater.drain()
+        guard ml > 0 else { return }
+        let context = modelContainer.mainContext
+        try? WaterService.add(ml: ml, in: context)
+        WidgetSnapshotWriter.update(context: context)
     }
 }

@@ -127,3 +127,4 @@
 - UnFat/Intents/LogIntents.swift: App Intents (water, calories, weight) + Siri/Shortcuts phrases
 - UnFat/Services/WorkoutImport.swift: Strong/Hevy CSV importer (Settings > export screen)
 - UnFat/Services/MealReminder.swift: daily meal reminder that skips a logged day
+- Shared/Widgets/WaterWidgetIntent.swift + UnFatWidgets/WaterWidget.swift: interactive water widget; button queues ml in the App Group, app drains on activation

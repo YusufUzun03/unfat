@@ -1,57 +1,60 @@
 {
-  "sourceLanguage" : "tr",
-  "strings" : {
-    "+15 sn" : {
-      "comment" : "Live Activity button: add 15 seconds to the running rest timer."
+  "sourceLanguage": "tr",
+  "strings": {
+    "+15 sn": {
+      "comment": "Live Activity button: add 15 seconds to the running rest timer."
     },
-    "Bugünkü kalori ve makroların." : {
-      "comment" : "Calorie widget description in the widget gallery."
+    "Bugünkü kalori ve makroların.": {
+      "comment": "Calorie widget description in the widget gallery."
     },
-    "Dinlenme" : {
-      "comment" : "Live Activity label while the rest timer runs."
+    "Dinlenme": {
+      "comment": "Live Activity label while the rest timer runs."
     },
-    "Dinlenme bitti" : {
-      "comment" : "Live Activity label when the rest timer has run out."
+    "Dinlenme bitti": {
+      "comment": "Live Activity label when the rest timer has run out."
     },
-    "Geç" : {
-      "comment" : "Live Activity button: skip the rest timer."
+    "Geç": {
+      "comment": "Live Activity button: skip the rest timer."
     },
-    "Hedefini belirle" : {
-      "comment" : "Widget state before a calorie target exists."
+    "Hedefini belirle": {
+      "comment": "Widget state before a calorie target exists."
     },
-    "Kalori" : {
-      "comment" : "Calorie widget display name in the widget gallery."
+    "Kalori": {
+      "comment": "Calorie widget display name in the widget gallery."
     },
-    "Karbonhidrat" : {
-      "comment" : "Macro name (carbohydrate)."
+    "Karbonhidrat": {
+      "comment": "Macro name (carbohydrate)."
     },
-    "Su" : {
-      "comment" : "Water row in the medium calorie widget."
+    "Su": {
+      "comment": "Water widget name and label."
     },
-    "Protein" : {
-      "comment" : "Macro name."
+    "Protein": {
+      "comment": "Macro name."
     },
-    "Set %lld / %lld" : {
-      "comment" : "Live Activity set counter: current set number, then total sets of the exercise."
+    "Set %lld / %lld": {
+      "comment": "Live Activity set counter: current set number, then total sets of the exercise."
     },
-    "Set tamam" : {
-      "comment" : "Live Activity button: mark the next open set as done."
+    "Set tamam": {
+      "comment": "Live Activity button: mark the next open set as done."
     },
-    "Yağ" : {
-      "comment" : "Macro name (fat)."
+    "Yağ": {
+      "comment": "Macro name (fat)."
     },
-    "fazla" : {
-      "comment" : "Lock Screen gauge label under the number of kcal over the target."
+    "fazla": {
+      "comment": "Lock Screen gauge label under the number of kcal over the target."
     },
-    "kaldı" : {
-      "comment" : "Lock Screen gauge label under the number of kcal left."
+    "kaldı": {
+      "comment": "Lock Screen gauge label under the number of kcal left."
     },
-    "kcal fazla" : {
-      "comment" : "Widget caption under the number of kcal over the target."
+    "kcal fazla": {
+      "comment": "Widget caption under the number of kcal over the target."
     },
-    "kcal kaldı" : {
-      "comment" : "Widget caption under the number of kcal left."
+    "kcal kaldı": {
+      "comment": "Widget caption under the number of kcal left."
+    },
+    "Su içtikçe tek dokunuşla ekle.": {
+      "comment": "Water widget description in the gallery."
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

@@ -5,6 +5,7 @@ import WidgetKit
 struct UnFatWidgetBundle: WidgetBundle {
     var body: some Widget {
         CalorieWidget()
+        WaterWidget()
         WorkoutLiveActivity()
     }
 }
