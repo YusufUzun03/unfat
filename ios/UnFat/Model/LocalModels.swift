@@ -37,6 +37,9 @@ final class HealthDaySummary {
     var activeKcal: Double?
     /// Latest body mass sample of the day from Health (not user-entered; those are `WeightEntry`).
     var bodyMassKg: Double?
+    /// Hours asleep that ended on this day (night before), and the day's average resting heart rate.
+    var sleepHours: Double?
+    var restingHeartRate: Double?
     var updatedAt: Date = Date.now
 
     init(day: Date, steps: Int? = nil, activeKcal: Double? = nil, bodyMassKg: Double? = nil) {

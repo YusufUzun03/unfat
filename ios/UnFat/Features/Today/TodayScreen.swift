@@ -53,7 +53,7 @@ struct TodayScreen: View {
 
     /// Today's Health numbers; nil until a read brought steps or active energy.
     private var todayHealth: HealthDaySummary? {
-        healthDays.first { Calendar.current.isDateInToday($0.day) && ($0.steps != nil || $0.activeKcal != nil) }
+        healthDays.first { Calendar.current.isDateInToday($0.day) && ($0.steps != nil || $0.activeKcal != nil || $0.sleepHours != nil || $0.restingHeartRate != nil) }
     }
 
     var body: some View {
@@ -163,7 +163,7 @@ struct TodayScreen: View {
                 }
             }
             if let todayHealth {
-                HealthDayRow(steps: todayHealth.steps, activeKcal: todayHealth.activeKcal)
+                HealthDayRow(steps: todayHealth.steps, activeKcal: todayHealth.activeKcal, sleepHours: todayHealth.sleepHours, restingHeartRate: todayHealth.restingHeartRate)
             }
             if health.needsConnection {
                 Button {
@@ -302,7 +302,10 @@ struct TodayScreen: View {
         HealthNutritionDraft(
             day: Calendar.current.startOfDay(for: .now),
             energyKcal: FoodLogService.totals(of: todayEntries).kcal.rounded(),
-            waterMl: Double(waterMl)
+            waterMl: Double(waterMl),
+            proteinG: FoodLogService.totals(of: todayEntries).protein.rounded(),
+            carbsG: FoodLogService.totals(of: todayEntries).carbs.rounded(),
+            fatG: FoodLogService.totals(of: todayEntries).fat.rounded()
         )
     }
 
@@ -445,6 +448,8 @@ struct TodayScreen: View {
 private struct HealthDayRow: View {
     let steps: Int?
     let activeKcal: Double?
+    var sleepHours: Double?
+    var restingHeartRate: Double?
 
     var body: some View {
         HStack(spacing: Spacing.md) {
@@ -453,6 +458,12 @@ private struct HealthDayRow: View {
             }
             if let activeKcal {
                 metric(symbol: "flame", value: activeKcal.formatted(.number.precision(.fractionLength(0))), unit: "kcal aktif")
+            }
+            if let sleepHours {
+                metric(symbol: "bed.double", value: sleepHours.formatted(.number.precision(.fractionLength(1))), unit: "sa uyku")
+            }
+            if let restingHeartRate {
+                metric(symbol: "heart", value: restingHeartRate.formatted(.number.precision(.fractionLength(0))), unit: "bpm")
             }
             Spacer(minLength: 0)
         }

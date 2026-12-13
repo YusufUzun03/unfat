@@ -966,6 +966,12 @@
     },
     "Porsiyon başına": {
       "comment": "Recipe kcal per portion label."
+    },
+    "sa uyku": {
+      "comment": "Unit after hours slept, Today health row."
+    },
+    "bpm": {
+      "comment": "Unit for resting heart rate, Today health row."
     }
   },
   "version": "1.0"

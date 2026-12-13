@@ -34,6 +34,8 @@ enum HealthSummaryStore {
             if let steps = value.steps { row.steps = steps }
             if let activeKcal = value.activeKcal { row.activeKcal = activeKcal }
             if let bodyMassKg = value.bodyMassKg { row.bodyMassKg = bodyMassKg }
+            if let sleepHours = value.sleepHours { row.sleepHours = sleepHours }
+            if let restingHeartRate = value.restingHeartRate { row.restingHeartRate = restingHeartRate }
             row.updatedAt = now
         }
         if context.hasChanges { try context.save() }
@@ -107,11 +109,16 @@ final class HealthSyncService {
         let steps = await read("steps") { try await self.source.dailySteps(from: first, to: end) }
         let energy = await read("active energy") { try await self.source.dailyActiveEnergyKcal(from: first, to: end) }
         let mass = await read("body mass") { try await self.source.dailyBodyMassKg(from: first, to: end) }
+        let asleep = (try? await source.sleepIntervals(from: first.addingTimeInterval(-12 * 3600), to: end)) ?? []
+        let sleep = HealthMapping.sleepHoursPerDay(asleep, calendar: calendar)
+        let heartRate = await read("resting heart rate") { try await self.source.dailyRestingHeartRate(from: first, to: end) }
         let values = HealthMapping.dayValues(
             days: window,
             steps: steps,
             activeEnergy: energy,
             bodyMass: mass,
+            sleep: sleep,
+            restingHeartRate: heartRate,
             calendar: calendar
         )
         do {
@@ -162,7 +169,7 @@ final class HealthSyncService {
         do {
             try await source.saveDailyNutrition(draft)
         } catch {
-            Self.logger.error("Nutrition write failed: (error.localizedDescription, privacy: .public)")
+            Self.logger.error("Nutrition write failed: \(error.localizedDescription, privacy: .public)")
         }
     }
 

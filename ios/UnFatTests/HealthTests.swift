@@ -218,3 +218,34 @@ struct HealthSyncTests {
         #expect(session.healthKitWorkoutID == nil)
     }
 }
+
+@Suite("Health sleep and heart rate")
+@MainActor
+struct HealthSleepTests {
+    @Test func overlappingSleepIsMergedAndAssignedToTheWakeDay() {
+        let start = day(-1).addingTimeInterval(23 * 3600)
+        let intervals = [
+            SleepInterval(start: start, end: start.addingTimeInterval(4 * 3600)),
+            SleepInterval(start: start.addingTimeInterval(2 * 3600), end: start.addingTimeInterval(7 * 3600)),
+            SleepInterval(start: start.addingTimeInterval(7.5 * 3600), end: start.addingTimeInterval(8 * 3600))
+        ]
+        let result = HealthMapping.sleepHoursPerDay(intervals, calendar: calendar)
+        #expect(result.count == 1)
+        #expect(result[0].day == day(0))
+        #expect(result[0].value == 7.5)
+    }
+
+    @Test func refreshStoresSleepAndRestingHeartRate() async throws {
+        let container = try ModelContainerFactory.makeInMemory()
+        let start = day(-1).addingTimeInterval(23 * 3600)
+        let fake = FakeHealthDataSource(.init(
+            needsRequest: false,
+            sleep: [SleepInterval(start: start, end: start.addingTimeInterval(8 * 3600))],
+            restingHeartRate: [DaySample(day: day(0), value: 58)]
+        ))
+        await HealthSyncService(source: fake, calendar: calendar).refresh(in: container.mainContext, now: noon)
+        let row = try #require(try container.mainContext.fetch(FetchDescriptor<HealthDaySummary>()).first)
+        #expect(row.sleepHours == 8)
+        #expect(row.restingHeartRate == 58)
+    }
+}

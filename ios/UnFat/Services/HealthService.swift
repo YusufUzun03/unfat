@@ -26,8 +26,10 @@ struct HealthDayValues: Equatable, Sendable {
     var steps: Int?
     var activeKcal: Double?
     var bodyMassKg: Double?
+    var sleepHours: Double?
+    var restingHeartRate: Double?
 
-    var isEmpty: Bool { steps == nil && activeKcal == nil && bodyMassKg == nil }
+    var isEmpty: Bool { steps == nil && activeKcal == nil && bodyMassKg == nil && sleepHours == nil && restingHeartRate == nil }
 }
 
 /// What to write to Health for a finished session.
@@ -37,6 +39,9 @@ struct HealthNutritionDraft: Equatable, Sendable {
     var day: Date
     var energyKcal: Double
     var waterMl: Double
+    var proteinG: Double = 0
+    var carbsG: Double = 0
+    var fatG: Double = 0
 }
 
 struct HealthWorkoutDraft: Equatable, Sendable {
@@ -44,6 +49,12 @@ struct HealthWorkoutDraft: Equatable, Sendable {
     var end: Date
     /// Active energy; nil writes the workout without energy.
     var energyKcal: Double?
+}
+
+/// One asleep interval from Health (any stage, any source).
+struct SleepInterval: Equatable, Sendable {
+    var start: Date
+    var end: Date
 }
 
 enum HealthError: Error {
@@ -67,6 +78,10 @@ protocol HealthDataSource: Sendable {
     func dailyActiveEnergyKcal(from: Date, to: Date) async throws -> [DaySample]
     /// Latest body mass of each day in kg.
     func dailyBodyMassKg(from: Date, to: Date) async throws -> [DaySample]
+    /// Asleep intervals ending in `[from, to)`.
+    func sleepIntervals(from: Date, to: Date) async throws -> [SleepInterval]
+    /// Daily average resting heart rate in bpm.
+    func dailyRestingHeartRate(from: Date, to: Date) async throws -> [DaySample]
     /// Saves a traditional strength training workout and returns its `HKWorkout` UUID.
     func saveStrengthWorkout(_ draft: HealthWorkoutDraft) async throws -> UUID
     /// Replaces the day's dietary energy and water samples (removes them when the value is 0).
@@ -101,20 +116,44 @@ enum HealthMapping {
         steps: [DaySample],
         activeEnergy: [DaySample],
         bodyMass: [DaySample],
+        sleep: [DaySample] = [],
+        restingHeartRate: [DaySample] = [],
         calendar: Calendar
     ) -> [HealthDayValues] {
         let stepsByDay = index(steps, calendar: calendar)
         let energyByDay = index(activeEnergy, calendar: calendar)
         let massByDay = index(bodyMass, calendar: calendar)
+        let sleepByDay = index(sleep, calendar: calendar)
+        let hrByDay = index(restingHeartRate, calendar: calendar)
         return days.map { rawDay in
             let day = calendar.startOfDay(for: rawDay)
             return HealthDayValues(
                 day: day,
                 steps: stepsByDay[day].map { Int($0.rounded()) },
                 activeKcal: energyByDay[day],
-                bodyMassKg: massByDay[day]
+                bodyMassKg: massByDay[day],
+                sleepHours: sleepByDay[day],
+                restingHeartRate: hrByDay[day]
             )
         }
+    }
+
+    /// Hours asleep per wake day (the day the interval ends). Overlapping intervals (Watch + iPhone,
+    /// or stages of one night) are merged first so nothing counts twice.
+    static func sleepHoursPerDay(_ intervals: [SleepInterval], calendar: Calendar) -> [DaySample] {
+        var merged: [SleepInterval] = []
+        for interval in intervals.filter({ $0.end > $0.start }).sorted(by: { $0.start < $1.start }) {
+            if let last = merged.last, interval.start <= last.end {
+                merged[merged.count - 1].end = max(last.end, interval.end)
+            } else {
+                merged.append(interval)
+            }
+        }
+        var seconds: [Date: Double] = [:]
+        for interval in merged {
+            seconds[calendar.startOfDay(for: interval.end), default: 0] += interval.end.timeIntervalSince(interval.start)
+        }
+        return seconds.map { DaySample(day: $0.key, value: $0.value / 3600) }.sorted { $0.day < $1.day }
     }
 
     private static func index(_ samples: [DaySample], calendar: Calendar) -> [Date: Double] {
@@ -158,11 +197,11 @@ struct LiveHealthDataSource: HealthDataSource {
     }
 
     private static func readTypes() -> Set<HKObjectType> {
-        [HKQuantityType(.bodyMass), HKQuantityType(.stepCount), HKQuantityType(.activeEnergyBurned)]
+        [HKQuantityType(.bodyMass), HKQuantityType(.stepCount), HKQuantityType(.activeEnergyBurned), HKQuantityType(.restingHeartRate), HKCategoryType(.sleepAnalysis)]
     }
 
     private static func shareTypes() -> Set<HKSampleType> {
-        [HKObjectType.workoutType(), HKQuantityType(.activeEnergyBurned), HKQuantityType(.dietaryEnergyConsumed), HKQuantityType(.dietaryWater)]
+        [HKObjectType.workoutType(), HKQuantityType(.activeEnergyBurned), HKQuantityType(.dietaryEnergyConsumed), HKQuantityType(.dietaryWater), HKQuantityType(.dietaryProtein), HKQuantityType(.dietaryCarbohydrates), HKQuantityType(.dietaryFatTotal)]
     }
 
     var isAvailable: Bool { HKHealthStore.isHealthDataAvailable() }
@@ -207,6 +246,38 @@ struct LiveHealthDataSource: HealthDataSource {
         return HealthMapping.latestPerDay(points, calendar: calendar)
     }
 
+    func sleepIntervals(from: Date, to: Date) async throws -> [SleepInterval] {
+        let predicate = HKQuery.predicateForSamples(withStart: from, end: to, options: [])
+        let descriptor = HKSampleQueryDescriptor<HKCategorySample>(
+            predicates: [.categorySample(type: HKCategoryType(.sleepAnalysis), predicate: predicate)],
+            sortDescriptors: [SortDescriptor<HKCategorySample>(\.startDate)]
+        )
+        let asleep: Set<Int> = [
+            HKCategoryValueSleepAnalysis.asleepUnspecified.rawValue,
+            HKCategoryValueSleepAnalysis.asleepCore.rawValue,
+            HKCategoryValueSleepAnalysis.asleepDeep.rawValue,
+            HKCategoryValueSleepAnalysis.asleepREM.rawValue
+        ]
+        return try await descriptor.result(for: store)
+            .filter { asleep.contains($0.value) }
+            .map { SleepInterval(start: $0.startDate, end: $0.endDate) }
+    }
+
+    func dailyRestingHeartRate(from: Date, to: Date) async throws -> [DaySample] {
+        let predicate = HKQuery.predicateForSamples(withStart: from, end: to, options: [])
+        let descriptor = HKStatisticsCollectionQueryDescriptor(
+            predicate: .quantitySample(type: HKQuantityType(.restingHeartRate), predicate: predicate),
+            options: .discreteAverage,
+            anchorDate: calendar.startOfDay(for: from),
+            intervalComponents: DateComponents(day: 1)
+        )
+        let unit = HKUnit.count().unitDivided(by: .minute())
+        let collection = try await descriptor.result(for: store)
+        return collection.statistics().map {
+            DaySample(day: calendar.startOfDay(for: $0.startDate), value: $0.averageQuantity()?.doubleValue(for: unit))
+        }
+    }
+
     /// Daily cumulative sums. The statistics query merges overlapping sources (iPhone and Watch) itself.
     private func dailySums(
         _ identifier: HKQuantityTypeIdentifier,
@@ -237,8 +308,11 @@ struct LiveHealthDataSource: HealthDataSource {
         let stamp = Int(day.timeIntervalSince1970 / 86_400)
         let version = Int(Date.now.timeIntervalSince1970 * 1000)
         let items: [(HKQuantityTypeIdentifier, String, HKUnit, Double)] = [
-            (.dietaryEnergyConsumed, "unfat.energy.(stamp)", .kilocalorie(), draft.energyKcal),
-            (.dietaryWater, "unfat.water.(stamp)", .literUnit(with: .milli), draft.waterMl)
+            (.dietaryEnergyConsumed, "unfat.energy.\(stamp)", .kilocalorie(), draft.energyKcal),
+            (.dietaryWater, "unfat.water.\(stamp)", .literUnit(with: .milli), draft.waterMl),
+            (.dietaryProtein, "unfat.protein.\(stamp)", .gram(), draft.proteinG),
+            (.dietaryCarbohydrates, "unfat.carbs.\(stamp)", .gram(), draft.carbsG),
+            (.dietaryFatTotal, "unfat.fat.\(stamp)", .gram(), draft.fatG)
         ]
         for (identifier, syncID, unit, value) in items {
             let type = HKQuantityType(identifier)
@@ -289,6 +363,8 @@ struct UnavailableHealthDataSource: HealthDataSource {
     func dailySteps(from: Date, to: Date) async throws -> [DaySample] { [] }
     func dailyActiveEnergyKcal(from: Date, to: Date) async throws -> [DaySample] { [] }
     func dailyBodyMassKg(from: Date, to: Date) async throws -> [DaySample] { [] }
+    func sleepIntervals(from: Date, to: Date) async throws -> [SleepInterval] { [] }
+    func dailyRestingHeartRate(from: Date, to: Date) async throws -> [DaySample] { [] }
     func saveStrengthWorkout(_ draft: HealthWorkoutDraft) async throws -> UUID { throw HealthError.workoutNotSaved }
     func saveDailyNutrition(_ draft: HealthNutritionDraft) async throws {}
 }
@@ -305,6 +381,8 @@ final class FakeHealthDataSource: HealthDataSource {
         var steps: [DaySample] = []
         var activeEnergy: [DaySample] = []
         var bodyMass: [DaySample] = []
+        var sleep: [SleepInterval] = []
+        var restingHeartRate: [DaySample] = []
         var savedWorkouts: [HealthWorkoutDraft] = []
         var savedNutrition: [HealthNutritionDraft] = []
         var authorizationRequests = 0
@@ -350,6 +428,14 @@ final class FakeHealthDataSource: HealthDataSource {
 
     func dailyBodyMassKg(from: Date, to: Date) async throws -> [DaySample] {
         lock.withLock { Self.slice($0.bodyMass, from: from, to: to) }
+    }
+
+    func sleepIntervals(from: Date, to: Date) async throws -> [SleepInterval] {
+        lock.withLock { $0.sleep.filter { $0.end >= from && $0.end < to } }
+    }
+
+    func dailyRestingHeartRate(from: Date, to: Date) async throws -> [DaySample] {
+        lock.withLock { Self.slice($0.restingHeartRate, from: from, to: to) }
     }
 
     func saveStrengthWorkout(_ draft: HealthWorkoutDraft) async throws -> UUID {
