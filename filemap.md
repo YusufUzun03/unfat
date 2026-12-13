@@ -128,3 +128,4 @@
 - UnFat/Services/WorkoutImport.swift: Strong/Hevy CSV importer (Settings > export screen)
 - UnFat/Services/MealReminder.swift: daily meal reminder that skips a logged day
 - Shared/Widgets/WaterWidgetIntent.swift + UnFatWidgets/WaterWidget.swift: interactive water widget; button queues ml in the App Group, app drains on activation
+- ios/UnFat/Services/RecipeBuilder.swift + Features/FoodLog/RecipeBuilderView.swift: recipe builder (ingredients+portions -> CustomFood with a portion serving), reached from the add sheet

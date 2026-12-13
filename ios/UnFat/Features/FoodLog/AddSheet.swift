@@ -6,6 +6,7 @@ enum AddRoute: Hashable {
     case food(LoggableFood)
     case quickKcal
     case customFood
+    case recipe
     case barcode
     /// Custom food form prefilled from a scan (barcode, and whatever Open Food Facts knew).
     case customFoodDraft(CustomFoodDraft)
@@ -261,6 +262,8 @@ struct AddSheet: View {
                 // Replace the form with the amount editor, so back returns to the add list.
                 path = [.food(LoggableFood(custom: food))]
             }
+        case .recipe:
+            RecipeBuilderView { food in path = [.food(LoggableFood(custom: food))] }
         case .barcode:
             BarcodeFlowView(
                 onFood: { food in path = [.food(food)] },

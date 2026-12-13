@@ -945,6 +945,27 @@
     },
     "Öğünlerini eklemek bir dakika sürer.": {
       "comment": "Reminder body"
+    },
+    "Tarif oluştur": {
+      "comment": "Add sheet row that opens the recipe builder."
+    },
+    "Tarif": {
+      "comment": "Recipe builder screen title."
+    },
+    "Tarif adı": {
+      "comment": "Recipe name field."
+    },
+    "Malzemeler": {
+      "comment": "Recipe ingredients section header."
+    },
+    "Malzeme ara": {
+      "comment": "Recipe ingredient search field."
+    },
+    "Toplam": {
+      "comment": "Recipe total weight label."
+    },
+    "Porsiyon başına": {
+      "comment": "Recipe kcal per portion label."
     }
   },
   "version": "1.0"

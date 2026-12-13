@@ -513,3 +513,21 @@ struct FoodLogServiceTests {
     #expect(yesterday.count == 3)
 }
 #endif
+
+@Suite("Recipe builder")
+@MainActor
+struct RecipeBuilderTests {
+    private func food(_ name: String, kcal: Double) -> LoggableFood {
+        LoggableFood(seed: SeedFood(id: name, name: name, per100g: SeedNutrients(kcal: kcal, protein: 10, carbs: 0, fat: 0, fiber: nil), servings: []))
+    }
+
+    @Test("Per-100 g and serving come from the weighted total")
+    func draftMath() throws {
+        let items = [RecipeIngredient(food: food("a", kcal: 100), grams: 300), RecipeIngredient(food: food("b", kcal: 300), grams: 100)]
+        let draft = try #require(RecipeBuilder.draft(name: "Soup", servings: 2, ingredients: items))
+        #expect(draft.kcal == 150)
+        #expect(draft.protein == 10)
+        #expect(DecimalInput.parse(draft.servingGramsText) == 200)
+        #expect(RecipeBuilder.draft(name: "x", servings: 2, ingredients: []) == nil)
+    }
+}
