@@ -58,6 +58,10 @@ struct SettingsScreen: View {
         }
     }
 
+    @AppStorage(MealReminder.enabledKey) private var mealReminderEnabled = false
+    @AppStorage(MealReminder.hourKey) private var mealReminderHour = MealReminder.defaultHour
+    @Query private var allFood: [FoodEntry]
+
     var body: some View {
         NavigationStack {
             List {
@@ -76,6 +80,17 @@ struct SettingsScreen: View {
                             }
                         }
                     }
+                }
+
+                Section {
+                    Toggle("Öğün hatırlatıcısı", isOn: $mealReminderEnabled)
+                    if mealReminderEnabled {
+                        Picker("Saat", selection: $mealReminderHour) {
+                            ForEach(8..<24, id: \.self) { Text(verbatim: String(format: "%02d:00", $0)).tag($0) }
+                        }
+                    }
+                } footer: {
+                    Text("Bugün bir şey eklediysen hatırlatma yarına kayar.")
                 }
 
                 Section("Su") {
@@ -173,11 +188,21 @@ struct SettingsScreen: View {
                 }
             }
         }
+        .task(id: mealReminderEnabled) {
+            if mealReminderEnabled { await WorkoutRestNotification.requestAuthorization() }
+            await replanMealReminder()
+        }
+        .onChange(of: mealReminderHour) { Task { await replanMealReminder() } }
         // Re-read on return from the system Settings app, where the user may have changed it.
         .task(id: scenePhase) {
             guard scenePhase == .active else { return }
             notificationStatus = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
         }
+    }
+
+    private func replanMealReminder() async {
+        let logged = allFood.contains { Calendar.current.isDateInToday($0.loggedAt) }
+        await MealReminder.reschedule(enabled: mealReminderEnabled, hour: mealReminderHour, hasLoggedToday: logged)
     }
 
     @ViewBuilder private var notificationControl: some View {

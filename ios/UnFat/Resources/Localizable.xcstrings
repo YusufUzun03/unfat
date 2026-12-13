@@ -933,6 +933,18 @@
     },
     "İlk öğününü ekle": {
       "comment": "Empty Today: opens the add sheet"
+    },
+    "Öğün hatırlatıcısı": {
+      "comment": "Settings toggle"
+    },
+    "Bugün bir şey eklediysen hatırlatma yarına kayar.": {
+      "comment": "Reminder footer"
+    },
+    "Bugünü kaydettin mi?": {
+      "comment": "Reminder title"
+    },
+    "Öğünlerini eklemek bir dakika sürer.": {
+      "comment": "Reminder body"
     }
   },
   "version": "1.0"

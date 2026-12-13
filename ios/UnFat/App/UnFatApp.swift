@@ -45,7 +45,22 @@ struct UnFatApp: App {
                 liveActivity.sync()
                 // Reads Health only after the authorization request was shown once.
                 Task { await health.refresh(in: modelContainer.mainContext) }
+                Task { await replanMealReminder() }
             }
         }
+    }
+
+    /// Re-plans the daily reminder so it skips a day that is already logged.
+    @MainActor
+    private func replanMealReminder() async {
+        let defaults = UserDefaults.standard
+        let start = Calendar.current.startOfDay(for: .now)
+        let descriptor = FetchDescriptor<FoodEntry>(predicate: #Predicate { $0.loggedAt >= start })
+        let logged = ((try? modelContainer.mainContext.fetchCount(descriptor)) ?? 0) > 0
+        await MealReminder.reschedule(
+            enabled: defaults.bool(forKey: MealReminder.enabledKey),
+            hour: defaults.object(forKey: MealReminder.hourKey) as? Int ?? MealReminder.defaultHour,
+            hasLoggedToday: logged
+        )
     }
 }
