@@ -1,924 +1,936 @@
 {
-  "sourceLanguage" : "tr",
-  "strings" : {
-    "%@ × %lld" : {
-      "comment" : "Weight text times reps, e.g. '80 kg × 6'."
+  "sourceLanguage": "tr",
+  "strings": {
+    "%@ × %lld": {
+      "comment": "Weight text times reps, e.g. '80 kg × 6'."
     },
-    "%@ haftası" : {
-      "comment" : "Progress: chart callout title for a week; value is the week start date, e.g. '12 Eki haftası'."
+    "%@ haftası": {
+      "comment": "Progress: chart callout title for a week; value is the week start date, e.g. '12 Eki haftası'."
     },
-    "%lld antrenman" : {
-      "comment" : "Progress: accessibility value, number of sessions in the chart."
+    "%lld antrenman": {
+      "comment": "Progress: accessibility value, number of sessions in the chart."
     },
-    "%lld günde %@" : {
-      "comment" : "Progress: trend change over a range, e.g. '30 günde −1,8 kg'. First value days, second the signed kg text."
+    "%lld günde %@": {
+      "comment": "Progress: trend change over a range, e.g. '30 günde −1,8 kg'. First value days, second the signed kg text."
     },
-    "%lld hafta" : {
-      "comment" : "Progress: accessibility value, number of weeks in the chart."
+    "%lld hafta": {
+      "comment": "Progress: accessibility value, number of weeks in the chart."
     },
-    "≈ %@" : {
-      "comment" : "Progress: approximate value prefix (estimated 1RM text)."
+    "≈ %@": {
+      "comment": "Progress: approximate value prefix (estimated 1RM text)."
     },
-    "0,0" : {
-      "comment" : "Weight entry sheet: field placeholder."
+    "0,0": {
+      "comment": "Weight entry sheet: field placeholder."
     },
-    "30 gün" : {
-      "comment" : "Progress: range picker option."
+    "30 gün": {
+      "comment": "Progress: range picker option."
     },
-    "30 ile 300 kg arasında bir değer gir." : {
-      "comment" : "Weight entry sheet: input hint."
+    "30 ile 300 kg arasında bir değer gir.": {
+      "comment": "Weight entry sheet: input hint."
     },
-    "90 gün" : {
-      "comment" : "Progress: range picker option."
+    "90 gün": {
+      "comment": "Progress: range picker option."
     },
-    "Adım, aktif enerji ve kilo okunur; antrenmanlar kaydedilir." : {
-      "comment" : "Onboarding permissions: Health row detail."
+    "Adım, aktif enerji ve kilo okunur; antrenmanlar kaydedilir.": {
+      "comment": "Onboarding permissions: Health row detail."
     },
-    "Aç" : {
-      "comment" : "Onboarding permissions: button that asks for notification permission."
+    "Aç": {
+      "comment": "Onboarding permissions: button that asks for notification permission."
     },
-    "Açık" : {
-      "comment" : "Onboarding permissions: notifications are on."
+    "Açık": {
+      "comment": "Onboarding permissions: notifications are on."
     },
-    "adım" : {
-      "comment" : "Today health row: unit after the step count."
+    "adım": {
+      "comment": "Today health row: unit after the step count."
     },
-    "Antrenman bitirince rekorların burada görünür." : {
-      "comment" : "Progress: empty records state."
+    "Antrenman bitirince rekorların burada görünür.": {
+      "comment": "Progress: empty records state."
     },
-    "Aralık" : {
-      "comment" : "Progress: accessibility label of the 30/90 day range picker."
+    "Aralık": {
+      "comment": "Progress: accessibility label of the 30/90 day range picker."
     },
-    "Bağlan" : {
-      "comment" : "Onboarding permissions: button that asks for Health access."
+    "Bağlan": {
+      "comment": "Onboarding permissions: button that asks for Health access."
     },
-    "Bağlandı" : {
-      "comment" : "Onboarding permissions: Health was connected."
+    "Bağlandı": {
+      "comment": "Onboarding permissions: Health was connected."
     },
-    "Bildirimler" : {
-      "comment" : "Onboarding permissions: notifications row title."
+    "Bildirimler": {
+      "comment": "Onboarding permissions: notifications row title."
     },
-    "Dinlenme bitince haber verir." : {
-      "comment" : "Onboarding permissions: notifications row detail."
+    "Dinlenme bitince haber verir.": {
+      "comment": "Onboarding permissions: notifications row detail."
     },
-    "Eğilim %@" : {
-      "comment" : "Progress: trend weight callout / accessibility, value is the kg text."
+    "Eğilim %@": {
+      "comment": "Progress: trend weight callout / accessibility, value is the kg text."
     },
-    "Eğilim %@, %lld günde %@" : {
-      "comment" : "Progress: weight chart accessibility value (trend now, days, signed change)."
+    "Eğilim %@, %lld günde %@": {
+      "comment": "Progress: weight chart accessibility value (trend now, days, signed change)."
     },
-    "En iyi: %@ × %lld · %@" : {
-      "comment" : "Progress: best set of an exercise: weight text, reps, date."
+    "En iyi: %@ × %lld · %@": {
+      "comment": "Progress: best set of an exercise: weight text, reps, date."
     },
-    "Enerji ihtiyacı" : {
-      "comment" : "Progress: energy (TDEE) section header."
+    "Enerji ihtiyacı": {
+      "comment": "Progress: energy (TDEE) section header."
     },
-    "Günlük ortalama, sadece kayıt girilen günler." : {
-      "comment" : "Progress: weekly calories footer."
+    "Günlük ortalama, sadece kayıt girilen günler.": {
+      "comment": "Progress: weekly calories footer."
     },
-    "Haftalık kalori" : {
-      "comment" : "Progress: weekly calories section header."
+    "Haftalık kalori": {
+      "comment": "Progress: weekly calories section header."
     },
-    "Haftalık kalori grafiği" : {
-      "comment" : "Progress: accessibility label of the weekly calories chart."
+    "Haftalık kalori grafiği": {
+      "comment": "Progress: accessibility label of the weekly calories chart."
     },
-    "Hedefi güncelle" : {
-      "comment" : "Progress: button that applies the suggested target."
+    "Hedefi güncelle": {
+      "comment": "Progress: button that applies the suggested target."
     },
-    "Hedefin güncel." : {
-      "comment" : "Progress: current target already matches the estimate."
+    "Hedefin güncel.": {
+      "comment": "Progress: current target already matches the estimate."
     },
-    "Henüz kayıt yok" : {
-      "comment" : "Progress: no food entries yet in the range."
+    "Henüz kayıt yok": {
+      "comment": "Progress: no food entries yet in the range."
     },
-    "Henüz tartı yok" : {
-      "comment" : "Progress: empty weight state title."
+    "Henüz tartı yok": {
+      "comment": "Progress: empty weight state title."
     },
-    "İkisi de isteğe bağlı. Sonra Ayarlar'dan değiştirebilirsin." : {
-      "comment" : "Onboarding permissions: list footer."
+    "İkisi de isteğe bağlı. Sonra Ayarlar'dan değiştirebilirsin.": {
+      "comment": "Onboarding permissions: list footer."
     },
-    "İlk tartını ekleyince kilo eğilimin burada görünür." : {
-      "comment" : "Progress: empty weight state detail."
+    "İlk tartını ekleyince kilo eğilimin burada görünür.": {
+      "comment": "Progress: empty weight state detail."
     },
-    "İptal" : {
-      "comment" : "Cancel button."
+    "İptal": {
+      "comment": "Cancel button."
     },
-    "İzinler" : {
-      "comment" : "Onboarding step title: permissions."
+    "İzinler": {
+      "comment": "Onboarding step title: permissions."
     },
-    "kcal aktif" : {
-      "comment" : "Today health row: unit after the active energy amount."
+    "kcal aktif": {
+      "comment": "Today health row: unit after the active energy amount."
     },
-    "Kilo ekle" : {
-      "comment" : "Progress: button and sheet title to add a weigh-in."
+    "Kilo ekle": {
+      "comment": "Progress: button and sheet title to add a weigh-in."
     },
-    "Kilo grafiği" : {
-      "comment" : "Progress: accessibility label of the weight chart."
+    "Kilo grafiği": {
+      "comment": "Progress: accessibility label of the weight chart."
     },
-    "Ölçüm %@" : {
-      "comment" : "Progress: measured weight callout, value is the kg text."
+    "Ölçüm %@": {
+      "comment": "Progress: measured weight callout, value is the kg text."
     },
-    "Önerilen hedef: %@ kcal" : {
-      "comment" : "Progress: suggested daily calorie target."
+    "Önerilen hedef: %@ kcal": {
+      "comment": "Progress: suggested daily calorie target."
     },
-    "Sağlık" : {
-      "comment" : "Onboarding permissions: Health row title."
+    "Sağlık": {
+      "comment": "Onboarding permissions: Health row title."
     },
-    "Sağlık'a bağlan" : {
-      "comment" : "Today row that asks for Health access."
+    "Sağlık'a bağlan": {
+      "comment": "Today row that asks for Health access."
     },
-    "%@ / %@ g" : {
-      "comment" : "Macro bar value: eaten grams / target grams."
+    "%@ / %@ g": {
+      "comment": "Macro bar value: eaten grams / target grams."
     },
-    "%@ kcal" : {
-      "comment" : "Energy amount with unit, e.g. in a food entry row."
+    "%@ kcal": {
+      "comment": "Energy amount with unit, e.g. in a food entry row."
     },
-    "%@ kg" : {
-      "comment" : "Weekly rate chip title."
+    "%@ kg": {
+      "comment": "Weekly rate chip title."
     },
-    "%lld egzersiz" : {
-      "comment" : "Program editor."
+    "%lld egzersiz": {
+      "comment": "Program editor."
     },
-    "%lld g" : {
-      "comment" : "Macro target in grams."
+    "%lld g": {
+      "comment": "Macro target in grams."
     },
-    "%lld gün" : {
-      "comment" : "Workout tab."
+    "%lld gün": {
+      "comment": "Workout tab."
     },
-    "%lld sn" : {
-      "comment" : "Program editor."
+    "%lld sn": {
+      "comment": "Program editor."
     },
-    "+15 sn" : {
-      "comment" : "Rest timer button: add 15 seconds."
+    "+15 sn": {
+      "comment": "Rest timer button: add 15 seconds."
     },
-    "100 g başına" : {
-      "comment" : "Custom food form section header: nutrition per 100 g."
+    "100 g başına": {
+      "comment": "Custom food form section header: nutrition per 100 g."
     },
-    "Ad" : {
-      "comment" : "Quick kcal name field label."
+    "Ad": {
+      "comment": "Quick kcal name field label."
     },
-    "Adsız ürün" : {
-      "comment" : "Product card title when Open Food Facts has no name."
+    "Adsız ürün": {
+      "comment": "Product card title when Open Food Facts has no name."
     },
-    "Aktivite" : {
-      "comment" : "Onboarding step title: activity level."
+    "Aktivite": {
+      "comment": "Onboarding step title: activity level."
     },
-    "Al" : {
-      "comment" : "Goal segment: gain weight."
+    "Al": {
+      "comment": "Goal segment: gain weight."
     },
-    "Antrenman" : {
-      "comment" : "Tab title and navigation title of the workout screen."
+    "Antrenman": {
+      "comment": "Tab title and navigation title of the workout screen."
     },
-    "Antrenman bitirilsin mi?" : {
-      "comment" : "Active session."
+    "Antrenman bitirilsin mi?": {
+      "comment": "Active session."
     },
-    "Antrenmanı sil" : {
-      "comment" : "Active session."
+    "Antrenmanı sil": {
+      "comment": "Active session."
     },
-    "Ara" : {
-      "comment" : "Manual barcode entry button."
+    "Ara": {
+      "comment": "Manual barcode entry button."
     },
-    "Arka bacak" : {
-      "comment" : "Muscle group name (exercise picker, session header)."
+    "Arka bacak": {
+      "comment": "Muscle group name (exercise picker, session header)."
     },
-    "Ayarları aç" : {
-      "comment" : "Button that opens the app's Settings page."
+    "Ayarları aç": {
+      "comment": "Button that opens the app's Settings page."
     },
-    "Aşırı aktif" : {
-      "comment" : "Activity level."
+    "Aşırı aktif": {
+      "comment": "Activity level."
     },
-    "Barbell" : {
-      "comment" : "Equipment name."
+    "Barbell": {
+      "comment": "Equipment name."
     },
-    "Barkod" : {
-      "comment" : "Custom food form: read-only barcode row label."
+    "Barkod": {
+      "comment": "Add sheet shortcut: scan a barcode."
     },
-    "Barkod numarası" : {
-      "comment" : "Manual barcode field placeholder."
+    "Barkod numarası": {
+      "comment": "Manual barcode field placeholder."
     },
-    "Barkod" : {
-      "comment" : "Add sheet shortcut: scan a barcode."
+    "Barkod tara": {
+      "comment": "Add sheet action row and barcode scanner title."
     },
-    "Barkod tara" : {
-      "comment" : "Add sheet action row and barcode scanner title."
+    "Barkod: %@": {
+      "comment": "Product card not-found description with the barcode number."
     },
-    "Barkod: %@" : {
-      "comment" : "Product card not-found description with the barcode number."
+    "Barkodu elle gir": {
+      "comment": "Scanner button: type the barcode instead of scanning."
     },
-    "Barkodu elle gir" : {
-      "comment" : "Scanner button: type the barcode instead of scanning."
+    "Barkodu kameraya hizala.": {
+      "comment": "Scanner hint over the camera view."
     },
-    "Barkodu kameraya hizala." : {
-      "comment" : "Scanner hint over the camera view."
+    "Barkodu okumak için kameraya izin ver. İstersen barkodu elle de girebilirsin.": {
+      "comment": "Scanner state message when camera permission is denied."
     },
-    "Barkodu okumak için kameraya izin ver. İstersen barkodu elle de girebilirsin." : {
-      "comment" : "Scanner state message when camera permission is denied."
+    "Bazal metabolizma hızını hesaplamak için kullanılır (Mifflin-St Jeor denklemi).": {
+      "comment": "Footnote under the sex options."
     },
-    "Bazal metabolizma hızını hesaplamak için kullanılır (Mifflin-St Jeor denklemi)." : {
-      "comment" : "Footnote under the sex options."
+    "Bağlantı kurulamadı": {
+      "comment": "Product card title when the lookup failed (offline, timeout)."
     },
-    "Bağlantı kurulamadı" : {
-      "comment" : "Product card title when the lookup failed (offline, timeout)."
+    "Başla": {
+      "comment": "Primary button of the last onboarding step; saves the profile."
     },
-    "Başla" : {
-      "comment" : "Primary button of the last onboarding step; saves the profile."
+    "Besin değerleri eksik": {
+      "comment": "Product card: Open Food Facts has no calorie value."
     },
-    "Besin değerleri eksik" : {
-      "comment" : "Product card: Open Food Facts has no calorie value."
+    "Bilgilerin kaydedilirken bir hata oluştu. Tekrar dene.": {
+      "comment": "Alert message when saving fails."
     },
-    "Bilgilerin kaydedilirken bir hata oluştu. Tekrar dene." : {
-      "comment" : "Alert message when saving fails."
+    "Biseps": {
+      "comment": "Muscle group name (exercise picker, session header)."
     },
-    "Biseps" : {
-      "comment" : "Muscle group name (exercise picker, session header)."
+    "Bitir": {
+      "comment": "Active session."
     },
-    "Bitir" : {
-      "comment" : "Active session."
+    "Bitti": {
+      "comment": "Program editor."
     },
-    "Bitti" : {
-      "comment" : "Program editor."
+    "Boy": {
+      "comment": "Wheel picker label: height."
     },
-    "Boy" : {
-      "comment" : "Wheel picker label: height."
+    "Boş antrenman başlat": {
+      "comment": "Workout tab."
     },
-    "Boş antrenman başlat" : {
-      "comment" : "Workout tab."
+    "Bu cihazda kamera yok. Barkodu elle girebilirsin.": {
+      "comment": "Scanner state message when the device has no camera."
     },
-    "Bu cihazda kamera yok. Barkodu elle girebilirsin." : {
-      "comment" : "Scanner state message when the device has no camera."
+    "Bu hedef, genel olarak önerilen en düşük alımın ya da bazal metabolizma hızının altında. İstersen yine de kullanabilirsin.": {
+      "comment": "Floor warning footnote (never red, never blocks)."
     },
-    "Bu hedef, genel olarak önerilen en düşük alımın ya da bazal metabolizma hızının altında. İstersen yine de kullanabilirsin." : {
-      "comment" : "Floor warning footnote (never red, never blocks)."
+    "Bu özel yemek bu barkoda bağlanır.": {
+      "comment": "Custom food form footer under the barcode row."
     },
-    "Bu özel yemek bu barkoda bağlanır." : {
-      "comment" : "Custom food form footer under the barcode row."
+    "Bu ürün bulunamadı": {
+      "comment": "Product card title for an unknown barcode."
     },
-    "Bu ürün bulunamadı" : {
-      "comment" : "Product card title for an unknown barcode."
+    "Bu ürünün kalori bilgisi Open Food Facts'te yok. Değerleri kendin girerek ekleyebilirsin.": {
+      "comment": "Product card explanation for an incomplete product."
     },
-    "Bu ürünün kalori bilgisi Open Food Facts'te yok. Değerleri kendin girerek ekleyebilirsin." : {
-      "comment" : "Product card explanation for an incomplete product."
+    "Bugün": {
+      "comment": "Tab title and navigation title of the today dashboard."
     },
-    "Bugün" : {
-      "comment" : "Tab title and navigation title of the today dashboard."
+    "Bugün yediklerin": {
+      "comment": "Today tab section header for the day's entries."
     },
-    "Bugün yediklerin" : {
-      "comment" : "Today tab section header for the day's entries."
+    "Cinsiyet": {
+      "comment": "Onboarding step title: sex."
     },
-    "Cinsiyet" : {
-      "comment" : "Onboarding step title: sex."
+    "Devam": {
+      "comment": "Primary button of onboarding steps 1-5."
     },
-    "Devam" : {
-      "comment" : "Primary button of onboarding steps 1-5."
+    "Devam eden antrenman": {
+      "comment": "Workout tab."
     },
-    "Devam eden antrenman" : {
-      "comment" : "Workout tab."
+    "Devam eden antrenmana dön": {
+      "comment": "Workout tab."
     },
-    "Devam eden antrenmana dön" : {
-      "comment" : "Workout tab."
+    "Devam eden bir antrenman var": {
+      "comment": "Workout tab."
     },
-    "Devam eden bir antrenman var" : {
-      "comment" : "Workout tab."
+    "Devam et": {
+      "comment": "Active session."
     },
-    "Devam et" : {
-      "comment" : "Active session."
+    "Değerlere dokunarak düzenleyebilirsin.": {
+      "comment": "Hint under the targets."
     },
-    "Değerlere dokunarak düzenleyebilirsin." : {
-      "comment" : "Hint under the targets."
+    "Dinlenme": {
+      "comment": "Program editor."
     },
-    "Dinlenme" : {
-      "comment" : "Program editor."
+    "Dinlenme bitti": {
+      "comment": "Local notification title when the rest timer ends (Live Activity)."
     },
-    "Dinlenme bitti" : {
-      "comment" : "Local notification title when the rest timer ends (Live Activity)."
+    "Direnç bandı": {
+      "comment": "Equipment name."
     },
-    "Direnç bandı" : {
-      "comment" : "Equipment name."
+    "Diğer": {
+      "comment": "Equipment name."
     },
-    "Diğer" : {
-      "comment" : "Equipment name."
+    "Doğum yılı": {
+      "comment": "Wheel picker label."
     },
-    "Doğum yılı" : {
-      "comment" : "Wheel picker label."
+    "Doğum yılı ve boy": {
+      "comment": "Onboarding step title: birth year and height."
     },
-    "Doğum yılı ve boy" : {
-      "comment" : "Onboarding step title: birth year and height."
+    "Dumbbell": {
+      "comment": "Equipment name."
     },
-    "Dumbbell" : {
-      "comment" : "Equipment name."
+    "Dünkü %lld kayıt bugüne eklenecek.": {
+      "comment": "Copy yesterday confirmation message; the number is yesterday's entry count."
     },
-    "Dünkü %lld kayıt bugüne eklenecek." : {
-      "comment" : "Copy yesterday confirmation message; the number is yesterday's entry count."
+    "Dünü kopyala": {
+      "comment": "Copy yesterday's entries: add sheet row, Today empty state button and confirmation title."
     },
-    "Dünü kopyala" : {
-      "comment" : "Copy yesterday's entries: add sheet row, Today empty state button and confirmation title."
+    "Düzenle": {
+      "comment": "Workout tab."
     },
-    "Düzenle" : {
-      "comment" : "Workout tab."
+    "Düzenleyerek ekle": {
+      "comment": "Product card button: open the custom food form with known values."
     },
-    "Düzenleyerek ekle" : {
-      "comment" : "Product card button: open the custom food form with known values."
+    "Egzersiz": {
+      "comment": "Session summary."
     },
-    "Egzersiz" : {
-      "comment" : "Session summary."
+    "Egzersiz adı": {
+      "comment": "Exercise picker."
     },
-    "Egzersiz adı" : {
-      "comment" : "Exercise picker."
+    "Egzersiz ara": {
+      "comment": "Exercise picker."
     },
-    "Egzersiz ara" : {
-      "comment" : "Exercise picker."
+    "Egzersiz ekle": {
+      "comment": "Exercise picker."
     },
-    "Egzersiz ekle" : {
-      "comment" : "Exercise picker."
+    "Egzersiz seçenekleri": {
+      "comment": "Active session."
     },
-    "Egzersiz seçenekleri" : {
-      "comment" : "Active session."
+    "Egzersizi sil": {
+      "comment": "Active session."
     },
-    "Egzersizi sil" : {
-      "comment" : "Active session."
+    "Egzersizler": {
+      "comment": "Program editor."
     },
-    "Egzersizler" : {
-      "comment" : "Program editor."
+    "Ekipman": {
+      "comment": "Exercise picker."
     },
-    "Ekipman" : {
-      "comment" : "Exercise picker."
+    "Ekle": {
+      "comment": "Search-role tab that opens the add sheet; add sheet title."
     },
-    "Ekle" : {
-      "comment" : "Search-role tab that opens the add sheet; add sheet title."
+    "En yüksek ağırlık": {
+      "comment": "Personal record kind."
     },
-    "En yüksek ağırlık" : {
-      "comment" : "Personal record kind."
+    "Enerji": {
+      "comment": "Session summary."
     },
-    "Enerji" : {
-      "comment" : "Session summary."
+    "Erkek": {
+      "comment": "Sex option."
     },
-    "Erkek" : {
-      "comment" : "Sex option."
+    "Favoriler": {
+      "comment": "Add sheet section: favorite foods."
     },
-    "Favoriler" : {
-      "comment" : "Add sheet section: favorite foods."
+    "Favorilere ekle": {
+      "comment": "Entry context menu action."
     },
-    "Favorilere ekle" : {
-      "comment" : "Entry context menu action."
+    "Fiziksel iş ve düzenli antrenman": {
+      "comment": "Activity level description."
     },
-    "Fiziksel iş ve düzenli antrenman" : {
-      "comment" : "Activity level description."
+    "Geç": {
+      "comment": "Rest timer button: skip the rest."
     },
-    "Geç" : {
-      "comment" : "Rest timer button: skip the rest."
+    "Geçmiş": {
+      "comment": "Workout tab."
     },
-    "Geçmiş" : {
-      "comment" : "Workout tab."
+    "Geçmiş antrenmanlar silinmez.": {
+      "comment": "Workout tab."
     },
-    "Geçmiş antrenmanlar silinmez." : {
-      "comment" : "Workout tab."
+    "Göğüs": {
+      "comment": "Muscle group name (exercise picker, session header)."
     },
-    "Göğüs" : {
-      "comment" : "Muscle group name (exercise picker, session header)."
+    "Gün %lld": {
+      "comment": "Program editor."
     },
-    "Gün %lld" : {
-      "comment" : "Program editor."
+    "Gün adı": {
+      "comment": "Program editor."
     },
-    "Gün adı" : {
-      "comment" : "Program editor."
+    "Gün ekle": {
+      "comment": "Program editor."
     },
-    "Gün ekle" : {
-      "comment" : "Program editor."
+    "Günler": {
+      "comment": "Program editor."
     },
-    "Günler" : {
-      "comment" : "Program editor."
+    "Günlük hedefin, harcadığın enerjiye eşit olur.": {
+      "comment": "Footnote shown for the maintain goal."
     },
-    "Günlük hedefin, harcadığın enerjiye eşit olur." : {
-      "comment" : "Footnote shown for the maintain goal."
+    "Günlük hedefini ve protein miktarını hesaplamak için kullanılır.": {
+      "comment": "Footnote under the weight keypad."
     },
-    "Günlük hedefini ve protein miktarını hesaplamak için kullanılır." : {
-      "comment" : "Footnote under the weight keypad."
+    "Hacim": {
+      "comment": "Session summary."
     },
-    "Hacim" : {
-      "comment" : "Session summary."
+    "Hafif aktif": {
+      "comment": "Activity level."
     },
-    "Hafif aktif" : {
-      "comment" : "Activity level."
+    "Haftada 1-3 gün hafif egzersiz": {
+      "comment": "Activity level description."
     },
-    "Haftada 1-3 gün hafif egzersiz" : {
-      "comment" : "Activity level description."
+    "Haftada 3-5 gün egzersiz": {
+      "comment": "Activity level description."
     },
-    "Haftada 3-5 gün egzersiz" : {
-      "comment" : "Activity level description."
+    "Haftada 6-7 gün yoğun egzersiz": {
+      "comment": "Activity level description."
     },
-    "Haftada 6-7 gün yoğun egzersiz" : {
-      "comment" : "Activity level description."
+    "Haftalık en fazla %@ kg önerilir": {
+      "comment": "Footnote when the chosen rate exceeds 1 % of body weight per week."
     },
-    "Haftalık en fazla %@ kg önerilir" : {
-      "comment" : "Footnote when the chosen rate exceeds 1 % of body weight per week."
+    "Haftalık hız": {
+      "comment": "Section header of the weekly rate chips."
     },
-    "Haftalık hız" : {
-      "comment" : "Section header of the weekly rate chips."
+    "Hareketsiz": {
+      "comment": "Activity level."
     },
-    "Hareketsiz" : {
-      "comment" : "Activity level."
+    "Hedef": {
+      "comment": "Onboarding step title and segmented control: weight goal."
     },
-    "Hedef" : {
-      "comment" : "Onboarding step title and segmented control: weight goal."
+    "Hedefler": {
+      "comment": "Goal editor title."
     },
-    "Hedefler" : {
-      "comment" : "Goal editor title."
+    "Hedeflerin": {
+      "comment": "Onboarding step title: computed targets."
     },
-    "Hedeflerin" : {
-      "comment" : "Onboarding step title: computed targets."
+    "Henüz bir şey eklemedin.": {
+      "comment": "Today tab empty state."
     },
-    "Henüz bir şey eklemedin." : {
-      "comment" : "Today tab empty state."
+    "Hiç set tamamlanmadı": {
+      "comment": "Active session."
     },
-    "Hiç set tamamlanmadı" : {
-      "comment" : "Active session."
+    "Hızlı kcal": {
+      "comment": "Quick calorie entry: add sheet row, screen title and default entry name."
     },
-    "Hızlı kcal" : {
-      "comment" : "Quick calorie entry: add sheet row, screen title and default entry name."
+    "Kablo": {
+      "comment": "Equipment name."
     },
-    "Kablo" : {
-      "comment" : "Equipment name."
+    "Kadın": {
+      "comment": "Sex option."
     },
-    "Kadın" : {
-      "comment" : "Sex option."
+    "Kalf": {
+      "comment": "Muscle group name (exercise picker, session header)."
     },
-    "Kalf" : {
-      "comment" : "Muscle group name (exercise picker, session header)."
+    "Kalori": {
+      "comment": "Target name."
     },
-    "Kalori" : {
-      "comment" : "Target name."
+    "Kalça": {
+      "comment": "Muscle group name (exercise picker, session header)."
     },
-    "Kalça" : {
-      "comment" : "Muscle group name (exercise picker, session header)."
+    "Kamera erişimi kapalı": {
+      "comment": "Scanner state title when camera permission is denied."
     },
-    "Kamera erişimi kapalı" : {
-      "comment" : "Scanner state title when camera permission is denied."
+    "Kamera kullanılamıyor": {
+      "comment": "Scanner state title when the device has no camera."
     },
-    "Kamera kullanılamıyor" : {
-      "comment" : "Scanner state title when the device has no camera."
+    "Karbonhidrat": {
+      "comment": "Macro name (carbohydrate)."
     },
-    "Karbonhidrat" : {
-      "comment" : "Macro name (carbohydrate)."
+    "Kardiyo": {
+      "comment": "Muscle group name (exercise picker, session header)."
     },
-    "Kardiyo" : {
-      "comment" : "Muscle group name (exercise picker, session header)."
+    "Karın": {
+      "comment": "Muscle group name (exercise picker, session header)."
     },
-    "Karın" : {
-      "comment" : "Muscle group name (exercise picker, session header)."
+    "Kas grubu": {
+      "comment": "Exercise picker."
     },
-    "Kas grubu" : {
-      "comment" : "Exercise picker."
+    "Kaydedilemedi": {
+      "comment": "Alert title when saving fails."
     },
-    "Kaydedilemedi" : {
-      "comment" : "Alert title when saving fails."
+    "Kaydet": {
+      "comment": "Save button of the goal editor."
     },
-    "Kaydet" : {
-      "comment" : "Save button of the goal editor."
+    "Kettlebell": {
+      "comment": "Equipment name."
     },
-    "Kettlebell" : {
-      "comment" : "Equipment name."
+    "Kilo": {
+      "comment": "Onboarding step title: body weight."
     },
-    "Kilo" : {
-      "comment" : "Onboarding step title: body weight."
+    "Kopyala": {
+      "comment": "Confirmation button of copy yesterday."
     },
-    "Kopyala" : {
-      "comment" : "Confirmation button of copy yesterday."
+    "Koru": {
+      "comment": "Goal segment: maintain weight."
     },
-    "Koru" : {
-      "comment" : "Goal segment: maintain weight."
+    "Küçült": {
+      "comment": "Active session."
     },
-    "Küçült" : {
-      "comment" : "Active session."
+    "Makine": {
+      "comment": "Equipment name."
     },
-    "Makine" : {
-      "comment" : "Equipment name."
+    "Masa başı iş, çok az egzersiz": {
+      "comment": "Activity level description."
     },
-    "Masa başı iş, çok az egzersiz" : {
-      "comment" : "Activity level description."
+    "Mevcut antrenmanı bitir ve başlat": {
+      "comment": "Workout tab."
     },
-    "Mevcut antrenmanı bitir ve başlat" : {
-      "comment" : "Workout tab."
+    "Omuz": {
+      "comment": "Muscle group name (exercise picker, session header)."
     },
-    "Omuz" : {
-      "comment" : "Muscle group name (exercise picker, session header)."
+    "Orta aktif": {
+      "comment": "Activity level."
     },
-    "Orta aktif" : {
-      "comment" : "Activity level."
+    "Porsiyon": {
+      "comment": "Product card serving row label."
     },
-    "Porsiyon" : {
-      "comment" : "Product card serving row label."
+    "Porsiyon (g)": {
+      "comment": "Custom food form: serving weight field."
     },
-    "Porsiyon (g)" : {
-      "comment" : "Custom food form: serving weight field."
+    "Porsiyon (isteğe bağlı)": {
+      "comment": "Custom food form section header."
     },
-    "Porsiyon (isteğe bağlı)" : {
-      "comment" : "Custom food form section header."
+    "Porsiyon adı": {
+      "comment": "Custom food form: serving label field."
     },
-    "Porsiyon adı" : {
-      "comment" : "Custom food form: serving label field."
+    "Program adı": {
+      "comment": "Program editor."
     },
-    "Program adı" : {
-      "comment" : "Program editor."
+    "Program seçenekleri": {
+      "comment": "Workout tab."
     },
-    "Program seçenekleri" : {
-      "comment" : "Workout tab."
+    "Program silinsin mi?": {
+      "comment": "Workout tab."
     },
-    "Program silinsin mi?" : {
-      "comment" : "Workout tab."
+    "Programların": {
+      "comment": "Workout tab."
     },
-    "Programların" : {
-      "comment" : "Workout tab."
+    "Protein": {
+      "comment": "Macro name."
     },
-    "Protein" : {
-      "comment" : "Macro name."
+    "Rekorlar": {
+      "comment": "Session summary."
     },
-    "Rekorlar" : {
-      "comment" : "Session summary."
+    "Saat": {
+      "comment": "Entry editor time row."
     },
-    "Saat" : {
-      "comment" : "Entry editor time row."
+    "Set": {
+      "comment": "Column title in the workout set list: set number."
     },
-    "Set" : {
-      "comment" : "Column title in the workout set list: set number."
+    "Set ekle": {
+      "comment": "Active session."
     },
-    "Set ekle" : {
-      "comment" : "Active session."
+    "Set tamam": {
+      "comment": "Accessibility label of the set check button; Live Activity button."
     },
-    "Set tamam" : {
-      "comment" : "Accessibility label of the set check button; Live Activity button."
+    "Seçimin antrenmanlarını da kapsar.": {
+      "comment": "Footnote under the activity levels."
     },
-    "Seçimin antrenmanlarını da kapsar." : {
-      "comment" : "Footnote under the activity levels."
+    "Sil": {
+      "comment": "Accessibility label of the keypad delete key."
     },
-    "Sil" : {
-      "comment" : "Accessibility label of the keypad delete key."
+    "Son 28 gün: %lld tartı, %lld kayıtlı gün": {
+      "comment": "Progress: data basis of the TDEE estimate."
     },
-    "Son 28 gün: %lld tartı, %lld kayıtlı gün" : {
-      "comment" : "Progress: data basis of the TDEE estimate."
+    "Son eklenenler": {
+      "comment": "Add sheet section: recently logged foods."
     },
-    "Son eklenenler" : {
-      "comment" : "Add sheet section: recently logged foods."
+    "Süre": {
+      "comment": "Session summary."
     },
-    "Süre" : {
-      "comment" : "Session summary."
+    "Sıradaki: %@": {
+      "comment": "Local notification body when the rest timer ends: the name of the next exercise."
     },
-    "Sıradaki: %@" : {
-      "comment" : "Local notification body when the rest timer ends: the name of the next exercise."
+    "Sırt": {
+      "comment": "Muscle group name (exercise picker, session header)."
     },
-    "Sırt" : {
-      "comment" : "Muscle group name (exercise picker, session header)."
+    "Şu an: %lld gün, %lld tartı, %lld kayıtlı gün": {
+      "comment": "Progress: current data counts (span days, weigh-ins, logged days)."
     },
-    "Şu an: %lld gün, %lld tartı, %lld kayıtlı gün" : {
-      "comment" : "Progress: current data counts (span days, weigh-ins, logged days)."
+    "Tahmin için en az 14 gün, 10 tartı ve 10 kayıtlı gün gerekli.": {
+      "comment": "Progress: TDEE estimate needs more data."
     },
-    "Tahmin için en az 14 gün, 10 tartı ve 10 kayıtlı gün gerekli." : {
-      "comment" : "Progress: TDEE estimate needs more data."
+    "Tahmini 1TM": {
+      "comment": "Personal record kind."
     },
-    "Tahmini 1TM" : {
-      "comment" : "Personal record kind."
+    "Tahmini 1TM grafiği": {
+      "comment": "Progress: accessibility label of the e1RM chart."
     },
-    "Tahmini 1TM grafiği" : {
-      "comment" : "Progress: accessibility label of the e1RM chart."
+    "Tahmini TDEE": {
+      "comment": "Progress: estimated total daily energy expenditure row label."
     },
-    "Tahmini TDEE" : {
-      "comment" : "Progress: estimated total daily energy expenditure row label."
+    "Tamam": {
+      "comment": "Confirm button."
     },
-    "Tamam" : {
-      "comment" : "Confirm button."
+    "Tamamlanan set": {
+      "comment": "Session summary."
     },
-    "Tamamlanan set" : {
-      "comment" : "Session summary."
+    "Tamamlanmayan setler silinir.": {
+      "comment": "Active session."
     },
-    "Tamamlanmayan setler silinir." : {
-      "comment" : "Active session."
+    "Tarih": {
+      "comment": "Weight entry sheet: date row."
     },
-    "Tarih" : {
-      "comment" : "Weight entry sheet: date row."
+    "Tekrar": {
+      "comment": "Column title in the workout set list: repetitions."
     },
-    "Tekrar" : {
-      "comment" : "Column title in the workout set list: repetitions."
+    "Tekrar dene": {
+      "comment": "Product card button: repeat the failed lookup."
     },
-    "Tekrar dene" : {
-      "comment" : "Product card button: repeat the failed lookup."
+    "Tekrar tara": {
+      "comment": "Product card button: go back to the scanner."
     },
-    "Tekrar tara" : {
-      "comment" : "Product card button: go back to the scanner."
+    "Triseps": {
+      "comment": "Muscle group name (exercise picker, session header)."
     },
-    "Triseps" : {
-      "comment" : "Muscle group name (exercise picker, session header)."
+    "Tüm vücut": {
+      "comment": "Muscle group name (exercise picker, session header)."
     },
-    "Tüm vücut" : {
-      "comment" : "Muscle group name (exercise picker, session header)."
+    "Tümü": {
+      "comment": "Exercise picker."
     },
-    "Tümü" : {
-      "comment" : "Exercise picker."
+    "Vazgeç": {
+      "comment": "Cancel button."
     },
-    "Vazgeç" : {
-      "comment" : "Cancel button."
+    "Ver": {
+      "comment": "Goal segment: lose weight."
     },
-    "Ver" : {
-      "comment" : "Goal segment: lose weight."
+    "Veri: Open Food Facts (ODbL)": {
+      "comment": "Product card data attribution line."
     },
-    "Veri: Open Food Facts (ODbL)" : {
-      "comment" : "Product card data attribution line."
+    "Vücut ağırlığı": {
+      "comment": "Equipment name."
     },
-    "Vücut ağırlığı" : {
-      "comment" : "Equipment name."
+    "Yağ": {
+      "comment": "Macro name (fat)."
     },
-    "Yağ" : {
-      "comment" : "Macro name (fat)."
+    "Yemek adı": {
+      "comment": "Custom food form: name field."
     },
-    "Yemek adı" : {
-      "comment" : "Custom food form: name field."
+    "Yemek ara": {
+      "comment": "Add sheet search field prompt."
     },
-    "Yemek ara" : {
-      "comment" : "Add sheet search field prompt."
+    "Yeni program": {
+      "comment": "Program editor."
     },
-    "Yeni program" : {
-      "comment" : "Program editor."
+    "g": {
+      "comment": "Unit: grams."
     },
-    "g" : {
-      "comment" : "Unit: grams."
+    "kcal": {
+      "comment": "Unit in the target edit sheet."
     },
-    "kcal" : {
-      "comment" : "Unit in the target edit sheet."
+    "kcal / gün": {
+      "comment": "Caption under the hero calorie target."
     },
-    "kcal / gün" : {
-      "comment" : "Caption under the hero calorie target."
+    "kcal fazla": {
+      "comment": "Calorie ring center caption under the kcal-over-target number (shown in secondary color, never red)."
     },
-    "kcal fazla" : {
-      "comment" : "Calorie ring center caption under the kcal-over-target number (shown in secondary color, never red)."
+    "kcal kaldı": {
+      "comment": "Calorie ring center caption under the remaining kcal number."
     },
-    "kcal kaldı" : {
-      "comment" : "Calorie ring center caption under the remaining kcal number."
+    "kg": {
+      "comment": "Column title in the workout set list: weight in kilograms."
     },
-    "kg" : {
-      "comment" : "Column title in the workout set list: weight in kilograms."
+    "porsiyon": {
+      "comment": "Serving name used for a scanned product's serving (lowercase, shown as '1 porsiyon')."
     },
-    "porsiyon" : {
-      "comment" : "Serving name used for a scanned product's serving (lowercase, shown as '1 porsiyon')."
+    "Çok aktif": {
+      "comment": "Activity level."
     },
-    "Çok aktif" : {
-      "comment" : "Activity level."
+    "Ön bacak": {
+      "comment": "Muscle group name (exercise picker, session header)."
     },
-    "Ön bacak" : {
-      "comment" : "Muscle group name (exercise picker, session header)."
+    "Ön kol": {
+      "comment": "Muscle group name (exercise picker, session header)."
     },
-    "Ön kol" : {
-      "comment" : "Muscle group name (exercise picker, session header)."
+    "Önceki: %@ × %lld": {
+      "comment": "Active session."
     },
-    "Önceki: %@ × %lld" : {
-      "comment" : "Active session."
+    "Örnek: 1 kase = 200 g.": {
+      "comment": "Custom food form footer."
     },
-    "Örnek: 1 kase = 200 g." : {
-      "comment" : "Custom food form footer."
+    "Özel egzersiz": {
+      "comment": "Exercise picker."
     },
-    "Özel egzersiz" : {
-      "comment" : "Exercise picker."
+    "Özel": {
+      "comment": "Add sheet shortcut: create a custom food."
     },
-    "Özel" : {
-      "comment" : "Add sheet shortcut: create a custom food."
+    "Dünkü %@ öğününü ekle (%lld)": {
+      "comment": "Add sheet suggestion: meal name and entry count."
     },
-    "Dünkü %@ öğününü ekle (%lld)" : {
-      "comment" : "Add sheet suggestion: meal name and entry count."
+    "%@ azalt": {
+      "comment": "VoiceOver: decrease the value of a set field (kg or reps)."
     },
-    "%@ azalt" : {
-      "comment" : "VoiceOver: decrease the value of a set field (kg or reps)."
+    "%@ artır": {
+      "comment": "VoiceOver: increase the value of a set field (kg or reps)."
     },
-    "%@ artır" : {
-      "comment" : "VoiceOver: increase the value of a set field (kg or reps)."
+    "%@, tamamlandı": {
+      "comment": "VoiceOver: a finished exercise folded into one line; argument is the exercise name."
     },
-    "%@, tamamlandı" : {
-      "comment" : "VoiceOver: a finished exercise folded into one line; argument is the exercise name."
+    "Tekrar ekle": {
+      "comment": "Today row swipe action: log the same food again now."
     },
-    "Tekrar ekle" : {
-      "comment" : "Today row swipe action: log the same food again now."
+    "Son porsiyonla ekle": {
+      "comment": "VoiceOver label of the plus button that logs a food with its last portion."
     },
-    "Son porsiyonla ekle" : {
-      "comment" : "VoiceOver label of the plus button that logs a food with its last portion."
+    "Özel yemek": {
+      "comment": "Add sheet action row and custom food form title."
     },
-    "Özel yemek" : {
-      "comment" : "Add sheet action row and custom food form title."
+    "Özel yemek olarak ekle": {
+      "comment": "Product card button: create a custom food for an unknown barcode."
     },
-    "Özel yemek olarak ekle" : {
-      "comment" : "Product card button: create a custom food for an unknown barcode."
+    "Özet": {
+      "comment": "Session summary."
     },
-    "Özet" : {
-      "comment" : "Session summary."
+    "Ürün": {
+      "comment": "Product card navigation title."
     },
-    "Ürün" : {
-      "comment" : "Product card navigation title."
+    "Ürün aranıyor": {
+      "comment": "Product card loading text."
     },
-    "Ürün aranıyor" : {
-      "comment" : "Product card loading text."
+    "İlerleme": {
+      "comment": "Tab title and navigation title of the progress screen."
     },
-    "İlerleme" : {
-      "comment" : "Tab title and navigation title of the progress screen."
+    "İnternet bağlantını kontrol edip tekrar dene.": {
+      "comment": "Product card error description."
     },
-    "İnternet bağlantını kontrol edip tekrar dene." : {
-      "comment" : "Product card error description."
+    "Şablondan başla": {
+      "comment": "Workout tab."
     },
-    "Şablondan başla" : {
-      "comment" : "Workout tab."
+    "Şablonlar": {
+      "comment": "Workout tab."
     },
-    "Şablonlar" : {
-      "comment" : "Workout tab."
+    "−15 sn": {
+      "comment": "Rest timer button: subtract 15 seconds."
     },
-    "−15 sn" : {
-      "comment" : "Rest timer button: subtract 15 seconds."
+    "iCloud eşitleme": {
+      "comment": "Settings."
     },
-    "iCloud eşitleme" : {
-      "comment" : "Settings."
+    "Değişiklik uygulamayı kapatıp açınca geçerli olur.": {
+      "comment": "Settings."
     },
-    "Değişiklik uygulamayı kapatıp açınca geçerli olur." : {
-      "comment" : "Settings."
+    "Öğünlerin, antrenmanların ve hedeflerin kendi iCloud hesabında saklanır ve cihazların arasında eşitlenir. Sağlık verileri hiçbir zaman eşitlenmez.": {
+      "comment": "Settings."
     },
-    "Öğünlerin, antrenmanların ve hedeflerin kendi iCloud hesabında saklanır ve cihazların arasında eşitlenir. Sağlık verileri hiçbir zaman eşitlenmez." : {
-      "comment" : "Settings."
+    "Sağlık izinlerini Sağlık uygulamasında Profil > Uygulamalar > UnFat bölümünden değiştirebilirsin.": {
+      "comment": "Settings."
     },
-    "Sağlık izinlerini Sağlık uygulamasında Profil > Uygulamalar > UnFat bölümünden değiştirebilirsin." : {
-      "comment" : "Settings."
+    "Hakkında": {
+      "comment": "Settings."
     },
-    "Hakkında" : {
-      "comment" : "Settings."
+    "Yöntem ve uyarı": {
+      "comment": "Settings."
     },
-    "Yöntem ve uyarı" : {
-      "comment" : "Settings."
+    "Kaynaklar ve lisanslar": {
+      "comment": "Settings."
     },
-    "Kaynaklar ve lisanslar" : {
-      "comment" : "Settings."
+    "Gizlilik politikası": {
+      "comment": "Settings."
     },
-    "Gizlilik politikası" : {
-      "comment" : "Settings."
+    "Sürüm": {
+      "comment": "Settings."
     },
-    "Sürüm" : {
-      "comment" : "Settings."
+    "Ayarlar": {
+      "comment": "Settings."
     },
-    "Ayarlar" : {
-      "comment" : "Settings."
+    "Ayarlar'ı aç": {
+      "comment": "Settings."
     },
-    "Ayarlar'ı aç" : {
-      "comment" : "Settings."
+    "UnFat bir tıbbi cihaz değildir ve tıbbi tavsiye vermez. Hesaplanan değerler nüfus ortalamalarına dayanan tahminlerdir. Hamileysen, emziriyorsan, 18 yaşından küçüksen, bir hastalığın veya yeme bozukluğu geçmişin varsa hedef belirlemeden önce bir doktora ya da diyetisyene danış.": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "UnFat bir tıbbi cihaz değildir ve tıbbi tavsiye vermez. Hesaplanan değerler nüfus ortalamalarına dayanan tahminlerdir. Hamileysen, emziriyorsan, 18 yaşından küçüksen, bir hastalığın veya yeme bozukluğu geçmişin varsa hedef belirlemeden önce bir doktora ya da diyetisyene danış." : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "Uyarı": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "Uyarı" : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "Bazal metabolizma": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "Bazal metabolizma" : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "Mifflin-St Jeor denklemi: 10 × kilo + 6,25 × boy − 5 × yaş, erkekte +5, kadında −161.": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "Mifflin-St Jeor denklemi: 10 × kilo + 6,25 × boy − 5 × yaş, erkekte +5, kadında −161." : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "Günlük harcama": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "Günlük harcama" : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "Bazal metabolizma × seçtiğin aktivite düzeyinin katsayısı.": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "Bazal metabolizma × seçtiğin aktivite düzeyinin katsayısı." : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "Kalori hedefi": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "Kalori hedefi" : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "1 kg vücut ağırlığı yaklaşık 7.700 kcal sayılır. Haftalık hedef hız, vücut ağırlığının en fazla yüzde 1'i olacak şekilde günlük açığa ya da fazlaya çevrilir.": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "1 kg vücut ağırlığı yaklaşık 7.700 kcal sayılır. Haftalık hedef hız, vücut ağırlığının en fazla yüzde 1'i olacak şekilde günlük açığa ya da fazlaya çevrilir." : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "Alt sınır uyarısı": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "Alt sınır uyarısı" : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "Hedef kadınlarda 1.200, erkeklerde 1.500 kcal'nin ya da bazal metabolizmanın altına düşerse uyarı gösterilir.": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "Hedef kadınlarda 1.200, erkeklerde 1.500 kcal'nin ya da bazal metabolizmanın altına düşerse uyarı gösterilir." : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "Eğilim kilosu": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "Eğilim kilosu" : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "Günlük tartı dalgalanmalarını yumuşatmak için üstel hareketli ortalama (α = 0,1, yaklaşık 10 gün).": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "Günlük tartı dalgalanmalarını yumuşatmak için üstel hareketli ortalama (α = 0,1, yaklaşık 10 gün)." : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "Uyarlanan harcama": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "Uyarlanan harcama" : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "En az 14 gün, 10 tartı ve 10 kayıtlı gün olunca: ortalama alım − eğilim değişimi × 7.700 / gün sayısı. Öneri haftada en fazla yüzde 15 değişir ve sen onaylamadan hedefin değişmez.": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "En az 14 gün, 10 tartı ve 10 kayıtlı gün olunca: ortalama alım − eğilim değişimi × 7.700 / gün sayısı. Öneri haftada en fazla yüzde 15 değişir ve sen onaylamadan hedefin değişmez." : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "Yakılan enerji": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "Yakılan enerji" : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "Net enerji: (MET − 1) × 3,5 × kilo / 200 × dakika. Dinlenme harcaması zaten günlük hesapta olduğu için çıkarılır. MET değerleri egzersiz türüne göre Compendium of Physical Activities'ten alınır.": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "Net enerji: (MET − 1) × 3,5 × kilo / 200 × dakika. Dinlenme harcaması zaten günlük hesapta olduğu için çıkarılır. MET değerleri egzersiz türüne göre Compendium of Physical Activities'ten alınır." : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "Tahmini 1 tekrar maksimum": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "Tahmini 1 tekrar maksimum" : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "Epley formülü: ağırlık × (1 + tekrar / 30). Yalnızca 10 ve altı tekrarlı setler için gösterilir.": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "Epley formülü: ağırlık × (1 + tekrar / 30). Yalnızca 10 ve altı tekrarlı setler için gösterilir." : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "Besin değerleri": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "Besin değerleri" : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "Hazır yemeklerin değerleri USDA FoodData Central'daki malzemelerden tarifle hesaplanır; barkodlu ürünler Open Food Facts'ten gelir. Gerçek değerler tarife, porsiyona ve markaya göre değişebilir.": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "Hazır yemeklerin değerleri USDA FoodData Central'daki malzemelerden tarifle hesaplanır; barkodlu ürünler Open Food Facts'ten gelir. Gerçek değerler tarife, porsiyona ve markaya göre değişebilir." : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "Open Food Facts": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "Open Food Facts" : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "Markalı ve barkodlu ürün verileri, Open Food Facts katkıcıları. Türkiye'de satılan ürünlerden türetilen veri tabanı uygulamayla birlikte gelir ve aynı lisansla (ODbL 1.0) github.com/YusufUzun03/unfat/tree/master/tools/off adresinde paylaşılır. İçerik Database Contents License 1.0.": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "Markalı ve barkodlu ürün verileri, Open Food Facts katkıcıları. Türkiye'de satılan ürünlerden türetilen veri tabanı uygulamayla birlikte gelir ve aynı lisansla (ODbL 1.0) github.com/YusufUzun03/unfat/tree/master/tools/off adresinde paylaşılır. İçerik Database Contents License 1.0." : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "USDA FoodData Central": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "USDA FoodData Central" : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "Malzeme besin değerleri, SR Legacy (Nisan 2018). Kamu malı (CC0 1.0).": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "Malzeme besin değerleri, SR Legacy (Nisan 2018). Kamu malı (CC0 1.0)." : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "free-exercise-db": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "free-exercise-db" : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "Egzersiz adları ve kas grupları. The Unlicense.": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "Egzersiz adları ve kas grupları. The Unlicense." : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "Compendium of Physical Activities": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "Compendium of Physical Activities" : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "Egzersizlerin MET değerleri (2024 Adult Compendium, Herrmann ve ark.).": {
+      "comment": "Settings: methodology or acknowledgements page."
     },
-    "Egzersizlerin MET değerleri (2024 Adult Compendium, Herrmann ve ark.)." : {
-      "comment" : "Settings: methodology or acknowledgements page."
+    "%lld kcal": {
+      "comment": "Settings: daily calorie target on the goals row, e.g. '1850 kcal'."
     },
-    "%lld kcal" : {
-      "comment" : "Settings: daily calorie target on the goals row, e.g. '1850 kcal'."
+    "1RM yüzdeleri": {},
+    "Adımlar free-exercise-db kaynağından, İngilizce.": {},
+    "Akşam": {},
+    "Ana kas": {},
+    "Antrenman istatistikleri": {},
+    "Ara öğün": {},
+    "Ay": {},
+    "Bar": {},
+    "Bardak": {},
+    "Bel": {},
+    "Beslenme geçmişi": {},
+    "Bir bardak azalt": {},
+    "Bir bardak ekle": {},
+    "Daha fazla": {},
+    "Değer": {},
+    "Egzersiz detayı": {},
+    "En çok yenenler": {},
+    "Fazla kilolu": {},
+    "Fotoğraf ekle": {},
+    "Fotoğraflar": {},
+    "Fotoğraflar yalnızca bu cihazda saklanır; iCloud'a veya başka bir yere gönderilmez.": {},
+    "Gelişim ve rekorlar": {},
+    "Gün": {},
+    "Günlük hedef": {},
+    "Hafta": {},
+    "Haftalık hacim (kg)": {},
+    "Haftalık hacim grafiği": {},
+    "Haftalık set": {},
+    "Hedef kilo": {},
+    "Hedefe": {},
+    "Hedefe uyum": {},
+    "Hedefini belirle": {},
+    "Henüz biten antrenman yok.": {},
+    "Henüz fotoğraf yok.": {},
+    "Henüz ölçü yok. İlk ölçünü ekleyince grafik burada görünür.": {},
+    "Her tarafa": {},
+    "Isınma setleri ekle": {},
+    "Kahvaltı": {},
+    "Kas dağılımı (30 gün)": {},
+    "Kas hacmi": {},
+    "Kayıtlar": {},
+    "Kol": {},
+    "Nasıl yapılır": {},
+    "Normal": {},
+    "Not": {},
+    "Obez": {},
+    "Ortalama alım": {},
+    "Ortalama kalori grafiği": {},
+    "Ortalama kcal": {},
+    "Plaka hesabı": {},
+    "Plakalar": {},
+    "RPE": {},
+    "Set türü": {},
+    "Son 30 günün hızıyla hedefe ulaşılamıyor. Hız hedefin yönünde değil ya da çok yavaş.": {},
+    "Son 7 gün": {},
+    "Son 7 gün, ısınma setleri hariç. Ana kas 1 set, yardımcı kas yarım set sayılır. Hedef: haftada 10–20 set.": {},
+    "Son 90 günde kayıtlı yemek yok.": {},
+    "Su": {},
+    "Süperset": {},
+    "Tahmin için en az bir tartı gerekir.": {},
+    "Temizle": {},
+    "Yardımcı kaslar": {},
+    "Yağ oranı": {},
+    "Zayıf": {},
+    "fazla": {},
+    "kaldı": {},
+    "Ölçü": {},
+    "Ölçü ekle": {},
+    "Ölçüler": {},
+    "Öğle": {},
+    "Öğünü değiştir": {},
+    "Şimdi": {},
+    "Strong / Hevy dosyası içe aktar": {
+      "comment": "Import button"
     },
-    "1RM yüzdeleri" : {},
-    "Adımlar free-exercise-db kaynağından, İngilizce." : {},
-    "Akşam" : {},
-    "Ana kas" : {},
-    "Antrenman istatistikleri" : {},
-    "Ara öğün" : {},
-    "Ay" : {},
-    "Bar" : {},
-    "Bardak" : {},
-    "Bel" : {},
-    "Beslenme geçmişi" : {},
-    "Bir bardak azalt" : {},
-    "Bir bardak ekle" : {},
-    "Daha fazla" : {},
-    "Değer" : {},
-    "Egzersiz detayı" : {},
-    "En çok yenenler" : {},
-    "Fazla kilolu" : {},
-    "Fotoğraf ekle" : {},
-    "Fotoğraflar" : {},
-    "Fotoğraflar yalnızca bu cihazda saklanır; iCloud'a veya başka bir yere gönderilmez." : {},
-    "Gelişim ve rekorlar" : {},
-    "Gün" : {},
-    "Günlük hedef" : {},
-    "Hafta" : {},
-    "Haftalık hacim (kg)" : {},
-    "Haftalık hacim grafiği" : {},
-    "Haftalık set" : {},
-    "Hedef kilo" : {},
-    "Hedefe" : {},
-    "Hedefe uyum" : {},
-    "Hedefini belirle" : {},
-    "Henüz biten antrenman yok." : {},
-    "Henüz fotoğraf yok." : {},
-    "Henüz ölçü yok. İlk ölçünü ekleyince grafik burada görünür." : {},
-    "Her tarafa" : {},
-    "Isınma setleri ekle" : {},
-    "Kahvaltı" : {},
-    "Kas dağılımı (30 gün)" : {},
-    "Kas hacmi" : {},
-    "Kayıtlar" : {},
-    "Kol" : {},
-    "Nasıl yapılır" : {},
-    "Normal" : {},
-    "Not" : {},
-    "Obez" : {},
-    "Ortalama alım" : {},
-    "Ortalama kalori grafiği" : {},
-    "Ortalama kcal" : {},
-    "Plaka hesabı" : {},
-    "Plakalar" : {},
-    "RPE" : {},
-    "Set türü" : {},
-    "Son 30 günün hızıyla hedefe ulaşılamıyor. Hız hedefin yönünde değil ya da çok yavaş." : {},
-    "Son 7 gün" : {},
-    "Son 7 gün, ısınma setleri hariç. Ana kas 1 set, yardımcı kas yarım set sayılır. Hedef: haftada 10–20 set." : {},
-    "Son 90 günde kayıtlı yemek yok." : {},
-    "Su" : {},
-    "Süperset" : {},
-    "Tahmin için en az bir tartı gerekir." : {},
-    "Temizle" : {},
-    "Yardımcı kaslar" : {},
-    "Yağ oranı" : {},
-    "Zayıf" : {},
-    "fazla" : {},
-    "kaldı" : {},
-    "Ölçü" : {},
-    "Ölçü ekle" : {},
-    "Ölçüler" : {},
-    "Öğle" : {},
-    "Öğünü değiştir" : {},
-    "Şimdi" : {}
+    "Ağırlıklar kg kabul edilir. Aynı ad ve saatteki antrenmanlar atlanır.": {
+      "comment": "Import footer"
+    },
+    "Dosyada tanınan set bulunamadı.": {
+      "comment": "Import empty"
+    },
+    "%lld antrenman, %lld set eklendi.": {
+      "comment": "Import done"
+    },
+    "Dosya okunamadı.": {
+      "comment": "Import failed"
+    }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }
