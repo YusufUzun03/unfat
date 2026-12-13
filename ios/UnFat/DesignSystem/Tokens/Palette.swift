@@ -24,6 +24,10 @@ enum Palette {
     static var overTarget: Color { Color(uiColor: .systemGray) }
     /// Text on accent-filled controls (selected chips).
     static var onAccent: Color { .white }
+    /// Three tones of the accent family, so the macro bars read apart without a second hue.
+    static var macroProtein: Color { Color(red: 0.90, green: 0.32, blue: 0.13) }
+    static var macroCarbs: Color { accent }
+    static var macroFat: Color { Color(red: 1.0, green: 0.69, blue: 0.30) }
     /// System red, for destructive actions only.
     static var destructive: Color { .red }
 }

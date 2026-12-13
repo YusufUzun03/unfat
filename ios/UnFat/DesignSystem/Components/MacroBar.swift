@@ -7,6 +7,7 @@ struct MacroBar: View {
     let eaten: Double
     /// Target grams.
     let target: Double
+    var tint: Color = Palette.accent
 
     private static let barHeight: CGFloat = 5
 
@@ -33,7 +34,7 @@ struct MacroBar: View {
                 .overlay(alignment: .leading) {
                     GeometryReader { proxy in
                         Capsule()
-                            .fill(Palette.accent)
+                            .fill(tint)
                             .frame(width: proxy.size.width * fraction)
                     }
                 }

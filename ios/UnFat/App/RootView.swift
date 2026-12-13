@@ -64,6 +64,7 @@ struct RootView: View {
                 Color.clear
             }
         }
+        .tabBarMinimizeBehavior(.onScrollDown)
         .onChange(of: selection) { oldValue, newValue in
             // The add tab never stays selected: it opens the sheet over the previous tab.
             if newValue == .add {

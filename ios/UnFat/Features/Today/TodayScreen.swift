@@ -157,9 +157,9 @@ struct TodayScreen: View {
             HStack(spacing: Spacing.lg) {
                 CalorieRing(value: totals.kcal, target: profile?.targetKcal ?? 0)
                 VStack(spacing: Spacing.sm) {
-                    MacroBar(title: "Protein", eaten: totals.protein, target: profile?.targetProteinG ?? 0)
+                    MacroBar(title: "Protein", eaten: totals.protein, target: profile?.targetProteinG ?? 0, tint: Palette.macroProtein)
                     MacroBar(title: "Karbonhidrat", eaten: totals.carbs, target: profile?.targetCarbsG ?? 0)
-                    MacroBar(title: "Yağ", eaten: totals.fat, target: profile?.targetFatG ?? 0)
+                    MacroBar(title: "Yağ", eaten: totals.fat, target: profile?.targetFatG ?? 0, tint: Palette.macroFat)
                 }
             }
             if let todayHealth {
