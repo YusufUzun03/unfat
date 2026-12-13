@@ -183,6 +183,12 @@ struct TodayScreen: View {
     private var emptyState: some View {
         Text("Henüz bir şey eklemedin.")
             .foregroundStyle(Palette.secondaryLabel)
+        Button {
+            addingMeal = Meal.defaultMeal(for: .now)
+        } label: {
+            Label("İlk öğününü ekle", systemImage: "plus.circle.fill")
+                .foregroundStyle(Palette.accent)
+        }
         if yesterdayCount > 0 {
             Button("Dünü kopyala") {
                 isCopyConfirmationPresented = true

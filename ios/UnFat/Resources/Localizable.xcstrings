@@ -930,6 +930,9 @@
     },
     "Dosya okunamadı.": {
       "comment": "Import failed"
+    },
+    "İlk öğününü ekle": {
+      "comment": "Empty Today: opens the add sheet"
     }
   },
   "version": "1.0"
