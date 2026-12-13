@@ -7,6 +7,7 @@ struct SessionSummaryView: View {
     let summary: SessionSummary
     let session: WorkoutSession?
     let onDone: (() -> Void)?
+    @State private var celebrate = false
 
     init(summary: SessionSummary, session: WorkoutSession? = nil, onDone: (() -> Void)? = nil) {
         self.summary = summary
@@ -52,6 +53,11 @@ struct SessionSummaryView: View {
             .padding(.vertical, Spacing.md)
         }
         .background(Palette.groupedBackground)
+        // Celebrate new records once, only right after finishing (not when reading history).
+        .task {
+            if onDone != nil, !summary.records.isEmpty { celebrate = true }
+        }
+        .sensoryFeedback(.success, trigger: celebrate) { _, new in new }
         .toolbar {
             if let onDone {
                 ToolbarItem(placement: .confirmationAction) {
@@ -93,6 +99,7 @@ struct SessionSummaryView: View {
             Image(systemName: "trophy.fill")
                 .font(.title3)
                 .foregroundStyle(Palette.accent)
+                .symbolEffect(.bounce, value: celebrate)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: record.exerciseName)
                     .font(.body.weight(.medium))
