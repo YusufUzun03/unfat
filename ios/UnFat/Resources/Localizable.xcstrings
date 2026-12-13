@@ -682,6 +682,15 @@
     "Dünkü %@ öğününü ekle (%lld)" : {
       "comment" : "Add sheet suggestion: meal name and entry count."
     },
+    "%@ azalt" : {
+      "comment" : "VoiceOver: decrease the value of a set field (kg or reps)."
+    },
+    "%@ artır" : {
+      "comment" : "VoiceOver: increase the value of a set field (kg or reps)."
+    },
+    "%@, tamamlandı" : {
+      "comment" : "VoiceOver: a finished exercise folded into one line; argument is the exercise name."
+    },
     "Tekrar ekle" : {
       "comment" : "Today row swipe action: log the same food again now."
     },

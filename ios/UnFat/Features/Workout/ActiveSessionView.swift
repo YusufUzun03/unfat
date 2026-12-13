@@ -57,6 +57,8 @@ struct ActiveSessionView: View {
     @State private var finishedSummary: SessionSummary?
     @State private var isClosing = false
     @State private var saveFailed = false
+    /// Finished exercises the user opened again.
+    @State private var expanded: Set<UUID> = []
 
     /// One kg or reps field of one set, edited in the keypad sheet.
     private struct PlateTarget: Identifiable {
@@ -244,7 +246,68 @@ struct ActiveSessionView: View {
         .accessibilityElement(children: .combine)
     }
 
+    /// The first set not done yet in the whole session: the one the steppers act on.
+    private var activeLogID: UUID? {
+        allLogs.first { !$0.isDone }?.uuid
+    }
+
+    private func isFinished(_ exercise: SessionExercise) -> Bool {
+        let logs = exercise.sortedSetLogs
+        return !logs.isEmpty && logs.allSatisfy(\.isDone)
+    }
+
+    /// Finished exercises fold into one line so the active one stays on screen.
+    @ViewBuilder
     private func exerciseCard(_ exercise: SessionExercise) -> some View {
+        if isFinished(exercise) && !expanded.contains(exercise.uuid) {
+            Button {
+                expanded.insert(exercise.uuid)
+            } label: {
+                HStack {
+                    Image(systemName: "checkmark.circle.fill")
+                        .foregroundStyle(Palette.accent)
+                    Text(verbatim: exercise.exerciseName)
+                        .font(.headline)
+                        .foregroundStyle(Palette.label)
+                    Spacer(minLength: Spacing.sm)
+                    Text(verbatim: "\(exercise.sortedSetLogs.count) set")
+                        .font(.subheadline)
+                        .foregroundStyle(Palette.secondaryLabel)
+                    Image(systemName: "chevron.down")
+                        .font(.footnote)
+                        .foregroundStyle(Palette.tertiaryLabel)
+                }
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .cardSurface()
+            .accessibilityLabel(Text("\(exercise.exerciseName), tamamlandı"))
+        } else {
+            exerciseDetail(exercise)
+        }
+    }
+
+    private func stepper(_ title: String, minus: @escaping () -> Void, plus: @escaping () -> Void) -> some View {
+        HStack(spacing: Spacing.xs) {
+            Button(action: minus) { Image(systemName: "minus") }
+                .accessibilityLabel(Text("\(title) azalt"))
+            Text(verbatim: title)
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(Palette.secondaryLabel)
+                .frame(maxWidth: .infinity)
+            Button(action: plus) { Image(systemName: "plus") }
+                .accessibilityLabel(Text("\(title) artır"))
+        }
+        .font(.headline)
+        .buttonStyle(.borderless)
+        .foregroundStyle(Palette.accent)
+        .labelStyle(.iconOnly)
+        .frame(maxWidth: .infinity)
+        .frame(minHeight: 44)
+        .background(Palette.accent.opacity(0.12), in: .capsule)
+    }
+
+    private func exerciseDetail(_ exercise: SessionExercise) -> some View {
         let logs = exercise.sortedSetLogs
         let previous = previousByRef[exercise.exerciseRef] ?? []
         return VStack(alignment: .leading, spacing: Spacing.sm) {
@@ -252,6 +315,7 @@ struct ActiveSessionView: View {
             SetRowHeader()
                 .padding(.horizontal, Spacing.sm)
             ForEach(Array(logs.enumerated()), id: \.element.uuid) { index, log in
+                let isActive = log.uuid == activeLogID
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     SetRow(
                         number: index + 1,
@@ -272,13 +336,35 @@ struct ActiveSessionView: View {
                             .monospacedDigit()
                             .lineLimit(1)
                     }
+                    if isActive {
+                        HStack(spacing: Spacing.sm) {
+                            stepper(
+                                "kg",
+                                minus: { step(log, weight: -2.5) },
+                                plus: { step(log, weight: 2.5) }
+                            )
+                            stepper(
+                                "Tekrar",
+                                minus: { step(log, reps: -1) },
+                                plus: { step(log, reps: 1) }
+                            )
+                        }
+                        .padding(.top, Spacing.xxs)
+                    }
                 }
                 .padding(.horizontal, Spacing.sm)
                 .padding(.vertical, Spacing.xs)
+                .opacity(log.isDone ? 0.6 : 1)
                 .background(
-                    log.isDone ? Palette.accent.opacity(0.14) : Palette.groupedBackground,
+                    isActive ? Palette.accent.opacity(0.12) : Palette.groupedBackground,
                     in: .rect(cornerRadius: Radius.container, style: .continuous)
                 )
+                .overlay {
+                    if isActive {
+                        RoundedRectangle(cornerRadius: Radius.container, style: .continuous)
+                            .strokeBorder(Palette.accent, lineWidth: 1.5)
+                    }
+                }
                 .contextMenu { setMenu(log, in: exercise) }
             }
             Button {
@@ -434,6 +520,12 @@ struct ActiveSessionView: View {
         if done {
             rest.start(seconds: exercise.restSeconds)
         }
+        save()
+    }
+
+    private func step(_ log: SetLog, weight: Double = 0, reps: Int = 0) {
+        log.weightKg = max(0, log.weightKg + weight)
+        log.reps = max(1, log.reps + reps)
         save()
     }
 

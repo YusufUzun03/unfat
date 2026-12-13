@@ -132,7 +132,14 @@ struct SetRow: View {
 
     @ViewBuilder
     private func valueCell<Content: View>(action: (() -> Void)?, @ViewBuilder content: () -> Content) -> some View {
-        if let action {
+        if let action, isDone {
+            // Completed sets are locked against stray taps; a long press edits them.
+            content()
+                .fontWeight(.semibold)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(.rect)
+                .onLongPressGesture(perform: action)
+        } else if let action {
             Button(action: action) {
                 content()
                     .fontWeight(.semibold)
