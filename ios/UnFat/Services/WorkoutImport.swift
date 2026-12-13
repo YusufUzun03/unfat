@@ -67,7 +67,7 @@ enum WorkoutImport {
         return table.dropFirst().compactMap { cells in
             guard cells.count > max(dateCol, nameCol, exCol, weightCol, repsCol),
                   let start = parseDate(cells[dateCol]),
-                  let reps = Int(Double(cells[repsCol].replacingOccurrences(of: ",", with: ".")) ?? 0),
+                  let reps = Double(cells[repsCol].replacingOccurrences(of: ",", with: ".")).map(Int.init),
                   reps > 0, !cells[exCol].isEmpty else { return nil }
             if let typeCol, cells.count > typeCol, cells[typeCol].lowercased() == "warmup" { return nil }
             let weight = Double(cells[weightCol].replacingOccurrences(of: ",", with: ".")) ?? 0
