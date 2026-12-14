@@ -143,7 +143,10 @@ struct SessionDetailView: View {
 
     @Environment(\.modelContext) private var context
     @Query(sort: \CustomExercise.createdAt) private var customExercises: [CustomExercise]
+    @Environment(\.dismiss) private var dismiss
     @State private var summary: SessionSummary?
+    @State private var confirmsDelete = false
+    @State private var deleteFailed = false
 
     var body: some View {
         Group {
@@ -155,6 +158,28 @@ struct SessionDetailView: View {
         }
         .navigationTitle(session.name)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Sil", systemImage: "trash", role: .destructive) { confirmsDelete = true }
+            }
+        }
+        .confirmationDialog("Antrenman silinsin mi?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+            Button("Sil", role: .destructive) {
+                do {
+                    try WorkoutSessionService.discard(session, in: context)
+                    refreshWidgetSnapshot(context)
+                    dismiss()
+                } catch {
+                    deleteFailed = true
+                }
+            }
+            Button("Vazgeç", role: .cancel) {}
+        } message: {
+            Text("Setler ve rekorlar geçmişten kalkar. Geri alınamaz.")
+        }
+        .alert("Kaydedilemedi", isPresented: $deleteFailed) {
+            Button("Tamam", role: .cancel) {}
+        }
         .task {
             let catalog = ExerciseCatalog(seed: .shared, custom: customExercises.map(ExerciseItem.init(custom:)))
             summary = try? WorkoutSessionService.summary(for: session, catalog: catalog, in: context)

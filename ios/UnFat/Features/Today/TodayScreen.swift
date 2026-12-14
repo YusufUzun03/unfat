@@ -20,6 +20,7 @@ struct TodayScreen: View {
     @State private var isSettingsPresented = false
     @State private var addingMeal: Meal?
     @State private var savingMeal: MealGroup?
+    @State private var clearingMeal: MealGroup?
     @State private var savedMealName = ""
     @State private var addOpenedAt = Date.now
 
@@ -126,6 +127,17 @@ struct TodayScreen: View {
             Button("Kopyala", action: copyYesterday)
         } message: {
             Text("Dünkü \(yesterdayCount) kayıt bugüne eklenecek.")
+        }
+        .confirmationDialog(
+            "Öğün temizlensin mi?",
+            isPresented: Binding(get: { clearingMeal != nil }, set: { if !$0 { clearingMeal = nil } }),
+            titleVisibility: .visible,
+            presenting: clearingMeal
+        ) { group in
+            Button("Temizle", role: .destructive) { clear(group) }
+            Button("Vazgeç", role: .cancel) {}
+        } message: { group in
+            Text("\(group.meal.title) içindeki \(group.entries.count) kayıt silinecek.")
         }
         .alert("Kayıtlı öğün", isPresented: Binding(get: { savingMeal != nil }, set: { if !$0 { savingMeal = nil } })) {
             TextField("Ad (ör. Kahvaltım)", text: $savedMealName)
@@ -284,6 +296,11 @@ struct TodayScreen: View {
             } label: {
                 Label("Dünkü \(group.meal.title) öğününü kopyala", systemImage: "doc.on.doc")
             }
+            Button(role: .destructive) {
+                clearingMeal = group
+            } label: {
+                Label("Öğünü temizle", systemImage: "trash")
+            }
         } label: {
             Image(systemName: "ellipsis.circle")
                 .frame(minWidth: 44, minHeight: 28)
@@ -409,6 +426,15 @@ struct TodayScreen: View {
     private func delete(_ entry: FoodEntry) {
         do {
             try FoodLogService.delete(entry, in: context)
+            refreshWidgetSnapshot(context)
+        } catch {
+            actionFailed = true
+        }
+    }
+
+    private func clear(_ group: MealGroup) {
+        do {
+            for entry in group.entries { try FoodLogService.delete(entry, in: context) }
             refreshWidgetSnapshot(context)
         } catch {
             actionFailed = true

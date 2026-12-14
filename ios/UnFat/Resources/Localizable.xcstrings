@@ -1065,6 +1065,21 @@
     },
     "+15": {
       "comment": "Rest timer: add 15 seconds."
+    },
+    "Antrenman silinsin mi?": {
+      "comment": "Delete finished workout title"
+    },
+    "Setler ve rekorlar geçmişten kalkar. Geri alınamaz.": {
+      "comment": "Delete finished workout message"
+    },
+    "Öğünü temizle": {
+      "comment": "Clear all entries of a meal"
+    },
+    "Öğün temizlensin mi?": {
+      "comment": "Clear meal title"
+    },
+    "%@ içindeki %lld kayıt silinecek.": {
+      "comment": "Clear meal message"
     }
   },
   "version": "1.0"

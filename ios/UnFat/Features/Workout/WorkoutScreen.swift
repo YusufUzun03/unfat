@@ -13,6 +13,7 @@ struct WorkoutScreen: View {
     @State private var pendingStart: PendingStart?
     @State private var showsTemplates = false
     @State private var programToDelete: Program?
+    @State private var sessionToDelete: WorkoutSession?
     @State private var errorShown = false
 
     /// What the user asked to start while another session is still active.
@@ -85,6 +86,11 @@ struct WorkoutScreen: View {
                                     HistoryRow(session: session)
                                 }
                                 .buttonStyle(.plain)
+                                .contextMenu {
+                                    Button("Antrenmanı sil", systemImage: "trash", role: .destructive) {
+                                        sessionToDelete = session
+                                    }
+                                }
                             }
                         }
                     }
@@ -148,6 +154,24 @@ struct WorkoutScreen: View {
             Button("Vazgeç", role: .cancel) {}
         } message: { _ in
             Text("Geçmiş antrenmanlar silinmez.")
+        }
+        .confirmationDialog(
+            "Antrenman silinsin mi?",
+            isPresented: Binding(get: { sessionToDelete != nil }, set: { if !$0 { sessionToDelete = nil } }),
+            titleVisibility: .visible,
+            presenting: sessionToDelete
+        ) { session in
+            Button("Sil", role: .destructive) {
+                do {
+                    try WorkoutSessionService.discard(session, in: context)
+                    refreshWidgetSnapshot(context)
+                } catch {
+                    errorShown = true
+                }
+            }
+            Button("Vazgeç", role: .cancel) {}
+        } message: { _ in
+            Text("Setler ve rekorlar geçmişten kalkar. Geri alınamaz.")
         }
         .alert("Kaydedilemedi", isPresented: $errorShown) {
             Button("Tamam", role: .cancel) {}
