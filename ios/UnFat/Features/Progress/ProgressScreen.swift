@@ -101,6 +101,9 @@ private struct ProgressContent: View {
 
     var body: some View {
         let snap = snapshot
+        let workoutRecords = sessions.compactMap { session -> WorkoutRecord? in
+            WorkoutSessionService.duration(of: session).map { WorkoutRecord(start: session.startedAt, durationSeconds: $0, volumeKg: WorkoutSessionService.volumeKg(of: session)) }
+        }
         let rows = ProgressData.exerciseRows(sessions: sessions)
         List {
             Section {
@@ -126,7 +129,7 @@ private struct ProgressContent: View {
                 .presentationDetents([.medium])
         }
         .sheet(isPresented: $showCheckIn) {
-            WeeklyCheckInView(snapshot: snap, currentTargetKcal: profile?.targetKcal ?? 0) { kcal in
+            WeeklyCheckInView(snapshot: snap, currentTargetKcal: profile?.targetKcal ?? 0, workouts: workoutRecords) { kcal in
                 accept(kcal, snap: snap)
             }
             .presentationDetents([.medium])

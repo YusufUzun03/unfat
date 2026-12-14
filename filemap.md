@@ -131,3 +131,4 @@
 - ios/UnFat/Services/RecipeBuilder.swift + Features/FoodLog/RecipeBuilderView.swift: recipe builder (ingredients+portions -> CustomFood with a portion serving), reached from the add sheet
 - Health: macros written to Health, sleep + resting HR read locally (HealthDaySummary), shown on Today; fixed day-collapsing sync identifiers
 - ios/UnFat/Services/YearSummary.swift, Features/Progress/YearSummaryView.swift: year-in-review (Progress > Daha fazla), shareable image
+- UnFatCore TrainingLoad (ProgressAggregates.swift): weekly check-in shows 7-day training load and a deficit-too-deep note

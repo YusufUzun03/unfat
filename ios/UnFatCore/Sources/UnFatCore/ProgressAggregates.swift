@@ -236,3 +236,34 @@ public enum MeasurementStats {
         return last.value - first.value
     }
 }
+
+/// Training load next to the weight trend, for the weekly check-in.
+public struct TrainingLoad: Sendable, Equatable {
+    public let sessions: Int
+    public let volumeKg: Double
+    /// Relative change of the last 7 days' volume against the mean of the 3 weeks before; nil without that baseline.
+    public let volumeChange: Double?
+    /// Weight is dropping while lifting volume fell clearly: the deficit may be too deep.
+    public let deficitMayBeTooDeep: Bool
+
+    /// shortcut: volume is the strength proxy (no per-lift e1RM trend); upgrade if it misfires on deloads.
+    public static func make(
+        workouts: [WorkoutRecord],
+        trendChangeKg: Double?,
+        now: Date
+    ) -> TrainingLoad {
+        let day: TimeInterval = 86_400
+        let recent = workouts.filter { $0.start > now.addingTimeInterval(-7 * day) && $0.start <= now }
+        let prior = workouts.filter { $0.start > now.addingTimeInterval(-28 * day) && $0.start <= now.addingTimeInterval(-7 * day) }
+        let volume = recent.map(\.volumeKg).reduce(0, +)
+        let priorMean = prior.map(\.volumeKg).reduce(0, +) / 3
+        let change = priorMean > 0 ? volume / priorMean - 1 : nil
+        let dropping = (trendChangeKg ?? 0) <= -0.25
+        return TrainingLoad(
+            sessions: recent.count,
+            volumeKg: volume,
+            volumeChange: change,
+            deficitMayBeTooDeep: dropping && (change ?? 0) <= -0.15
+        )
+    }
+}

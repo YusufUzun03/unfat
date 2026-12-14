@@ -53,7 +53,7 @@ struct ProgressDebugView: View {
                 }
             }
         case .checkIn:
-            WeeklyCheckInView(snapshot: checkInSnapshot, currentTargetKcal: checkInTarget) { _ in }
+            WeeklyCheckInView(snapshot: checkInSnapshot, currentTargetKcal: checkInTarget, workouts: checkInWorkouts) { _ in }
         case .measurements: NavigationStack { MeasurementsView() }
         case .nutrition: NavigationStack { NutritionHistoryView() }
         case .workouts: NavigationStack { WorkoutStatsView() }
@@ -66,6 +66,12 @@ struct ProgressDebugView: View {
     // The made container is applied to `content`, so read its own context, not the environment's.
     private var context: ModelContext { container!.mainContext }
     private var profile: UserProfile? { (try? context.fetch(FetchDescriptor<UserProfile>()))?.first }
+    private var checkInWorkouts: [WorkoutRecord] {
+        let sessions = (try? context.fetch(FetchDescriptor<WorkoutSession>())) ?? []
+        return sessions.compactMap { session in
+            WorkoutSessionService.duration(of: session).map { WorkoutRecord(start: session.startedAt, durationSeconds: $0, volumeKg: WorkoutSessionService.volumeKg(of: session)) }
+        }
+    }
     private var checkInTarget: Double { profile?.targetKcal ?? 0 }
 
     private var checkInSnapshot: ProgressSnapshot {

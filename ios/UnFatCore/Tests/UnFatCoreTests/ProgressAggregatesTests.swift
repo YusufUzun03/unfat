@@ -126,3 +126,30 @@ struct ProgressAggregatesTests {
         #expect(MeasurementStats.change(pts, since: date(3, 2)) == nil)
     }
 }
+
+@Suite("Training load")
+struct TrainingLoadTests {
+    private let now = Date(timeIntervalSince1970: 1_800_000_000)
+    private func workout(daysAgo: Double, volume: Double) -> WorkoutRecord {
+        WorkoutRecord(start: now.addingTimeInterval(-daysAgo * 86_400), durationSeconds: 3600, volumeKg: volume)
+    }
+
+    @Test func fallingVolumeWithFallingWeightFlagsTheDeficit() {
+        let load = TrainingLoad.make(
+            workouts: [workout(daysAgo: 2, volume: 4000), workout(daysAgo: 10, volume: 6000), workout(daysAgo: 17, volume: 6000), workout(daysAgo: 24, volume: 6000)],
+            trendChangeKg: -0.5, now: now)
+        #expect(load.sessions == 1)
+        #expect(load.deficitMayBeTooDeep)
+    }
+
+    @Test func steadyVolumeOrSteadyWeightDoesNot() {
+        let history = [workout(daysAgo: 2, volume: 6000), workout(daysAgo: 10, volume: 6000), workout(daysAgo: 17, volume: 6000), workout(daysAgo: 24, volume: 6000)]
+        #expect(!TrainingLoad.make(workouts: history, trendChangeKg: -0.5, now: now).deficitMayBeTooDeep)
+        let dip = [workout(daysAgo: 2, volume: 1000)] + history.dropFirst()
+        #expect(!TrainingLoad.make(workouts: dip, trendChangeKg: 0.1, now: now).deficitMayBeTooDeep)
+    }
+
+    @Test func noBaselineMeansNoChange() {
+        #expect(TrainingLoad.make(workouts: [workout(daysAgo: 1, volume: 5000)], trendChangeKg: -1, now: now).volumeChange == nil)
+    }
+}

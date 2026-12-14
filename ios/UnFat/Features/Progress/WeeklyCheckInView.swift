@@ -15,12 +15,14 @@ extension ProgressData {
 struct WeeklyCheckInView: View {
     let snapshot: ProgressSnapshot
     let currentTargetKcal: Double
+    var workouts: [WorkoutRecord] = []
     let onAccept: (Double) -> Void
 
     @Environment(\.dismiss) private var dismiss
 
     private var weekMean: Double? { snapshot.weeks.last?.meanKcal }
     private var trendChange: Double? { ProgressData.weeklyTrendChangeKg(snapshot.points) }
+    private var load: TrainingLoad { TrainingLoad.make(workouts: workouts, trendChangeKg: trendChange, now: .now) }
     private var offered: Double? { snapshot.energy.offeredTargetKcal }
 
     var body: some View {
@@ -44,6 +46,22 @@ struct WeeklyCheckInView: View {
                     }
                     LabeledContent("Mevcut hedef") {
                         Text(WorkoutFormat.kcal(currentTargetKcal)).roundedNumbers()
+                    }
+                }
+                if !workouts.isEmpty {
+                    Section("Antrenman (7 gün)") {
+                        LabeledContent("Antrenman sayısı") { Text("\(load.sessions)").roundedNumbers() }
+                        if let change = load.volumeChange {
+                            LabeledContent("Hacim, önceki haftalara göre") {
+                                Text(change.formatted(.percent.precision(.fractionLength(0)).sign(strategy: .always())))
+                                    .roundedNumbers()
+                            }
+                        }
+                        if load.deficitMayBeTooDeep {
+                            Text("Kilo düşerken antrenman hacmin de düştü. Açık biraz büyük olabilir; hedefi hafifçe yükseltmeyi düşünebilirsin. Bu bir öneridir, tıbbi tavsiye değildir.")
+                                .font(.footnote)
+                                .foregroundStyle(Palette.secondaryLabel)
+                        }
                     }
                 }
                 Section {

@@ -1005,6 +1005,18 @@
     },
     "günlük ortalama": {
       "comment": "Label under mean daily intake."
+    },
+    "Antrenman (7 gün)": {
+      "comment": "Check-in section: training in the last 7 days."
+    },
+    "Antrenman sayısı": {
+      "comment": "Check-in row: number of workouts."
+    },
+    "Hacim, önceki haftalara göre": {
+      "comment": "Check-in row: lifted volume vs the 3 previous weeks."
+    },
+    "Kilo düşerken antrenman hacmin de düştü. Açık biraz büyük olabilir; hedefi hafifçe yükseltmeyi düşünebilirsin. Bu bir öneridir, tıbbi tavsiye değildir.": {
+      "comment": "Check-in note when weight and lifting volume both fall."
     }
   },
   "version": "1.0"
