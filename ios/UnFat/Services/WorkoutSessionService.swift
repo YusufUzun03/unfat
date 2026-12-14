@@ -448,6 +448,20 @@ enum WorkoutSessionService {
         return records
     }
 
+    /// Set logs of a running session that currently beat the stored history (a record needs earlier history).
+    static func recordSetIDs(of session: WorkoutSession, in context: ModelContext) -> Set<UUID> {
+        let history = (try? historyRecords(before: session.startedAt, excluding: session.uuid, in: context)) ?? []
+        var ids = Set<UUID>()
+        for record in PersonalRecords.detect(newSets: setRecords(of: session), history: history) {
+            for exercise in session.sortedExercises where exercise.exerciseRef == record.exerciseID {
+                if let log = exercise.sortedSetLogs.first(where: {
+                    $0.countsTowardStats && $0.weightKg == record.set.weightKg && $0.reps == record.set.reps
+                }) { ids.insert(log.uuid) }
+            }
+        }
+        return ids
+    }
+
     /// Done sets of a session as core records; the date is the completion time (session start as fallback).
     static func setRecords(of session: WorkoutSession) -> [SetRecord] {
         session.sortedExercises.flatMap { exercise in

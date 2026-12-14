@@ -1080,6 +1080,30 @@
     },
     "%@ içindeki %lld kayıt silinecek.": {
       "comment": "Clear meal message"
+    },
+    "Günaydın. Güne bir kahvaltıyla başla.": {
+      "comment": "Today status, empty morning"
+    },
+    "Bugün henüz kayıt yok.": {
+      "comment": "Today status, empty day"
+    },
+    "Hedefin biraz üstündesin, yarın dengelenir.": {
+      "comment": "Today status, over target (soft)"
+    },
+    "Hedef tamam. Bugünlük bu kadar.": {
+      "comment": "Today status, goal hit"
+    },
+    "Protein hedefine %lld g kaldı.": {
+      "comment": "Today status, protein left"
+    },
+    "Günaydın. ": {
+      "comment": "Morning prefix"
+    },
+    "%lld kcal'in kaldı.": {
+      "comment": "Today status, kcal left"
+    },
+    "Yeni rekor": {
+      "comment": "Set row badge for a personal record"
     }
   },
   "version": "1.0"

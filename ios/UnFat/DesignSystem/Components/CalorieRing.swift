@@ -11,6 +11,9 @@ struct CalorieRing: View {
     var diameter: CGFloat = 110
 
     @Environment(\.designValues) private var designValues
+    /// False until the first frame is on screen, so the ring fills and the number counts up on entry.
+    @State private var appeared = false
+    @State private var pulse = false
 
     private static let referenceDiameter: CGFloat = 110
 
@@ -18,6 +21,8 @@ struct CalorieRing: View {
         guard target > 0 else { return 0 }
         return max(value, 0) / target
     }
+
+    private var reached: Bool { target > 0 && value >= target }
 
     private var isOver: Bool { target > 0 && value > target }
 
@@ -36,27 +41,40 @@ struct CalorieRing: View {
                 .stroke(Palette.track, lineWidth: lineWidth)
             Circle()
                 .inset(by: lineWidth / 2)
-                .trim(from: 0, to: min(progress, 1))
+                .trim(from: 0, to: appeared ? min(progress, 1) : 0)
                 .stroke(Palette.accent, style: strokeStyle)
                 .rotationEffect(.degrees(-90))
-                .shadow(color: Palette.accent.opacity(progress > 0 ? 0.45 : 0), radius: lineWidth * 0.6)
+                .shadow(color: Palette.accent.opacity(progress > 0 ? (pulse ? 0.9 : 0.45) : 0), radius: lineWidth * (pulse ? 1.2 : 0.6))
             Circle()
                 .inset(by: lineWidth / 2)
-                .trim(from: 0, to: min(max(progress - 1, 0), 1))
+                .trim(from: 0, to: appeared ? min(max(progress - 1, 0), 1) : 0)
                 .stroke(Palette.overTarget, style: strokeStyle)
                 .rotationEffect(.degrees(-90))
             center
                 .padding(lineWidth * 1.5)
         }
         .frame(width: diameter, height: diameter)
+        .scaleEffect(pulse ? 1.04 : 1)
         .motion(.ring, value: progress)
+        .motion(.ring, value: appeared)
+        .animation(.easeOut(duration: 0.35), value: pulse)
+        .task { appeared = true }
+        .onChange(of: reached) { _, new in
+            guard new else { return }
+            pulse = true
+            Task {
+                try? await Task.sleep(for: .milliseconds(450))
+                pulse = false
+            }
+        }
+        .sensoryFeedback(.impact(weight: .light), trigger: reached) { _, new in new }
         .accessibilityElement(children: .combine)
     }
 
     private var center: some View {
         VStack(spacing: 0) {
             // Display-only difference; targets themselves come from UnFatCore.
-            NumberRoll(value: isOver ? value - target : max(target - value, 0))
+            NumberRoll(value: appeared ? (isOver ? value - target : max(target - value, 0)) : 0)
                 .font(.system(size: diameter * 0.24, weight: .semibold, design: .rounded))
                 .foregroundStyle(isOver ? Palette.overTarget : Palette.label)
             Group {

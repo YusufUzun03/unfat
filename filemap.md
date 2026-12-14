@@ -20,6 +20,7 @@
 - `ios/UnFat/App/RootView.swift` — iOS 26 `TabView`: Bugün, Antrenman, İlerleme, search-role Ekle tab that opens the add sheet
 - `ios/UnFat/App/AppTab.swift` — tab identifiers
 - `ios/UnFat/App/LaunchRouter.swift` — DEBUG-only `-UNFAT_SCREEN <name>` parser; `LaunchRoute` lists screenshot routes
+- `ios/UnFat/Services/TodayStatus.swift` — one-sentence status line under the Today hero (pure, tested in `TodayStatusTests`)
 - `ios/UnFat/Features/Today/TodayScreen.swift` — Today tab: calorie ring + macro bars, today's entries (tap edit, swipe delete, context-menu favorite), empty state with copy yesterday
 - `ios/UnFat/Features/Workout/WorkoutScreen.swift` — Workout tab: programs (days start a session), template list, empty session, history, resume bar; takes the shared `RestTimerController` from the `WorkoutLiveActivityController` environment object and owns the full-screen session cover; syncs the Live Activity on start/close
 - `ios/UnFat/Features/Workout/ActiveSessionView.swift` — active session: sets with prefill hint, keypad value sheet, rest timer bar, finish/discard dialog, in-place summary; syncs the Live Activity after every edit

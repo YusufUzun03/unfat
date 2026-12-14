@@ -9,6 +9,8 @@ struct MacroBar: View {
     let target: Double
     var tint: Color = Palette.accent
 
+    @State private var appeared = false
+
     private static let barHeight: CGFloat = 5
 
     private var fraction: Double {
@@ -21,10 +23,10 @@ struct MacroBar: View {
             HStack(alignment: .firstTextBaseline) {
                 Text(title)
                 Spacer(minLength: Spacing.xs)
-                Text("\(Self.grams(eaten)) / \(Self.grams(target)) g")
+                Text("\(Self.grams(appeared ? eaten : 0)) / \(Self.grams(target)) g")
                     .roundedNumbers()
                     .foregroundStyle(Palette.secondaryLabel)
-                    .contentTransition(.numericText(value: eaten))
+                    .contentTransition(.numericText(value: appeared ? eaten : 0))
             }
             .font(.subheadline)
 
@@ -35,12 +37,14 @@ struct MacroBar: View {
                     GeometryReader { proxy in
                         Capsule()
                             .fill(tint)
-                            .frame(width: proxy.size.width * fraction)
+                            .frame(width: proxy.size.width * (appeared ? fraction : 0))
                     }
                 }
                 .accessibilityHidden(true)
         }
         .motion(.standard, value: eaten)
+        .motion(.standard, value: appeared)
+        .task { appeared = true }
         .accessibilityElement(children: .combine)
     }
 

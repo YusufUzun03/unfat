@@ -160,6 +160,17 @@ struct TodayScreen: View {
         }
     }
 
+    private func statusLine(_ totals: DayTotals) -> String? {
+        TodayStatus.line(
+            hour: Calendar.current.component(.hour, from: .now),
+            entryCount: todayEntries.count,
+            kcal: totals.kcal,
+            kcalTarget: profile?.kcalTarget(trained: trainedToday) ?? 0,
+            protein: totals.protein,
+            proteinTarget: profile?.targetProteinG ?? 0
+        )
+    }
+
     private var trainedToday: Bool {
         sessions.contains { Calendar.current.isDateInToday($0.startedAt) }
     }
@@ -170,6 +181,13 @@ struct TodayScreen: View {
     /// ring and bars read white on graphite.
     private func header(_ totals: DayTotals) -> some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
+            if let status = statusLine(totals) {
+                Text(verbatim: status)
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.white.opacity(0.75))
+                    .contentTransition(.opacity)
+                    .motion(.standard, value: status)
+            }
             HStack(spacing: Spacing.lg) {
                 CalorieRing(value: totals.kcal, target: profile?.kcalTarget(trained: trainedToday) ?? 0)
                 VStack(spacing: Spacing.sm) {

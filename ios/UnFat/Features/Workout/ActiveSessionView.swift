@@ -47,6 +47,8 @@ struct ActiveSessionView: View {
     @Query(sort: \CustomExercise.createdAt) private var customExercises: [CustomExercise]
     @State private var catalog = ExerciseCatalog(seed: .shared)
     @State private var previousByRef: [String: [SetValue]] = [:]
+    @State private var recordSets: Set<UUID> = []
+    @State private var recordCount = 0
     @State private var editing: SetEdit?
     @State private var noteLog: SetLog?
     @State private var noteText = ""
@@ -91,6 +93,7 @@ struct ActiveSessionView: View {
             }
         }
         .restTimerCompletion(rest)
+        .sensoryFeedback(.success, trigger: recordCount)
         .sensoryFeedback(Haptics.restFinished, trigger: rest.finishedCount) { _, _ in restHaptic }
         .interactiveDismissDisabled()
     }
@@ -329,6 +332,12 @@ struct ActiveSessionView: View {
                     )
                     // One caption line (previous set + type/note); tertiary text was unreadable on the done tint.
                     let note = [previousHint(previous, index: index), setDetail(log)].compactMap { $0 }.joined(separator: " · ")
+                    if log.isDone, recordSets.contains(log.uuid) {
+                        Label("Yeni rekor", systemImage: "trophy.fill")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(Palette.accent)
+                            .symbolEffect(.bounce, value: recordCount)
+                    }
                     if !note.isEmpty {
                         Text(verbatim: note)
                             .font(.caption)
@@ -365,6 +374,8 @@ struct ActiveSessionView: View {
                             .strokeBorder(Palette.accent, lineWidth: 1.5)
                     }
                 }
+                .shadow(color: Palette.accent.opacity(log.isDone && recordSets.contains(log.uuid) ? 0.45 : 0), radius: 10)
+                .motion(.standard, value: recordSets)
                 .contextMenu { setMenu(log, in: exercise) }
             }
             Button {
@@ -521,6 +532,8 @@ struct ActiveSessionView: View {
             rest.start(seconds: exercise.restSeconds)
         }
         save()
+        recordSets = WorkoutSessionService.recordSetIDs(of: session, in: context)
+        if done, recordSets.contains(log.uuid) { recordCount += 1 }
     }
 
     private func step(_ log: SetLog, weight: Double = 0, reps: Int = 0) {

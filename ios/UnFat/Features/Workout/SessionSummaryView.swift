@@ -8,6 +8,7 @@ struct SessionSummaryView: View {
     let session: WorkoutSession?
     let onDone: (() -> Void)?
     @State private var celebrate = false
+    @State private var shown = false
 
     init(summary: SessionSummary, session: WorkoutSession? = nil, onDone: (() -> Void)? = nil) {
         self.summary = summary
@@ -29,8 +30,11 @@ struct SessionSummaryView: View {
                 if !summary.records.isEmpty {
                     CardSectionTitle("Rekorlar")
                     VStack(spacing: Spacing.sm) {
-                        ForEach(summary.records) { record in
+                        ForEach(Array(summary.records.enumerated()), id: \.element.id) { index, record in
                             recordCard(record)
+                                .opacity(shown ? 1 : 0)
+                                .offset(y: shown ? 0 : 16)
+                                .animation(.spring(duration: 0.45, bounce: 0.2).delay(0.5 + 0.2 * Double(index)), value: shown)
                         }
                     }
                 }
@@ -55,6 +59,7 @@ struct SessionSummaryView: View {
         .background(Palette.groupedBackground)
         // Celebrate new records once, only right after finishing (not when reading history).
         .task {
+            shown = true
             if onDone != nil, !summary.records.isEmpty { celebrate = true }
         }
         .sensoryFeedback(.success, trigger: celebrate) { _, new in new }
@@ -75,19 +80,21 @@ struct SessionSummaryView: View {
             HStack(alignment: .firstTextBaseline) {
                 heroValue(WorkoutFormat.duration(summary.duration), "Süre")
                 Spacer(minLength: Spacing.md)
-                heroValue(WorkoutFormat.kg(summary.volumeKg), "Hacim")
+                heroValue(WorkoutFormat.kg(shown ? summary.volumeKg : 0), "Hacim", value: shown ? summary.volumeKg : 0)
             }
         }
         .heroSurface(padding: Spacing.lg)
     }
 
-    private func heroValue(_ value: String, _ caption: LocalizedStringKey) -> some View {
+    private func heroValue(_ value: String, _ caption: LocalizedStringKey, value number: Double? = nil) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
             Text(verbatim: value)
                 .font(.system(.largeTitle, design: .rounded, weight: .semibold))
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
+                .contentTransition(.numericText(value: number ?? 0))
+                .animation(.easeOut(duration: 1.0), value: number)
             Text(caption)
                 .font(.footnote)
                 .foregroundStyle(.white.opacity(0.65))
