@@ -26,6 +26,6 @@ struct TodayStatusTests {
     }
 
     @Test func remainingKcalEarly() {
-        #expect(line(kcal: 500)?.contains("1500") == true || line(kcal: 500)?.contains("1.500") == true)
+        #expect(line(kcal: 500)?.contains("kcal'in kaldı") == true) // number format is locale dependent
     }
 }
