@@ -29,6 +29,15 @@ extension View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .foregroundStyle(Palette.onAccent)
             .background(Palette.heroFill, in: .rect(cornerRadius: Radius.card, style: .continuous))
+            // Warm glow in one corner and a hairline highlight give the graphite some depth.
+            .background(alignment: .topTrailing) {
+                RadialGradient(colors: [Palette.accent.opacity(0.22), .clear], center: .topTrailing, startRadius: 0, endRadius: 220)
+                    .clipShape(.rect(cornerRadius: Radius.card, style: .continuous))
+            }
+            .overlay {
+                RoundedRectangle(cornerRadius: Radius.card, style: .continuous)
+                    .strokeBorder(LinearGradient(colors: [.white.opacity(0.14), .white.opacity(0.02)], startPoint: .top, endPoint: .bottom), lineWidth: 1)
+            }
             // Extent (radius + y) must fit the 8 pt list-row inset, or the row clips it into a visible halo.
             .shadow(color: .black.opacity(0.2), radius: 6, y: 2)
     }
@@ -46,9 +55,12 @@ struct StatTile: View {
                 Image(systemName: systemImage)
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Palette.accent)
+                    .frame(width: 30, height: 30)
+                    .background(Palette.accent.opacity(0.14), in: .circle)
+                    .padding(.bottom, Spacing.xxs)
             }
             Text(verbatim: value)
-                .font(.system(.title2, design: .rounded, weight: .semibold))
+                .font(.system(.title, design: .rounded, weight: .bold))
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
@@ -56,6 +68,7 @@ struct StatTile: View {
                 .font(.footnote)
                 .foregroundStyle(Palette.secondaryLabel)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .cardSurface(padding: Spacing.sm)
     }
 }

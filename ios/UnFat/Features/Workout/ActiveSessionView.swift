@@ -140,7 +140,7 @@ struct ActiveSessionView: View {
                     onAdd15: { rest.adjust(by: RestTimerMath.adjustStep) },
                     onSkip: { rest.skip() }
                 )
-                .heroSurface()
+                .heroSurface(padding: Spacing.sm)
                 .tint(.white)
                 .padding(.horizontal, Spacing.sideMargin)
                 .padding(.bottom, Spacing.xs)

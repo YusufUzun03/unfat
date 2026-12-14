@@ -228,6 +228,7 @@ private struct ProgressContent: View {
             }
         }
         .chartYScale(domain: snap.weightDomain ?? 0...1)
+        .chartXScale(range: .plotDimension(padding: 14))
         .chartYAxis { AxisMarks(values: .automatic(desiredCount: 4)) }
         .chartXAxis {
             AxisMarks(values: .stride(by: .weekOfYear, count: snap.range.axisWeekStride)) {

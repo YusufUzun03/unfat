@@ -39,6 +39,7 @@ struct CalorieRing: View {
                 .trim(from: 0, to: min(progress, 1))
                 .stroke(Palette.accent, style: strokeStyle)
                 .rotationEffect(.degrees(-90))
+                .shadow(color: Palette.accent.opacity(progress > 0 ? 0.45 : 0), radius: lineWidth * 0.6)
             Circle()
                 .inset(by: lineWidth / 2)
                 .trim(from: 0, to: min(max(progress - 1, 0), 1))

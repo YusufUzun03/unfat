@@ -22,13 +22,23 @@ struct RestTimerView: View {
     }
 
     var body: some View {
-        VStack(spacing: Spacing.sm) {
-            Text(timerInterval: interval, countsDown: true, showsHours: false)
-                .font(.heroNumber)
-                .monospacedDigit()
-                .foregroundStyle(Palette.accent)
-                .multilineTextAlignment(.center)
-                .frame(maxWidth: .infinity)
+        VStack(spacing: Spacing.xs) {
+            HStack(spacing: Spacing.xs) {
+                Text(timerInterval: interval, countsDown: true, showsHours: false)
+                    .font(.system(.title, design: .rounded, weight: .semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(Palette.accent)
+                    .frame(minWidth: 72, alignment: .leading)
+                Spacer(minLength: 0)
+                if let onSubtract15 {
+                    button("−15", action: onSubtract15)
+                }
+                button("+15", action: onAdd15)
+                button("Geç", action: onSkip)
+            }
+            .buttonStyle(.bordered)
+            .buttonBorderShape(.capsule)
+            .controlSize(.small)
 
             ProgressView(timerInterval: interval, countsDown: true) {
                 EmptyView()
@@ -37,16 +47,6 @@ struct RestTimerView: View {
             }
             .progressViewStyle(.linear)
             .tint(Palette.accent)
-
-            HStack(spacing: Spacing.xs) {
-                if let onSubtract15 {
-                    button("−15 sn", action: onSubtract15)
-                }
-                button("+15 sn", action: onAdd15)
-                button("Geç", action: onSkip)
-            }
-            .buttonStyle(.bordered)
-            .buttonBorderShape(.capsule)
         }
     }
 

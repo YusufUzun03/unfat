@@ -1056,6 +1056,15 @@
     },
     "O gün antrenman kaydettiysen kalori hedefine eklenir; karbonhidrat hedefi de bu kaloriye denk gramla artar. 0 ise hedef her gün aynıdır.": {
       "comment": "Footer for the training-day bonus stepper."
+    },
+    "İlk öğününü ekle, günlük hedefin burada dolmaya başlasın.": {
+      "comment": "Empty Today list: hint under the title."
+    },
+    "−15": {
+      "comment": "Rest timer: subtract 15 seconds."
+    },
+    "+15": {
+      "comment": "Rest timer: add 15 seconds."
     }
   },
   "version": "1.0"

@@ -185,14 +185,31 @@ struct TodayScreen: View {
 
     @ViewBuilder
     private var emptyState: some View {
-        Text("Henüz bir şey eklemedin.")
-            .foregroundStyle(Palette.secondaryLabel)
-        Button {
-            addingMeal = Meal.defaultMeal(for: .now)
-        } label: {
-            Label("İlk öğününü ekle", systemImage: "plus.circle.fill")
+        VStack(spacing: Spacing.xs) {
+            Image(systemName: "fork.knife")
+                .font(.title2.weight(.semibold))
                 .foregroundStyle(Palette.accent)
+                .frame(width: 56, height: 56)
+                .background(Palette.accent.opacity(0.14), in: .circle)
+            Text("Henüz bir şey eklemedin.")
+                .font(.headline)
+            Text("İlk öğününü ekle, günlük hedefin burada dolmaya başlasın.")
+                .font(.subheadline)
+                .foregroundStyle(Palette.secondaryLabel)
+                .multilineTextAlignment(.center)
+            Button {
+                addingMeal = Meal.defaultMeal(for: .now)
+            } label: {
+                Text("İlk öğününü ekle")
+                    .font(.headline)
+                    .padding(.horizontal, Spacing.md)
+            }
+            .buttonStyle(.borderedProminent)
+            .buttonBorderShape(.capsule)
+            .tint(Palette.accent)
         }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, Spacing.sm)
         if yesterdayCount > 0 {
             Button("Dünü kopyala") {
                 isCopyConfirmationPresented = true
@@ -281,7 +298,8 @@ struct TodayScreen: View {
             addOpenedAt = .now
             addingMeal = meal
         } label: {
-            Image(systemName: "plus.circle")
+            Image(systemName: "plus.circle.fill")
+                .font(.title3)
                 .frame(minWidth: 44, minHeight: 28)
                 .contentShape(.rect)
         }
