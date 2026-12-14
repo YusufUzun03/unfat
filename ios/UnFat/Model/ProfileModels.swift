@@ -75,9 +75,13 @@ final class UserProfile {
     }
 
     /// Calorie target for a day: the base target, plus the training bonus when a workout was logged.
-    /// shortcut: only calories move; macro targets stay fixed, so extra kcal is not split into grams.
     func kcalTarget(trained: Bool) -> Double {
         targetKcal > 0 && trained ? targetKcal + max(0, trainingDayBonusKcal) : targetKcal
+    }
+
+    /// Carbs target for a day: the training bonus is added as carbohydrate (4 kcal per gram).
+    func carbsTarget(trained: Bool) -> Double {
+        targetCarbsG > 0 && trained ? targetCarbsG + max(0, trainingDayBonusKcal) / 4 : targetCarbsG
     }
 
     var unitSystem: UnitSystem {

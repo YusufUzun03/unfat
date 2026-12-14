@@ -9,12 +9,16 @@ enum NutritionLabelParser {
         var protein: Double?
         var carbs: Double?
         var fat: Double?
+        /// The label shows a serving column but no 100 g column, so the values are probably per serving.
+        var perServingOnly = false
         var isEmpty: Bool { kcal == nil && protein == nil && carbs == nil && fat == nil }
     }
 
     static func parse(rows: [String]) -> Values {
         let lines = rows.map(normalize)
         var values = Values()
+        let per100 = lines.contains { $0.range(of: #"100\s*(g|ml)\b"#, options: .regularExpression) != nil }
+        values.perServingOnly = !per100 && lines.contains { $0.contains("porsiyon") || $0.contains("serving") }
         values.kcal = lines.lazy.compactMap { number(in: $0, before: "kcal") }.first
         values.protein = grams(after: ["protein"], lines: lines)
         values.carbs = grams(after: ["karbonhidrat", "carbohydrate"], lines: lines)

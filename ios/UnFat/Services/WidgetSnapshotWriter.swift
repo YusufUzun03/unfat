@@ -29,7 +29,7 @@ enum WidgetSnapshotWriter {
             proteinEaten: dayEntries.reduce(0) { $0 + $1.protein },
             proteinTarget: profile?.targetProteinG ?? 0,
             carbsEaten: dayEntries.reduce(0) { $0 + $1.carbs },
-            carbsTarget: profile?.targetCarbsG ?? 0,
+            carbsTarget: profile?.carbsTarget(trained: trained) ?? 0,
             fatEaten: dayEntries.reduce(0) { $0 + $1.fat },
             fatTarget: profile?.targetFatG ?? 0,
             waterMl: waterMl,

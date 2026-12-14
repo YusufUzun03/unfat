@@ -1051,7 +1051,10 @@
     "Antrenman günü bonusu": {
       "comment": "Goal editor: extra kcal on workout days."
     },
-    "O gün antrenman kaydettiysen kalori hedefine eklenir. 0 ise hedef her gün aynıdır.": {
+    "Etiket porsiyon başına görünüyor. Değerleri 100 g başına çevirip düzelt.": {
+      "comment": "After a label scan: values look per serving, ask to convert to per 100 g."
+    },
+    "O gün antrenman kaydettiysen kalori hedefine eklenir; karbonhidrat hedefi de bu kaloriye denk gramla artar. 0 ise hedef her gün aynıdır.": {
       "comment": "Footer for the training-day bonus stepper."
     }
   },

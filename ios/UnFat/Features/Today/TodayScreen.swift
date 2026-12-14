@@ -162,7 +162,7 @@ struct TodayScreen: View {
                 CalorieRing(value: totals.kcal, target: profile?.kcalTarget(trained: trainedToday) ?? 0)
                 VStack(spacing: Spacing.sm) {
                     MacroBar(title: "Protein", eaten: totals.protein, target: profile?.targetProteinG ?? 0, tint: Palette.macroProtein)
-                    MacroBar(title: "Karbonhidrat", eaten: totals.carbs, target: profile?.targetCarbsG ?? 0)
+                    MacroBar(title: "Karbonhidrat", eaten: totals.carbs, target: profile?.carbsTarget(trained: trainedToday) ?? 0)
                     MacroBar(title: "Yağ", eaten: totals.fat, target: profile?.targetFatG ?? 0, tint: Palette.macroFat)
                 }
             }
@@ -349,7 +349,8 @@ struct TodayScreen: View {
         let week = DaySummaries.weekly(
             entries: entries,
             sessionDates: sessions.filter { !$0.isActive }.map(\.startedAt),
-            targetKcal: profile?.targetKcal ?? 0
+            targetKcal: profile?.targetKcal ?? 0,
+            trainingBonusKcal: profile?.trainingDayBonusKcal ?? 0
         )
         LabeledContent("Ortalama alım") {
             if let average = week.averageKcal {

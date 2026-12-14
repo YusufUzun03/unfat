@@ -32,6 +32,7 @@ enum DaySummaries {
         entries: [FoodEntry],
         sessionDates: [Date],
         targetKcal: Double,
+        trainingBonusKcal: Double = 0,
         now: Date = .now,
         calendar: Calendar = .current
     ) -> WeeklySummary {
@@ -42,7 +43,11 @@ enum DaySummaries {
             calendar.startOfDay(for: $0.loggedAt)
         }.mapValues { $0.reduce(0) { $0 + $1.kcal } }
         let total = kcalByDay.values.reduce(0, +)
-        let onTarget = targetKcal > 0 ? kcalByDay.values.filter { abs($0 - targetKcal) <= targetKcal * 0.1 }.count : 0
+        let trainedDays = Set(sessionDates.map { calendar.startOfDay(for: $0) })
+        let onTarget = targetKcal > 0 ? kcalByDay.filter { day, kcal in
+            let target = targetKcal + (trainedDays.contains(day) ? max(0, trainingBonusKcal) : 0)
+            return abs(kcal - target) <= target * 0.1
+        }.count : 0
         return WeeklySummary(
             averageKcal: kcalByDay.isEmpty ? nil : total / Double(kcalByDay.count),
             loggedDays: kcalByDay.count,

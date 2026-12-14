@@ -102,7 +102,9 @@ struct CustomFoodForm: View {
         if let protein = text(values.protein) { draft.proteinText = protein }
         if let carbs = text(values.carbs) { draft.carbsText = carbs }
         if let fat = text(values.fat) { draft.fatText = fat }
-        scanNote = "Değerleri etiketle karşılaştır; 100 g başına olduklarından emin ol."
+        scanNote = values.perServingOnly
+            ? "Etiket porsiyon başına görünüyor. Değerleri 100 g başına çevirip düzelt."
+            : "Değerleri etiketle karşılaştır; 100 g başına olduklarından emin ol."
     }
 
     private func valueRow(_ title: LocalizedStringKey, text: Binding<String>, unit: String) -> some View {

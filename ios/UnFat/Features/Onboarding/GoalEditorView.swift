@@ -27,7 +27,7 @@ struct GoalEditorView: View {
                     }
                 }
             } footer: {
-                Text("O gün antrenman kaydettiysen kalori hedefine eklenir. 0 ise hedef her gün aynıdır.")
+                Text("O gün antrenman kaydettiysen kalori hedefine eklenir; karbonhidrat hedefi de bu kaloriye denk gramla artar. 0 ise hedef her gün aynıdır.")
             }
         }
         .navigationTitle("Hedefler")

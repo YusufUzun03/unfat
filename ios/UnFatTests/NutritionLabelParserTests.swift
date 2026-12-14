@@ -25,4 +25,9 @@ struct NutritionLabelParserTests {
     @Test func unrelatedTextIsEmpty() {
         #expect(NutritionLabelParser.parse(rows: ["İçindekiler: un, su, tuz"]).isEmpty)
     }
+
+    @Test func flagsServingOnlyLabels() {
+        #expect(NutritionLabelParser.parse(rows: ["Porsiyon başına", "Protein 5 g"]).perServingOnly)
+        #expect(!NutritionLabelParser.parse(rows: ["100 g'da", "Porsiyon 30 g", "Protein 5 g"]).perServingOnly)
+    }
 }
