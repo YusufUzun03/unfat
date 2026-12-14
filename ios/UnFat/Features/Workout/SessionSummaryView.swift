@@ -84,7 +84,7 @@ struct SessionSummaryView: View {
     private func heroValue(_ value: String, _ caption: LocalizedStringKey) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
             Text(verbatim: value)
-                .font(.system(size: 34, weight: .semibold, design: .rounded))
+                .font(.system(.largeTitle, design: .rounded, weight: .semibold))
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)

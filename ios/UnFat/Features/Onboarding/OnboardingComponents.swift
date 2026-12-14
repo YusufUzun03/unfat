@@ -66,7 +66,7 @@ struct SelectionRow: View {
                 if isSelected {
                     Image(systemName: "checkmark")
                         .font(.body.weight(.semibold))
-                        .foregroundStyle(Palette.accent)
+                        .foregroundStyle(Palette.accentText)
                 }
             }
             .contentShape(.rect)
@@ -123,7 +123,7 @@ struct PermissionRow: View {
         HStack(spacing: Spacing.sm) {
             Image(systemName: symbol)
                 .font(.title3)
-                .foregroundStyle(Palette.accent)
+                .foregroundStyle(Palette.accentText)
                 .frame(width: 28)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Spacing.xxs) {

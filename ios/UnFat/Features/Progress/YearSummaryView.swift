@@ -128,7 +128,7 @@ private struct YearSummaryCard: View {
     private func stat(_ value: String, _ label: LocalizedStringKey) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(value)
-                .font(.system(size: 28, weight: .semibold, design: .rounded))
+                .font(.system(.title, design: .rounded, weight: .semibold))
                 .monospacedDigit()
             Text(label)
                 .font(.footnote)

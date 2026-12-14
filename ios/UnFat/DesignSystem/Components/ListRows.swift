@@ -95,7 +95,7 @@ struct SetRow: View {
         HStack(spacing: Spacing.sm) {
             Group {
                 if let badge {
-                    Text(verbatim: badge).foregroundStyle(Palette.accent)
+                    Text(verbatim: badge).foregroundStyle(Palette.accentText)
                 } else {
                     Text(number, format: .number).foregroundStyle(Palette.secondaryLabel)
                 }

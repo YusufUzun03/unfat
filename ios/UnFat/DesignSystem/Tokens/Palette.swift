@@ -7,6 +7,12 @@ enum Palette {
     /// Coral accent #FF6A3D, from the `AccentColor` asset (same value in light and dark).
     static var accent: Color { Color("AccentColor") }
 
+    /// Accent for small text on light grouped backgrounds: #C23B14 reaches 5.3:1 on white where the
+    /// brand coral (2.9:1) does not. Dark mode keeps the brand coral. Not for graphite hero cards.
+    static var accentText: Color {
+        Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(Palette.accent) : UIColor(red: 0.76, green: 0.23, blue: 0.08, alpha: 1) })
+    }
+
     static var groupedBackground: Color { Color(uiColor: .systemGroupedBackground) }
     static var secondaryGroupedBackground: Color { Color(uiColor: .secondarySystemGroupedBackground) }
     static var label: Color { Color(uiColor: .label) }

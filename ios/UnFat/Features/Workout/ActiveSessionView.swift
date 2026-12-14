@@ -218,7 +218,7 @@ struct ActiveSessionView: View {
         return VStack(alignment: .leading, spacing: Spacing.sm) {
             HStack(alignment: .firstTextBaseline) {
                 Text(verbatim: "\(done)")
-                    .font(.system(size: 44, weight: .bold, design: .rounded))
+                    .font(.system(.largeTitle, design: .rounded, weight: .bold))
                     .monospacedDigit()
                 Text(verbatim: "/ \(total) set")
                     .font(.title3.weight(.medium))

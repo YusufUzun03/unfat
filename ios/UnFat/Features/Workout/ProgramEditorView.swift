@@ -239,7 +239,7 @@ private struct EditorHero: View {
                 .font(.footnote)
                 .foregroundStyle(.white.opacity(0.65))
             Text(verbatim: title)
-                .font(.system(size: 30, weight: .semibold, design: .rounded))
+                .font(.system(.title, design: .rounded, weight: .semibold))
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
             Text(verbatim: detail)

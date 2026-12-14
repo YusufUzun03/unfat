@@ -60,7 +60,7 @@ struct AddActionLabel: View {
                 .foregroundStyle(Palette.label)
         } icon: {
             Image(systemName: systemImage)
-                .foregroundStyle(Palette.accent)
+                .foregroundStyle(Palette.accentText)
         }
     }
 }

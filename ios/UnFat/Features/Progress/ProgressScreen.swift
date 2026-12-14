@@ -149,7 +149,7 @@ private struct ProgressContent: View {
                 if let trendNow = snap.trendNowKg {
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text(progressKg(trendNow))
-                            .font(.system(size: 34, weight: .semibold, design: .rounded))
+                            .font(.system(.largeTitle, design: .rounded, weight: .semibold))
                             .monospacedDigit()
                             .contentTransition(.numericText())
                         if let change = snap.trendChangeKg {

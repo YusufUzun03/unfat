@@ -43,7 +43,7 @@ struct MeasurementsView: View {
                     )
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text("\(progressNumber(latest.value, digits: 1)) \(kind.unit)")
-                            .font(.system(size: 34, weight: .semibold, design: .rounded))
+                            .font(.system(.largeTitle, design: .rounded, weight: .semibold))
                         if let change {
                             Text("90 günde \(change.formatted(.number.precision(.fractionLength(1)).sign(strategy: .always()))) \(kind.unit)")
                                 .font(.subheadline)
@@ -54,10 +54,10 @@ struct MeasurementsView: View {
                     .accessibilityElement(children: .combine)
                     Chart(points, id: \.uuid) { point in
                         LineMark(x: .value("Gün", point.date, unit: .day), y: .value(kind.title, point.value))
-                            .foregroundStyle(Palette.accent)
+                            .foregroundStyle(Palette.accentText)
                             .interpolationMethod(.monotone)
                         PointMark(x: .value("Gün", point.date, unit: .day), y: .value(kind.title, point.value))
-                            .foregroundStyle(Palette.accent)
+                            .foregroundStyle(Palette.accentText)
                     }
                     .chartYScale(domain: .automatic(includesZero: false))
                     .frame(height: 180)
@@ -189,7 +189,7 @@ struct NutritionHistoryView: View {
                                 x: .value("Dönem", bucket.start, unit: mode == .month ? .month : mode == .week ? .weekOfYear : .day),
                                 y: .value("kcal", bucket.meanKcal)
                             )
-                            .foregroundStyle(Palette.accent)
+                            .foregroundStyle(Palette.accentText)
                         }
                         if target > 0 {
                             RuleMark(y: .value("Hedef", target))
@@ -272,7 +272,7 @@ struct WorkoutStatsView: View {
                 Section("Haftalık hacim (kg)") {
                     Chart(weeks, id: \.weekStart) { week in
                         BarMark(x: .value("Hafta", week.weekStart, unit: .weekOfYear), y: .value("Hacim", week.volumeKg))
-                            .foregroundStyle(Palette.accent)
+                            .foregroundStyle(Palette.accentText)
                     }
                     .frame(height: 180)
                     .accessibilityLabel(Text("Haftalık hacim grafiği"))

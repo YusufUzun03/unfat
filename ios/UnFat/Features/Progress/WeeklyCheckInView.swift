@@ -68,14 +68,14 @@ struct WeeklyCheckInView: View {
                     if let offered {
                         LabeledContent("Önerilen hedef") {
                             Text(WorkoutFormat.kcal(offered))
-                                .foregroundStyle(Palette.accent)
+                                .foregroundStyle(Palette.accentText)
                                 .roundedNumbers()
                         }
                         Button("Kabul et") {
                             onAccept(offered)
                             dismiss()
                         }
-                        .foregroundStyle(Palette.accent)
+                        .foregroundStyle(Palette.accentText)
                         Button("Aynı kalsın") { dismiss() }
                     } else {
                         Text("Hedefin güncel, değişiklik gerekmiyor.")

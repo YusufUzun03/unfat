@@ -214,7 +214,7 @@ struct AddSheet: View {
             VStack(spacing: Spacing.xxs) {
                 Image(systemName: systemImage)
                     .font(.title3.weight(.semibold))
-                    .foregroundStyle(Palette.accent)
+                    .foregroundStyle(Palette.accentText)
                 Text(title)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Palette.label)
@@ -241,7 +241,7 @@ struct AddSheet: View {
             } label: {
                 Image(systemName: "plus.circle.fill")
                     .font(.title2)
-                    .foregroundStyle(Palette.accent)
+                    .foregroundStyle(Palette.accentText)
             }
             .buttonStyle(.borderless)
             .accessibilityLabel("Son porsiyonla ekle")

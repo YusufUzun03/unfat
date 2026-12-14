@@ -35,7 +35,7 @@ struct SettingsScreen: View {
                 .font(.footnote)
                 .foregroundStyle(.white.opacity(0.65))
             Text("\(Int(profile.targetKcal.rounded())) kcal")
-                .font(.system(size: 34, weight: .semibold, design: .rounded))
+                .font(.system(.largeTitle, design: .rounded, weight: .semibold))
                 .monospacedDigit()
             HStack(spacing: Spacing.lg) {
                 macro("Protein", profile.targetProteinG)

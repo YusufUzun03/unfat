@@ -42,7 +42,7 @@ struct ExercisePickerView: View {
                         showsCreateSheet = true
                     } label: {
                         Label("Özel egzersiz", systemImage: "plus.circle")
-                            .foregroundStyle(Palette.accent)
+                            .foregroundStyle(Palette.accentText)
                     }
                 }
                 Section {
@@ -59,7 +59,7 @@ struct ExercisePickerView: View {
                                 detailItem = item
                             } label: {
                                 Image(systemName: "info.circle")
-                                    .foregroundStyle(Palette.accent)
+                                    .foregroundStyle(Palette.accentText)
                                     .frame(minWidth: 44, minHeight: 44)
                                     .contentShape(.rect)
                             }
