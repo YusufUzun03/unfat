@@ -1047,6 +1047,12 @@
     },
     "Diğer şablonlar": {
       "comment": "Workout empty hero: opens the template list."
+    },
+    "Antrenman günü bonusu": {
+      "comment": "Goal editor: extra kcal on workout days."
+    },
+    "O gün antrenman kaydettiysen kalori hedefine eklenir. 0 ise hedef her gün aynıdır.": {
+      "comment": "Footer for the training-day bonus stepper."
     }
   },
   "version": "1.0"

@@ -17,6 +17,7 @@ enum WidgetSnapshotWriter {
         day: Date,
         waterMl: Int? = nil,
         waterGoalMl: Int? = nil,
+        trained: Bool = false,
         calendar: Calendar = .current
     ) -> WidgetSnapshot {
         let start = calendar.startOfDay(for: day)
@@ -24,7 +25,7 @@ enum WidgetSnapshotWriter {
         return WidgetSnapshot(
             date: start,
             kcalEaten: dayEntries.reduce(0) { $0 + $1.kcal },
-            kcalTarget: profile?.targetKcal ?? 0,
+            kcalTarget: profile?.kcalTarget(trained: trained) ?? 0,
             proteinEaten: dayEntries.reduce(0) { $0 + $1.protein },
             proteinTarget: profile?.targetProteinG ?? 0,
             carbsEaten: dayEntries.reduce(0) { $0 + $1.carbs },
@@ -53,7 +54,8 @@ enum WidgetSnapshotWriter {
         let profile = try UserProfile.current(in: context)
         let water = try context.fetch(FetchDescriptor<WaterDay>(predicate: #Predicate { $0.day == start })).first?.ml ?? 0
         let goal = UserDefaults.standard.object(forKey: WaterService.goalKey) as? Int ?? WaterService.defaultGoalMl
-        return makeSnapshot(entries: entries, profile: profile, day: start, waterMl: water, waterGoalMl: goal, calendar: calendar)
+        let trained = try context.fetchCount(FetchDescriptor<WorkoutSession>(predicate: #Predicate { $0.startedAt >= start && $0.startedAt < end })) > 0
+        return makeSnapshot(entries: entries, profile: profile, day: start, waterMl: water, waterGoalMl: goal, trained: trained, calendar: calendar)
     }
 
     /// Computes, writes and reloads widgets. Returns the written snapshot, or nil on failure (logged).

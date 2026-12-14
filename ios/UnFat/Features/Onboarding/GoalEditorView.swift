@@ -4,7 +4,7 @@ import SwiftUI
 /// Reusable goal + targets editor for an existing profile (the future settings screen embeds it
 /// in its own navigation stack).
 struct GoalEditorView: View {
-    let profile: UserProfile
+    @Bindable var profile: UserProfile
 
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -20,6 +20,15 @@ struct GoalEditorView: View {
         List {
             GoalSections(model: model)
             TargetSections(model: model)
+            Section {
+                Stepper(value: $profile.trainingDayBonusKcal, in: 0...1000, step: 50) {
+                    LabeledContent("Antrenman günü bonusu") {
+                        Text("+\(Int(profile.trainingDayBonusKcal)) kcal").monospacedDigit()
+                    }
+                }
+            } footer: {
+                Text("O gün antrenman kaydettiysen kalori hedefine eklenir. 0 ise hedef her gün aynıdır.")
+            }
         }
         .navigationTitle("Hedefler")
         .navigationBarTitleDisplayMode(.inline)

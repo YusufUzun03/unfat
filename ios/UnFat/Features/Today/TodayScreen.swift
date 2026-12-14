@@ -148,6 +148,10 @@ struct TodayScreen: View {
         }
     }
 
+    private var trainedToday: Bool {
+        sessions.contains { Calendar.current.isDateInToday($0.startedAt) }
+    }
+
     // MARK: - Pieces
 
     /// Graphite hero: ring and macros, then the Health line and connect button. Forced dark so the shared
@@ -155,7 +159,7 @@ struct TodayScreen: View {
     private func header(_ totals: DayTotals) -> some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             HStack(spacing: Spacing.lg) {
-                CalorieRing(value: totals.kcal, target: profile?.targetKcal ?? 0)
+                CalorieRing(value: totals.kcal, target: profile?.kcalTarget(trained: trainedToday) ?? 0)
                 VStack(spacing: Spacing.sm) {
                     MacroBar(title: "Protein", eaten: totals.protein, target: profile?.targetProteinG ?? 0, tint: Palette.macroProtein)
                     MacroBar(title: "Karbonhidrat", eaten: totals.carbs, target: profile?.targetCarbsG ?? 0)

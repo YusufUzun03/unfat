@@ -22,6 +22,8 @@ final class UserProfile {
     var targetProteinG: Double = 0
     var targetCarbsG: Double = 0
     var targetFatG: Double = 0
+    /// Extra kcal added to the target on days with a workout; 0 = same target every day.
+    var trainingDayBonusKcal: Double = 0
     /// Goal weight in kg; 0 = not set (goal projection asks for it).
     var targetWeightKg: Double = 0
     var unitSystemRaw: String = UnitSystem.metric.rawValue
@@ -70,6 +72,12 @@ final class UserProfile {
     var goal: WeightGoal {
         get { WeightGoal(rawValue: goalRaw) ?? .maintain }
         set { goalRaw = newValue.rawValue }
+    }
+
+    /// Calorie target for a day: the base target, plus the training bonus when a workout was logged.
+    /// shortcut: only calories move; macro targets stay fixed, so extra kcal is not split into grams.
+    func kcalTarget(trained: Bool) -> Double {
+        targetKcal > 0 && trained ? targetKcal + max(0, trainingDayBonusKcal) : targetKcal
     }
 
     var unitSystem: UnitSystem {
