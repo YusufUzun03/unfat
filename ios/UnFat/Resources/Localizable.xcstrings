@@ -972,6 +972,39 @@
     },
     "bpm": {
       "comment": "Unit for resting heart rate, Today health row."
+    },
+    "Yıl özeti": {
+      "comment": "Year-in-review screen title and Progress row."
+    },
+    "Yıl": {
+      "comment": "Accessibility label of the year picker."
+    },
+    "Bu yıl için henüz veri yok.": {
+      "comment": "Year summary empty state."
+    },
+    "Paylaş": {
+      "comment": "Share button on the year summary."
+    },
+    "kg değişim": {
+      "comment": "Label under the year's weight change."
+    },
+    "antrenman": {
+      "comment": "Label under workout count in year summary."
+    },
+    "toplam süre": {
+      "comment": "Label under total training time."
+    },
+    "kaldırılan hacim": {
+      "comment": "Label under total lifted volume in tonnes."
+    },
+    "kayıtlı gün": {
+      "comment": "Label under number of days with food logged."
+    },
+    "gün en uzun seri": {
+      "comment": "Label under longest logging streak in days."
+    },
+    "günlük ortalama": {
+      "comment": "Label under mean daily intake."
     }
   },
   "version": "1.0"

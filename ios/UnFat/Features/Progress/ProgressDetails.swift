@@ -11,6 +11,7 @@ struct ProgressMoreSection: View {
             NavigationLink { NutritionHistoryView() } label: { Label("Beslenme geçmişi", systemImage: "fork.knife") }
             NavigationLink { WorkoutStatsView() } label: { Label("Antrenman istatistikleri", systemImage: "dumbbell") }
             NavigationLink { GoalProjectionView() } label: { Label("Hedef", systemImage: "scope") }
+            NavigationLink { YearSummaryScreen() } label: { Label("Yıl özeti", systemImage: "calendar") }
             NavigationLink { ProgressPhotosView() } label: { Label("Fotoğraflar", systemImage: "photo.on.rectangle") }
         }
     }

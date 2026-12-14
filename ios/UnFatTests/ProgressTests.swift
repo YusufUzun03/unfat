@@ -274,3 +274,52 @@ struct ProgressDataTests {
         #expect(detail.records[1].valueKg == 82.5)
     }
 }
+
+@Suite("Year summary")
+struct YearSummaryTests {
+    private var calendar: Calendar {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(secondsFromGMT: 0)!
+        return c
+    }
+
+    private func date(_ y: Int, _ m: Int, _ d: Int) -> Date {
+        calendar.date(from: DateComponents(year: y, month: m, day: d, hour: 12))!
+    }
+
+    @Test func countsOnlyTheRequestedYear() {
+        let summary = YearSummary.make(
+            year: 2026,
+            workouts: [
+                WorkoutRecord(start: date(2026, 3, 1), durationSeconds: 3600, volumeKg: 5000),
+                WorkoutRecord(start: date(2025, 12, 31), durationSeconds: 1800, volumeKg: 999)
+            ],
+            weights: [(date(2025, 12, 20), 90), (date(2026, 1, 5), 86), (date(2026, 11, 5), 80)],
+            kcalByDay: [:],
+            calendar: calendar
+        )
+        #expect(summary.workouts == 1)
+        #expect(summary.volumeKg == 5000)
+        #expect(summary.weightChangeKg == -6)
+    }
+
+    @Test func loggingStreakAndMeanUseLoggedDaysOnly() {
+        let summary = YearSummary.make(
+            year: 2026, workouts: [], weights: [],
+            kcalByDay: [
+                calendar.startOfDay(for: date(2026, 2, 1)): 2000,
+                calendar.startOfDay(for: date(2026, 2, 2)): 1800,
+                calendar.startOfDay(for: date(2026, 2, 3)): 2200,
+                calendar.startOfDay(for: date(2026, 2, 10)): 1000
+            ],
+            calendar: calendar
+        )
+        #expect(summary.loggedDays == 4)
+        #expect(summary.longestLoggingStreak == 3)
+        #expect(summary.meanKcal == 1750)
+    }
+
+    @Test func emptyYearIsEmpty() {
+        #expect(YearSummary.make(year: 2026, workouts: [], weights: [], kcalByDay: [:], calendar: calendar).isEmpty)
+    }
+}

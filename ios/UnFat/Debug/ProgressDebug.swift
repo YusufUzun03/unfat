@@ -12,7 +12,7 @@ enum ProgressDebugScreen: Hashable, Sendable {
     case weightEntry
     /// Detail of the most recently trained fixture exercise.
     case exercise
-    case measurements, nutrition, workouts, goal, photos
+    case measurements, nutrition, workouts, goal, photos, year
     /// The weekly check-in sheet content, built from the fixture data.
     case checkIn
 }
@@ -59,6 +59,7 @@ struct ProgressDebugView: View {
         case .workouts: NavigationStack { WorkoutStatsView() }
         case .goal: NavigationStack { GoalProjectionView() }
         case .photos: NavigationStack { ProgressPhotosView() }
+        case .year: NavigationStack { YearSummaryScreen() }
         }
     }
 
