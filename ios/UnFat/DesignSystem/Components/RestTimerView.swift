@@ -54,7 +54,6 @@ struct RestTimerView: View {
         Button(action: action) {
             Text(title)
                 .roundedNumbers()
-                .frame(maxWidth: .infinity)
         }
     }
 }
