@@ -132,3 +132,4 @@
 - Health: macros written to Health, sleep + resting HR read locally (HealthDaySummary), shown on Today; fixed day-collapsing sync identifiers
 - ios/UnFat/Services/YearSummary.swift, Features/Progress/YearSummaryView.swift: year-in-review (Progress > Daha fazla), shareable image
 - UnFatCore TrainingLoad (ProgressAggregates.swift): weekly check-in shows 7-day training load and a deficit-too-deep note
+- Services/NutritionLabelParser.swift + NutritionLabelScanner.swift: on-device Vision label OCR, fills CustomFoodForm from a photo

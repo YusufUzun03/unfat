@@ -1,3 +1,4 @@
+import PhotosUI
 import SwiftData
 import SwiftUI
 
@@ -10,6 +11,8 @@ struct CustomFoodForm: View {
     @Environment(\.modelContext) private var context
     @State private var draft: CustomFoodDraft
     @State private var saveFailed = false
+    @State private var photo: PhotosPickerItem?
+    @State private var scanNote: LocalizedStringKey?
 
     init(prefill: CustomFoodDraft = CustomFoodDraft(), onCreated: @escaping (CustomFood) -> Void) {
         self.onCreated = onCreated
@@ -23,6 +26,14 @@ struct CustomFoodForm: View {
                     .textInputAutocapitalization(.sentences)
             } header: {
                 Text("Ad")
+            }
+
+            Section {
+                PhotosPicker(selection: $photo, matching: .images) {
+                    Label("Etiketten doldur", systemImage: "text.viewfinder")
+                }
+            } footer: {
+                if let scanNote { Text(scanNote) } else { Text("Besin değerleri tablosunun fotoğrafını seç. Okuma cihazında yapılır.") }
             }
 
             if let barcode = draft.barcode {
@@ -55,6 +66,10 @@ struct CustomFoodForm: View {
             }
         }
         .scrollDismissesKeyboard(.interactively)
+        .onChange(of: photo) { _, item in
+            guard let item else { return }
+            Task { await scan(item) }
+        }
         .navigationTitle("Özel yemek")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -68,6 +83,26 @@ struct CustomFoodForm: View {
         } message: {
             Text("Bilgilerin kaydedilirken bir hata oluştu. Tekrar dene.")
         }
+    }
+
+    private func scan(_ item: PhotosPickerItem) async {
+        defer { photo = nil }
+        guard let data = try? await item.loadTransferable(type: Data.self),
+              let rows = try? await NutritionLabelScanner.rows(in: data) else {
+            scanNote = "Fotoğraf okunamadı."
+            return
+        }
+        let values = NutritionLabelParser.parse(rows: rows)
+        guard !values.isEmpty else {
+            scanNote = "Etikette değer bulunamadı. Elle girebilirsin."
+            return
+        }
+        func text(_ value: Double?) -> String? { value.map { $0.formatted(.number.precision(.fractionLength(0...1))) } }
+        if let kcal = text(values.kcal) { draft.kcalText = kcal }
+        if let protein = text(values.protein) { draft.proteinText = protein }
+        if let carbs = text(values.carbs) { draft.carbsText = carbs }
+        if let fat = text(values.fat) { draft.fatText = fat }
+        scanNote = "Değerleri etiketle karşılaştır; 100 g başına olduklarından emin ol."
     }
 
     private func valueRow(_ title: LocalizedStringKey, text: Binding<String>, unit: String) -> some View {

@@ -1017,6 +1017,21 @@
     },
     "Kilo düşerken antrenman hacmin de düştü. Açık biraz büyük olabilir; hedefi hafifçe yükseltmeyi düşünebilirsin. Bu bir öneridir, tıbbi tavsiye değildir.": {
       "comment": "Check-in note when weight and lifting volume both fall."
+    },
+    "Etiketten doldur": {
+      "comment": "Custom food form: fill from a nutrition label photo."
+    },
+    "Besin değerleri tablosunun fotoğrafını seç. Okuma cihazında yapılır.": {
+      "comment": "Footer: pick a label photo; recognition is on-device."
+    },
+    "Fotoğraf okunamadı.": {
+      "comment": "Label scan failed."
+    },
+    "Etikette değer bulunamadı. Elle girebilirsin.": {
+      "comment": "Label scan found no values."
+    },
+    "Değerleri etiketle karşılaştır; 100 g başına olduklarından emin ol.": {
+      "comment": "After a label scan: ask the user to verify per-100 g values."
     }
   },
   "version": "1.0"
