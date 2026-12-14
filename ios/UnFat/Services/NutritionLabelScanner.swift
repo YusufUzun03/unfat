@@ -13,7 +13,7 @@ enum NutritionLabelScanner {
             try VNImageRequestHandler(data: imageData).perform([request])
             let items = (request.results ?? []).compactMap { observation -> (y: Double, x: Double, text: String)? in
                 guard let text = observation.topCandidates(1).first?.string else { return nil }
-                return (observation.boundingBox.midY, observation.boundingBox.minX, text)
+                return (Double(observation.boundingBox.midY), Double(observation.boundingBox.minX), text)
             }
             var rows: [[(y: Double, x: Double, text: String)]] = []
             for item in items.sorted(by: { $0.y > $1.y }) {
