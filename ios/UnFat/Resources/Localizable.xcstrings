@@ -1032,6 +1032,21 @@
     },
     "Değerleri etiketle karşılaştır; 100 g başına olduklarından emin ol.": {
       "comment": "After a label scan: ask the user to verify per-100 g values."
+    },
+    "Bir program seç; günler ve egzersizler hazır gelir.": {
+      "comment": "Workout first-run guide step 1."
+    },
+    "Antrenmanı başlat, her sete kilo ve tekrarı gir.": {
+      "comment": "Workout first-run guide step 2."
+    },
+    "Dinlenme sayacı kendiliğinden çalışır; geçmiş ve ilerleme kaydedilir.": {
+      "comment": "Workout first-run guide step 3."
+    },
+    "Önerilen programı kur (Full body, 3 gün)": {
+      "comment": "Workout empty hero: one-tap creates the Full body template."
+    },
+    "Diğer şablonlar": {
+      "comment": "Workout empty hero: opens the template list."
     }
   },
   "version": "1.0"

@@ -244,13 +244,16 @@ struct WorkoutScreen: View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             Text("Antrenmana başla")
                 .font(.system(.title, design: .rounded, weight: .bold))
-            Text("Hazır bir şablon seç ya da boş bir antrenmanla başla.")
-                .font(.subheadline)
-                .opacity(0.9)
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                guideStep("1", "Bir program seç; günler ve egzersizler hazır gelir.")
+                guideStep("2", "Antrenmanı başlat, her sete kilo ve tekrarı gir.")
+                guideStep("3", "Dinlenme sayacı kendiliğinden çalışır; geçmiş ve ilerleme kaydedilir.")
+            }
+            .font(.subheadline)
             Button {
-                showsTemplates = true
+                createProgram(from: .fullBody)
             } label: {
-                Label("Şablondan başla", systemImage: "square.stack")
+                Label("Önerilen programı kur (Full body, 3 gün)", systemImage: "checkmark.circle")
                     .font(.headline)
                     .foregroundStyle(Palette.onAccent)
                     .frame(maxWidth: .infinity, minHeight: 50)
@@ -258,8 +261,24 @@ struct WorkoutScreen: View {
             }
             .buttonStyle(.plain)
             .padding(.top, Spacing.xs)
+            Button {
+                showsTemplates = true
+            } label: {
+                Text("Diğer şablonlar")
+                    .font(.subheadline.weight(.semibold))
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .buttonStyle(.plain)
         }
         .heroSurface(padding: Spacing.lg)
+    }
+
+    private func guideStep(_ number: String, _ text: LocalizedStringKey) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.sm) {
+            Text(verbatim: number).font(.footnote.weight(.bold)).opacity(0.7)
+            Text(text).opacity(0.9)
+        }
+        .accessibilityElement(children: .combine)
     }
 
     /// Last seven days, today on the right; a filled coral dot marks a trained day.
