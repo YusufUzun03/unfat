@@ -1,6 +1,7 @@
 #if DEBUG
 import SwiftData
 import SwiftUI
+import UnFatCore
 
 /// Progress screens reachable from `-UNFAT_SCREEN` (the plain `progress` route is the tab itself).
 enum ProgressDebugScreen: Hashable, Sendable {
